@@ -1,6 +1,6 @@
 export const SITE_DOMAIN = "https://yimaojichang.world";
-export const SITE_NAME = "一猫机场";
-export const SITE_FULL_NAME = "一猫机场资讯";
+export const SITE_NAME = "一毛机场";
+export const SITE_FULL_NAME = "一毛机场资讯";
 export const LAST_UPDATED = "2026-12-01";
 
 export interface BreadcrumbItem {
@@ -150,6 +150,7 @@ export function renderPage(meta: PageMeta, mainContentHtml: string): string {
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="${escapeHtml(meta.title)}">
   <meta name="twitter:description" content="${escapeHtml(meta.description)}">
+  <link rel="icon" type="image/svg+xml" href="${rel(depth, "favicon.svg")}">
   <link rel="stylesheet" href="${rel(depth, "css/style.css")}">
 ${schemaScripts}
 </head>
@@ -158,7 +159,7 @@ ${schemaScripts}
   <header class="site-header">
     <div class="container header-inner">
       <a class="site-logo" href="${rel(depth, "index.html")}">
-        <span class="logo-mark" aria-hidden="true">猫</span>
+        <span class="logo-mark" aria-hidden="true">毛</span>
         <span>${SITE_NAME}</span>
       </a>
       <nav class="main-nav" id="main-nav" aria-label="主导航">

@@ -84,10 +84,10 @@ window.YIMAO_SEARCH_INDEX = [
     "keywords": "机场对比 横向比较 参数对照"
   },
   {
-    "title": "关于一猫机场资讯",
+    "title": "关于一毛机场资讯",
     "path": "about/index.html",
     "category": "站点说明",
-    "keywords": "关于一猫机场资讯"
+    "keywords": "关于一毛机场资讯"
   },
   {
     "title": "联系方式与资料勘误",

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "一猫机场资讯 (yimaojichang.world) - 纯静态 HTML/CSS 中文机场与 VPN 评测资讯站",
+  "description": "一毛机场资讯 (yimaojichang.world) - 纯静态 HTML/CSS 中文机场与 VPN 评测资讯站",
   "scripts": {
     "build": "tsx scripts/build.ts",
     "audit:seo": "tsx scripts/audit-seo.ts",

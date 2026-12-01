@@ -45,7 +45,7 @@ export function buildBrandPages(): BuiltPage[] {
     meta: {
       outputPath: "airport/index.html",
       canonicalPath: "/airport/",
-      title: "机场品牌资料库 - 14 家机场价格、流量、协议与官网入口 | 一猫机场",
+      title: "机场品牌资料库 - 14 家机场价格、流量、协议与官网入口 | 一毛机场",
       description:
         "完整收录微风网络、暮光网络、飞猫云、无忧、灵猫、闪跃、萤火虫、跨界、隐形人、飞V、梯子云、浪网、灵动云与全球云共 14 家机场套餐资料。",
       h1: "品牌资料库（14 家机场参数档案）",
@@ -88,7 +88,7 @@ export function buildBrandPages(): BuiltPage[] {
     meta: {
       outputPath: "review/index.html",
       canonicalPath: "/review/",
-      title: "机场独立深度评测汇总 - 14 家机场客观优缺点与未核实项披露 | 一猫机场",
+      title: "机场独立深度评测汇总 - 14 家机场客观优缺点与未核实项披露 | 一毛机场",
       description:
         "汇总 14 家机场的独立深度评测报告，每篇均包含一句话结论、全套餐价格表、线路协议分析、优缺点及尚未核实项披露。",
       h1: "独立深度评测报告汇总（共 14 篇）",
@@ -140,7 +140,7 @@ export function buildBrandPages(): BuiltPage[] {
       meta: {
         outputPath: `airport/${a.slug}/index.html`,
         canonicalPath: `/airport/${a.slug}/`,
-        title: `${a.name} 资料页 - 套餐价格、流量配额、协议与官网入口 | 一猫机场`,
+        title: `${a.name} 资料页 - 套餐价格、流量配额、协议与官网入口 | 一毛机场`,
         description: `${a.name} 资料整理：起步价 ${startingStr}，起步流量 ${a.baseTrafficGb || "尚未核实"} GB，${a.lineType} 架构，含协议、地区、优惠码与官网直达链接。`,
         h1: `${a.name} 套餐价格与核心参数`,
         navKey: "review",
@@ -263,7 +263,7 @@ export function buildBrandPages(): BuiltPage[] {
       meta: {
         outputPath: `review/${a.slug}/index.html`,
         canonicalPath: `/review/${a.slug}/`,
-        title: `${a.name} 深度评测 - 套餐单价核算、优缺点与购前注意 | 一猫机场`,
+        title: `${a.name} 深度评测 - 套餐单价核算、优缺点与购前注意 | 一毛机场`,
         description: `${a.name} 独立评测：含一句话结论、套餐价格流量表、协议支持、优缺点分析、适用人群、购前注意、相关比较与直达入口。`,
         h1: `${a.name} 深度评测与核验记录`,
         navKey: "review",

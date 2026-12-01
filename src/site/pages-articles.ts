@@ -124,7 +124,7 @@ export function buildArticlePages(): BuiltPage[] {
   const guides: ArticleDef[] = [
     {
       slug: "windows",
-      title: "Windows 客户端教程 - Clash Verge Rev 安装、导入订阅与分流设置 | 一猫机场",
+      title: "Windows 客户端教程 - Clash Verge Rev 安装、导入订阅与分流设置 | 一毛机场",
       desc: "Windows 平台使用 Clash Verge Rev 配置机场订阅链接、开启系统代理或 TUN 模式以及排查端口冲突的详细步骤。",
       h1: "Windows 教程：Clash Verge Rev 安装与配置指南",
       kw: "Windows 机场教程 Clash Verge Rev 订阅设置",
@@ -169,7 +169,7 @@ export function buildArticlePages(): BuiltPage[] {
     },
     {
       slug: "android",
-      title: "Android 手机教程 - v2rayNG 与代理客户端导入节点步骤 | 一猫机场",
+      title: "Android 手机教程 - v2rayNG 与代理客户端导入节点步骤 | 一毛机场",
       desc: "Android 安卓手机使用 v2rayNG 导入机场订阅、切换分流路由以及关闭省电限制的完整操作教程。",
       h1: "Android 教程：v2rayNG 导入订阅与系统代理设置",
       kw: "Android 机场教程 v2rayNG 安卓梯子",
@@ -208,7 +208,7 @@ export function buildArticlePages(): BuiltPage[] {
     },
     {
       slug: "ios",
-      title: "iOS 教程 - Shadowrocket（小火箭）下载注意与节点订阅配置 | 一猫机场",
+      title: "iOS 教程 - Shadowrocket（小火箭）下载注意与节点订阅配置 | 一毛机场",
       desc: "iPhone 与 iPad 使用 Shadowrocket（小火箭）的 App Store 区域注意、订阅导入及配置分流策略的实用教程。",
       h1: "iOS 教程：Shadowrocket 订阅配置与分流说明",
       kw: "iOS 小火箭教程 Shadowrocket 苹果机场教程",
@@ -247,7 +247,7 @@ export function buildArticlePages(): BuiltPage[] {
     },
     {
       slug: "macos",
-      title: "macOS 教程 - Clash Verge Rev / Mihomo 桌面端代理与 TUN 模式配置 | 一猫机场",
+      title: "macOS 教程 - Clash Verge Rev / Mihomo 桌面端代理与 TUN 模式配置 | 一毛机场",
       desc: "macOS（Apple Silicon M 系列与 Intel）配置代理客户端、授信系统扩展、开启 TUN 模式及终端命令行代理的方法。",
       h1: "macOS 教程：客户端配置与系统网络权限说明",
       kw: "macOS 机场教程 Mac 梯子设置",
@@ -284,7 +284,7 @@ export function buildArticlePages(): BuiltPage[] {
     },
     {
       slug: "sing-box",
-      title: "sing-box 通用内核教程 - 多协议兼容与配置文件结构入门 | 一猫机场",
+      title: "sing-box 通用内核教程 - 多协议兼容与配置文件结构入门 | 一毛机场",
       desc: "了解开源通用代理平台 sing-box 的特点、支持协议范围（VLESS/Hysteria2/WireGuard 等）与基础配置模块结构。",
       h1: "sing-box 多平台基础配置教程",
       kw: "sing-box 教程 多协议客户端 Hysteria2",
@@ -324,7 +324,7 @@ export function buildArticlePages(): BuiltPage[] {
     meta: {
       outputPath: "guides/index.html",
       canonicalPath: "/guides/",
-      title: "全平台客户端使用教程中心 - Windows、Android、iOS、macOS 与 sing-box | 一猫机场",
+      title: "全平台客户端使用教程中心 - Windows、Android、iOS、macOS 与 sing-box | 一毛机场",
       description: "汇总 Windows、Android、iOS、macOS 与 sing-box 主流免费开源及正规客户端的下载来源核验、订阅导入与分流配置教程。",
       h1: "全平台客户端使用教程中心",
       navKey: "guides",
@@ -364,7 +364,7 @@ export function buildArticlePages(): BuiltPage[] {
   const blogs: ArticleDef[] = [
     {
       slug: "how-to-choose-airport",
-      title: "机场怎么选不踩坑：新手选购梯子与机场的 7 项核查标准 | 一猫机场",
+      title: "机场怎么选不踩坑：新手选购梯子与机场的 7 项核查标准 | 一毛机场",
       desc: "系统讲解新手挑选机场推荐与 VPN 推荐方案时必看的 7 个客观标准，避开跑路、限速与虚假宣传陷阱。",
       h1: "机场怎么选：新手选购机场与梯子的 7 个核查标准",
       kw: "机场怎么选 机场推荐 梯子推荐 避坑",
@@ -401,13 +401,13 @@ export function buildArticlePages(): BuiltPage[] {
         { label: "横向对比：并排对照 2–4 个品牌", path: "compare/index.html" }
       ],
       sources: [
-        "一猫机场编辑部方法论整理",
+        "一毛机场编辑部方法论整理",
         "IEPL/IPLC 专线与中转机场套餐公开参数结构参考"
       ]
     },
     {
       slug: "vpn-vs-airport",
-      title: "VPN 与机场节点的本质区别：协议、路线与选型对比 | 一猫机场",
+      title: "VPN 与机场节点的本质区别：协议、路线与选型对比 | 一毛机场",
       desc: "从底层协议、流量计费方式、分流能力、客户端生态和线路架构五个角度，全面对比传统 VPN 与中文语境下的机场节点。",
       h1: "VPN 与机场节点的本质区别：协议、路线与选型对比",
       kw: "vpn机场 vpn推荐 机场节点 区别",
@@ -446,7 +446,7 @@ export function buildArticlePages(): BuiltPage[] {
     },
     {
       slug: "cost-per-gb-guide",
-      title: "性价比机场怎么算：流量倍率、月付与年付避坑指南 | 一猫机场",
+      title: "性价比机场怎么算：流量倍率、月付与年付避坑指南 | 一毛机场",
       desc: "教你用公式准确计算性价比机场的真实每 GB 成本，揭开节点倍率、不限时流量包与年付折算中的常见计算误区。",
       h1: "性价比机场怎么算：流量倍率与真实单价核算",
       kw: "性价比机场 流量倍率 每GB单价",
@@ -474,12 +474,12 @@ export function buildArticlePages(): BuiltPage[] {
         { label: "推荐专题：低预算方案选购指南", path: "recommend/budget/index.html" }
       ],
       sources: [
-        "一猫机场性价比排行榜公开核算规范"
+        "一毛机场性价比排行榜公开核算规范"
       ]
     },
     {
       slug: "iepl-iplc-vs-direct",
-      title: "机场节点线路解析：直连、BGP 中转与 IEPL/IPLC 专线差异 | 一猫机场",
+      title: "机场节点线路解析：直连、BGP 中转与 IEPL/IPLC 专线差异 | 一毛机场",
       desc: "用通俗易懂的方式说明直连节点、国内 BGP 中转节点以及 IEPL/IPLC 跨境专线在路由路径、晚高峰表现与成本上的区别。",
       h1: "机场节点线路怎么看：直连、中转与专线区别解析",
       kw: "机场节点 vpn节点 IEPL IPLC BGP中转",
@@ -516,7 +516,7 @@ export function buildArticlePages(): BuiltPage[] {
     },
     {
       slug: "before-buying-checklist",
-      title: "购买机场或 VPN 前必查清单：协议、退款、设备数与审计状态 | 一猫机场",
+      title: "购买机场或 VPN 前必查清单：协议、退款、设备数与审计状态 | 一毛机场",
       desc: "下单任何机场或 VPN 套餐前的 8 项安全与消费核查清单，帮助你降低财产损失与隐私风险。",
       h1: "购买机场或 VPN 前必须检查的 8 项清单",
       kw: "买机场前检查什么 VPN选购清单",
@@ -554,7 +554,7 @@ export function buildArticlePages(): BuiltPage[] {
         { label: "使用教程：全平台客户端配置", path: "guides/index.html" }
       ],
       sources: [
-        "一猫机场购前风险控制核查标准"
+        "一毛机场购前风险控制核查标准"
       ]
     }
   ];
@@ -564,7 +564,7 @@ export function buildArticlePages(): BuiltPage[] {
     meta: {
       outputPath: "blog/index.html",
       canonicalPath: "/blog/",
-      title: "博客文章与选购指南 - 机场节点、性价比核算与避坑攻略 | 一猫机场",
+      title: "博客文章与选购指南 - 机场节点、性价比核算与避坑攻略 | 一毛机场",
       description: "收录实用原创的机场与 VPN 选购指南文章，涵盖机场怎么选、VPN 与机场区别、流量倍率核算与购前检查清单。",
       h1: "博客文章与深度选购指南",
       navKey: "blog",
@@ -604,7 +604,7 @@ export function buildArticlePages(): BuiltPage[] {
   const glossaries: ArticleDef[] = [
     {
       slug: "iepl-iplc",
-      title: "IEPL 与 IPLC 专线及 VPN 节点基础概念解析 | 一猫机场",
+      title: "IEPL 与 IPLC 专线及 VPN 节点基础概念解析 | 一毛机场",
       desc: "解释跨境网络中常见的 IPLC（国际专线）、IEPL（国际以太网专线）与公网直连之间的技术含义与适用前提。",
       h1: "IEPL、IPLC 与跨境节点基础概念",
       kw: "IEPL IPLC 专线 机场节点 vpn节点",
@@ -635,7 +635,7 @@ export function buildArticlePages(): BuiltPage[] {
     },
     {
       slug: "traffic-multiplier",
-      title: "机场节点倍率是什么意思 - 0.5x、1x 与 3x 倍率计费规则说明 | 一猫机场",
+      title: "机场节点倍率是什么意思 - 0.5x、1x 与 3x 倍率计费规则说明 | 一毛机场",
       desc: "通俗解释节点倍率（Traffic Multiplier）的扣费机制，以及如何在计算性价比机场时准确折算实际可用流量。",
       h1: "节点倍率与真实可用流量计算规则",
       kw: "节点倍率 流量倍率 性价比机场",
@@ -665,7 +665,7 @@ export function buildArticlePages(): BuiltPage[] {
     },
     {
       slug: "vless-trojan-hysteria2",
-      title: "VLESS、Trojan 与 Hysteria2 协议区别及各自适用环境 | 一猫机场",
+      title: "VLESS、Trojan 与 Hysteria2 协议区别及各自适用环境 | 一毛机场",
       desc: "介绍现代代理常见的 VLESS、Trojan 与基于 QUIC 的 Hysteria2 协议特点，以及对应的客户端兼容性。",
       h1: "常见代理协议对比：VLESS、Trojan 与 Hysteria2",
       kw: "VLESS Trojan Hysteria2 代理协议",
@@ -696,7 +696,7 @@ export function buildArticlePages(): BuiltPage[] {
     },
     {
       slug: "clash-subscription",
-      title: "Clash 订阅链接与规则分流原理解析 - 绕过大陆与直连规则 | 一猫机场",
+      title: "Clash 订阅链接与规则分流原理解析 - 绕过大陆与直连规则 | 一毛机场",
       desc: "说明订阅链接（Subscription URL）的工作方式，以及 Clash / Mihomo 规则分流如何同时兼顾国内直连速度与海外访问。",
       h1: "订阅链接与 Clash 规则分流基础原理",
       kw: "Clash 订阅链接 规则分流",
@@ -726,7 +726,7 @@ export function buildArticlePages(): BuiltPage[] {
     },
     {
       slug: "tun-mode-dns-leak",
-      title: "VPN 加密隧道、TUN 模式与 DNS 泄露防护原理解析 | 一猫机场",
+      title: "VPN 加密隧道、TUN 模式与 DNS 泄露防护原理解析 | 一毛机场",
       desc: "解释为什么普通系统代理无法接管终端命令、TUN 虚拟网卡的作用，以及如何理解与防范 DNS 泄露。",
       h1: "TUN 模式、VPN 隧道与 DNS 泄露防护说明",
       kw: "vpn TUN模式 DNS泄露",
@@ -762,7 +762,7 @@ export function buildArticlePages(): BuiltPage[] {
     meta: {
       outputPath: "glossary/index.html",
       canonicalPath: "/glossary/",
-      title: "知识百科 - 机场节点、VPN 协议、倍率与分流术语解析 | 一猫机场",
+      title: "知识百科 - 机场节点、VPN 协议、倍率与分流术语解析 | 一毛机场",
       description: "用通俗准确的中文解释 IEPL/IPLC、节点倍率、VLESS/Trojan/Hysteria2、Clash 订阅分流与 TUN 模式等高频技术术语。",
       h1: "知识百科：机场与 VPN 核心术语词典",
       navKey: "glossary",

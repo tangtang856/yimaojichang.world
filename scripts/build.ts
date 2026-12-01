@@ -25,6 +25,7 @@ const STATIC_DIRS = [
 const STATIC_FILES = [
   "index.html",
   "404.html",
+  "favicon.svg",
   "robots.txt",
   "sitemap.xml",
   "sitemap-index.xml",

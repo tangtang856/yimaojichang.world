@@ -127,7 +127,7 @@ export function buildCorePages(): BuiltPage[] {
     meta: {
       outputPath: "index.html",
       canonicalPath: "/",
-      title: "一猫机场推荐与梯子 VPN 节点评估指南 - 14 大机场价格流量对照 | 一猫机场",
+      title: "一毛机场推荐与梯子 VPN 节点评估指南 - 14 大机场价格流量对照 | 一毛机场",
       description:
         "提供机场推荐、机场节点解析、性价比机场单 GB 核算、梯子推荐与 VPN 对比工具。完整收录微风网络、暮光网络、飞猫云、无忧、灵猫、隐形人、飞V等 14 家机场价格流量与直达入口。",
       h1: "2026 机场推荐与梯子 VPN 节点实用评估指南",
@@ -473,7 +473,7 @@ export function buildCorePages(): BuiltPage[] {
   const recTopics = [
     {
       slug: "budget",
-      title: "性价比机场与低预算方案选购指南 - 每 GB 成本与避坑要点 | 一猫机场",
+      title: "性价比机场与低预算方案选购指南 - 每 GB 成本与避坑要点 | 一毛机场",
       desc: "系统整理低预算与性价比机场选购思路，对比微风网络、飞V、飞猫云、萤火虫、无忧、暮光网络等低门槛方案。",
       h1: "性价比机场与低预算方案怎么选",
       kw: "性价比机场 低预算梯子 便宜机场",
@@ -487,7 +487,7 @@ export function buildCorePages(): BuiltPage[] {
     },
     {
       slug: "premium",
-      title: "高端专线与高稳定性跨境网络方案挑选标准 | 一猫机场",
+      title: "高端专线与高稳定性跨境网络方案挑选标准 | 一毛机场",
       desc: "汇总隐形人、闪跃 FlashLeap、灵猫、跨界、浪网 WaveNet 等专线或高规格方案的套餐价格、流量与协议对照。",
       h1: "高端专线方案如何评估：延迟、冗余与透明度参考",
       kw: "高端机场 专线机场 IPLC IEPL",
@@ -501,7 +501,7 @@ export function buildCorePages(): BuiltPage[] {
     },
     {
       slug: "beginner",
-      title: "新手机场与梯子入门推荐 - 零基础选购与客户端配置路径 | 一猫机场",
+      title: "新手机场与梯子入门推荐 - 零基础选购与客户端配置路径 | 一毛机场",
       desc: "专为新手打造的梯子推荐与入门攻略，覆盖低门槛机场套餐选择以及 Clash Verge Rev / v2rayNG / Shadowrocket 配置步骤。",
       h1: "新手入门指南：第一次选机场与 VPN 应该怎么开始",
       kw: "新手机场推荐 梯子推荐 新手机场",
@@ -515,7 +515,7 @@ export function buildCorePages(): BuiltPage[] {
     },
     {
       slug: "stable",
-      title: "稳定优先方案评估 - 专线架构、协议抗干扰与排查思路 | 一猫机场",
+      title: "稳定优先方案评估 - 专线架构、协议抗干扰与排查思路 | 一毛机场",
       desc: "聚焦连接稳定性，梳理 IEPL/IPLC 专线品牌以及 VLESS / Trojan / Hysteria2 协议的适用边界。",
       h1: "稳定优先方案怎么选：协议抗干扰与架构冗余分析",
       kw: "稳定机场推荐 稳定梯子 抗干扰协议",
@@ -529,7 +529,7 @@ export function buildCorePages(): BuiltPage[] {
     },
     {
       slug: "ai",
-      title: "AI 服务访问方案参考 - 地区支持与 IP 风控要点 | 一猫机场",
+      title: "AI 服务访问方案参考 - 地区支持与 IP 风控要点 | 一毛机场",
       desc: "梳理使用 ChatGPT、Claude、Midjourney、Gemini 等 AI 服务时面临的地区限制与 IP 风控问题，汇总适用品牌参考。",
       h1: "AI 服务访问方案：地区支持与 IP 风控注意事项",
       kw: "AI机场 ChatGPT 节点推荐 Claude节点",
@@ -543,7 +543,7 @@ export function buildCorePages(): BuiltPage[] {
     },
     {
       slug: "streaming",
-      title: "流媒体解锁评估指南 - 流量需求、大流量套餐与常见限制说明 | 一猫机场",
+      title: "流媒体解锁评估指南 - 流量需求、大流量套餐与常见限制说明 | 一毛机场",
       desc: "汇总适合高清视频与流媒体观看的大流量机场套餐（120GB–500GB），客观说明解锁机制与实测边界。",
       h1: "流媒体解锁能力怎么判断：大流量套餐与限制说明",
       kw: "流媒体机场 奈飞解锁 4K大流量机场",
@@ -562,7 +562,7 @@ export function buildCorePages(): BuiltPage[] {
     meta: {
       outputPath: "recommend/index.html",
       canonicalPath: "/recommend/",
-      title: "梯子推荐与机场分类选购指南 - 按预算与场景筛选 14 家机场 | 一猫机场",
+      title: "梯子推荐与机场分类选购指南 - 按预算与场景筛选 14 家机场 | 一毛机场",
       description:
         "按低预算、高端专线、新手入门、稳定优先、AI 服务与流媒体六大场景分类整理 14 家机场推荐与选购核查建议。",
       h1: "梯子推荐：按预算与使用场景选择合适方案",
@@ -650,7 +650,7 @@ export function buildCorePages(): BuiltPage[] {
     meta: {
       outputPath: "ranking/index.html",
       canonicalPath: "/ranking/",
-      title: "机场排行榜汇总 - 综合、性价比、低预算与稳定性榜单 | 一猫机场",
+      title: "机场排行榜汇总 - 综合、性价比、低预算与稳定性榜单 | 一毛机场",
       description: "汇总 14 家机场的综合排行榜、性价比每 GB 单价榜、低预算门槛榜与稳定性架构榜。",
       h1: "机场多维度排行榜汇总",
       navKey: "ranking",
@@ -719,7 +719,7 @@ export function buildCorePages(): BuiltPage[] {
   const rankingDefs = [
     {
       slug: "overall",
-      title: "2026 机场综合排行榜 - 14 家机场价格、流量与线路总览 | 一猫机场",
+      title: "2026 机场综合排行榜 - 14 家机场价格、流量与线路总览 | 一毛机场",
       desc: "综合对比微风网络、暮光网络、飞猫云、无忧、灵猫、闪跃、萤火虫、跨界、隐形人、飞V、梯子云、浪网、灵动云与全球云。",
       h1: "综合推荐排行榜（14 家机场公开参数版）",
       quickConclusion:
@@ -734,7 +734,7 @@ export function buildCorePages(): BuiltPage[] {
     },
     {
       slug: "value",
-      title: "性价比机场排行榜 - 每 GB 单价自动折算排名 | 一猫机场",
+      title: "性价比机场排行榜 - 每 GB 单价自动折算排名 | 一毛机场",
       desc: "按每 GB 单价公式排序 14 家机场：微风网络 ¥0.040/GB、飞猫云 ¥0.046/GB、飞V ¥0.049/GB，严格区分月付、年付折算与不限时包。",
       h1: "性价比排行榜：按每 GB 成本核算排序",
       quickConclusion:
@@ -748,7 +748,7 @@ export function buildCorePages(): BuiltPage[] {
     },
     {
       slug: "budget",
-      title: "低预算便宜机场排行榜 - ¥4.9 至 ¥30 入门门槛对比 | 一猫机场",
+      title: "低预算便宜机场排行榜 - ¥4.9 至 ¥30 入门门槛对比 | 一毛机场",
       desc: "按入门起步价从低到高排序 14 家机场，包含飞V ¥4.9/月、飞猫云年付折算 ¥7/月、微风网络 ¥8/月等低预算选择。",
       h1: "低预算方案排行榜：入门月付门槛与流量整理",
       quickConclusion:
@@ -762,7 +762,7 @@ export function buildCorePages(): BuiltPage[] {
     },
     {
       slug: "stable",
-      title: "稳定性评估排行榜 - IEPL/IPLC 专线与现代协议排序 | 一猫机场",
+      title: "稳定性评估排行榜 - IEPL/IPLC 专线与现代协议排序 | 一毛机场",
       desc: "优先梳理 IEPL 纯专线、IPLC 专线及支持 Hysteria2 / VLESS 的高稳定性候选品牌，附参数对照与直达入口。",
       h1: "稳定性评估排行榜（基于专线定位与协议架构）",
       quickConclusion:
@@ -900,7 +900,7 @@ export function buildCorePages(): BuiltPage[] {
     meta: {
       outputPath: "compare/index.html",
       canonicalPath: "/compare/",
-      title: "机场横向对比工具 - 14 家机场价格、流量、协议与设备对照 | 一猫机场",
+      title: "机场横向对比工具 - 14 家机场价格、流量、协议与设备对照 | 一毛机场",
       description:
         "支持从微风网络、暮光网络、飞猫云、无忧、灵猫、闪跃、萤火虫、跨界、隐形人、飞V、梯子云、浪网、灵动云、全球云中任选 2 至 4 家进行横向对比。",
       h1: "机场横向对比工具",
@@ -955,11 +955,11 @@ export function buildCorePages(): BuiltPage[] {
   const trustPages: { slug: string; title: string; desc: string; h1: string; html: string }[] = [
     {
       slug: "about",
-      title: "关于我们 - 站点定位与资料整理方式 | 一猫机场",
-      desc: "了解一猫机场资讯（yimaojichang.world）的建站初衷、14 家品牌收录方式与客观资料整理原则。",
-      h1: "关于一猫机场资讯",
+      title: "关于我们 - 站点定位与资料整理方式 | 一毛机场",
+      desc: "了解一毛机场资讯（yimaojichang.world）的建站初衷、14 家品牌收录方式与客观资料整理原则。",
+      h1: "关于一毛机场资讯",
       html: `
-        <p><strong>一猫机场资讯（yimaojichang.world）</strong>是一个面向中文用户的机场节点推荐、性价比核算与客户端教程资讯站点。</p>
+        <p><strong>一毛机场资讯（yimaojichang.world）</strong>是一个面向中文用户的机场节点推荐、性价比核算与客户端教程资讯站点。</p>
         <h2>我们解决什么问题</h2>
         <p>用户在搜索“机场推荐”、“性价比机场”或“VPN 推荐”时，经常遇到虚构测速排行、隐瞒高倍率计费与年付折算套路等问题。本站希望用结构化参数表和透明核算公式，降低信息不对称。</p>
         <h2>真实性原则</h2>
@@ -967,8 +967,8 @@ export function buildCorePages(): BuiltPage[] {
     },
     {
       slug: "contact",
-      title: "联系方式与勘误反馈 | 一猫机场",
-      desc: "如发现品牌价格变更、直达链接失效或术语表述偏差，欢迎通过指定渠道向一猫机场资讯提交勘误。",
+      title: "联系方式与勘误反馈 | 一毛机场",
+      desc: "如发现品牌价格变更、直达链接失效或术语表述偏差，欢迎通过指定渠道向一毛机场资讯提交勘误。",
       h1: "联系方式与资料勘误",
       html: `
         <p>如果你发现本站收录的服务价格发生变化、优惠码失效或教程步骤需要补充，欢迎提交勘误信息。</p>
@@ -981,8 +981,8 @@ export function buildCorePages(): BuiltPage[] {
     },
     {
       slug: "editorial-policy",
-      title: "编辑政策、排行依据与推广披露 | 一猫机场",
-      desc: "公开说明一猫机场资讯的内容来源、推荐标准、排行榜计算公式、更新机制与联盟推广链接披露。",
+      title: "编辑政策、排行依据与推广披露 | 一毛机场",
+      desc: "公开说明一毛机场资讯的内容来源、推荐标准、排行榜计算公式、更新机制与联盟推广链接披露。",
       h1: "编辑政策与评分标准",
       html: `
         <h2>1. 内容来源分类</h2>
@@ -1000,11 +1000,11 @@ export function buildCorePages(): BuiltPage[] {
     },
     {
       slug: "privacy-policy",
-      title: "隐私政策 | 一猫机场",
-      desc: "说明一猫机场资讯站（yimaojichang.world）对访问日志、本地存储与第三方服务的隐私处理规则。",
+      title: "隐私政策 | 一毛机场",
+      desc: "说明一毛机场资讯站（yimaojichang.world）对访问日志、本地存储与第三方服务的隐私处理规则。",
       h1: "隐私政策",
       html: `
-        <p>一猫机场资讯重视访客隐私。本站作为纯静态资讯网站，不设立用户注册系统，也不主动收集个人身份信息。</p>
+        <p>一毛机场资讯重视访客隐私。本站作为纯静态资讯网站，不设立用户注册系统，也不主动收集个人身份信息。</p>
         <h2>信息处理说明</h2>
         <ul>
           <li><strong>本地交互功能</strong>：站内搜索与横向对比工具均在浏览器本地运行静态数据，不会将你的筛选记录上传至后台服务器。</li>
@@ -1014,8 +1014,8 @@ export function buildCorePages(): BuiltPage[] {
     },
     {
       slug: "disclaimer",
-      title: "免责声明与合规使用提示 | 一猫机场",
-      desc: "阅读一猫机场资讯的免责声明、价格变动提示以及网络工具合规使用说明。",
+      title: "免责声明与合规使用提示 | 一毛机场",
+      desc: "阅读一毛机场资讯的免责声明、价格变动提示以及网络工具合规使用说明。",
       h1: "免责声明",
       html: `
         <p>本站（yimaojichang.world）发布的所有文章、资料档案、价格对比与客户端配置教程，仅作网络技术学习与公开商业资讯参考。</p>
@@ -1059,7 +1059,7 @@ export function buildCorePages(): BuiltPage[] {
     meta: {
       outputPath: "404.html",
       canonicalPath: "/404.html",
-      title: "页面未找到 (404) | 一猫机场",
+      title: "页面未找到 (404) | 一毛机场",
       description: "你访问的页面不存在或已迁移，请返回首页或使用站内搜索查找机场推荐、排行榜与教程。",
       h1: "404 · 页面未找到",
       noindex: true
