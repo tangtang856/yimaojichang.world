@@ -34,7 +34,7 @@
 
     if (matched.length === 0) {
       searchResults.innerHTML =
-        '<div style="padding:1rem;color:#64748b;font-size:0.92rem;">未找到匹配内容，可尝试搜索：机场推荐、性价比、Clash、WireGuard、Mullvad、Proton。</div>';
+        '<div style="padding:1rem;color:#64748b;font-size:0.92rem;">未找到匹配内容，可尝试搜索：机场推荐、性价比、微风网络、飞猫云、隐形人、Clash。</div>';
       return;
     }
 

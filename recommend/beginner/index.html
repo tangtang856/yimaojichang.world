@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>新手机场与梯子入门推荐 - 零基础选购与客户端配置路径 | 一猫机场</title>
-  <meta name="description" content="专为新手打造的梯子推荐与入门攻略，覆盖官方一键客户端与 Clash/v2rayNG 通用客户端的差异及操作顺序。">
+  <meta name="description" content="专为新手打造的梯子推荐与入门攻略，覆盖低门槛机场套餐选择以及 Clash Verge Rev / v2rayNG / Shadowrocket 配置步骤。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://yimaojichang.world/recommend/beginner/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="一猫机场资讯">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="新手机场与梯子入门推荐 - 零基础选购与客户端配置路径 | 一猫机场">
-  <meta property="og:description" content="专为新手打造的梯子推荐与入门攻略，覆盖官方一键客户端与 Clash/v2rayNG 通用客户端的差异及操作顺序。">
+  <meta property="og:description" content="专为新手打造的梯子推荐与入门攻略，覆盖低门槛机场套餐选择以及 Clash Verge Rev / v2rayNG / Shadowrocket 配置步骤。">
   <meta property="og:url" content="https://yimaojichang.world/recommend/beginner/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="新手机场与梯子入门推荐 - 零基础选购与客户端配置路径 | 一猫机场">
-  <meta name="twitter:description" content="专为新手打造的梯子推荐与入门攻略，覆盖官方一键客户端与 Clash/v2rayNG 通用客户端的差异及操作顺序。">
+  <meta name="twitter:description" content="专为新手打造的梯子推荐与入门攻略，覆盖低门槛机场套餐选择以及 Clash Verge Rev / v2rayNG / Shadowrocket 配置步骤。">
   <link rel="stylesheet" href="../../css/style.css">
   <script type="application/ld+json">
   {
@@ -80,85 +80,193 @@
     <section class="section">
       <div class="container">
         <h1>新手入门指南：第一次选机场与 VPN 应该怎么开始</h1>
-        <p style="max-width:780px;">如果你之前从未配置过代理工具，最大障碍往往不是速度，而是分不清客户端、订阅链接与协议格式。建议从界面直观或生态文档清晰的方案入手。</p>
+        <p style="max-width:780px;">第一次接触机场订阅时，建议选择套餐清晰、协议通用且月付试错成本低的品牌，避免一开始就购买复杂或长周期绑定方案。</p>
 
         <div class="callout" style="max-width:860px;">
           <span class="callout-title">本场景核查要点</span>
           <ul style="margin:0;">
-            <li>官方自研客户端（如 Mullvad、Proton VPN）安装即用，无需手动折腾分流规则。</li>
-            <li>若选用支持订阅链接的代理机场，需提前在教程中心了解对应系统的客户端软件。</li>
-            <li>切勿使用来路不明的破解版软件或来源可疑的第三方修改端。</li>
+            <li>从标准月付入门（如飞V ¥4.9、微风网络 ¥8、飞猫云月付 ¥16 或无忧 ¥19）。</li>
+            <li>下单后在后台复制 Clash 或通用订阅链接，参照对应平台教程导入客户端。</li>
+            <li>开启规则（Rule）分流模式，确保访问国内网站直接直连不走节点流量。</li>
           </ul>
         </div>
 
-        <h2 style="margin-top:2rem;">相关核验品牌参考</h2>
-        <p class="section-desc" style="margin-bottom:1.25rem;">以下条目展示已核对的官方公开资料；本地实际测速与专项解锁状态统一标注为“尚未核实”。</p>
+        <h2 style="margin-top:2rem;">符合本场景的机场参考（8 家）</h2>
+        <p class="section-desc" style="margin-bottom:1.25rem;">以下条目均包含公开套餐价格、起步流量与直达官网入口；本地实测速率与解锁状态标为“尚未核实”。</p>
         <div class="grid grid-3">
           <article class="card">
         <div class="card-meta">
-          <span class="tag tag-blue">官方资料核验</span>
-          <span class="tag">2026-12-01</span>
+          <span class="tag tag-blue">IEPL/IPLC</span>
+          <span class="tag tag-ok">优惠码: weifeng90</span>
         </div>
-        <h3 class="card-title"><a href="../../airport/mullvad-vpn/index.html">Mullvad VPN</a></h3>
-        <p style="font-size:0.92rem;margin-bottom:0.25rem;">以透明统一定价和隐私保护著称的瑞典 VPN 服务，不设长期捆绑折扣，月付统一 5 欧元，支持 WireGuard 与多种混淆隧道。</p>
+        <h3 class="card-title"><a href="../../airport/breezenet/index.html">微风网络 Breezenet</a></h3>
+        <p style="font-size:0.92rem;margin-bottom:0.25rem;">IEPL/IPLC 专线网络架构，入门月付 ¥8 起享 200GB 大流量，支持 VLESS、Shadowsocks 与 Trojan 协议。</p>
         <div class="kv-list">
-          <div class="kv-row"><span class="kv-label">适合人群</span><span class="kv-val">重视匿名注册与隐私透明度的桌面/移动端用户</span></div>
-          <div class="kv-row"><span class="kv-label">起步价格</span><span class="kv-val">EUR 5/月起</span></div>
-          <div class="kv-row"><span class="kv-label">套餐流量</span><span class="kv-val">官方不限流量</span></div>
-          <div class="kv-row"><span class="kv-label">支持协议</span><span class="kv-val">WireGuard / WireGuard over Shadowsocks</span></div>
+          <div class="kv-row"><span class="kv-label">适合人群</span><span class="kv-val">追求低单价与大流量的性价比用户</span></div>
+          <div class="kv-row"><span class="kv-label">起步价格</span><span class="kv-val">¥8/月起</span></div>
+          <div class="kv-row"><span class="kv-label">套餐流量</span><span class="kv-val">200 GB/月</span></div>
+          <div class="kv-row"><span class="kv-label">线路 / 协议</span><span class="kv-val">IEPL/IPLC · VLESS/Shadowsocks</span></div>
         </div>
-        <p style="font-size:0.88rem;margin:0;"><strong>主要优点：</strong>价格高度透明，固定 €5/月，无首年低价次年涨价套路</p>
-        <p style="font-size:0.88rem;margin:0;color:#b45309;"><strong>注意事项：</strong>不支持常规按流量计费的低价入门包</p>
-        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <a class="btn btn-primary btn-sm" href="../../airport/mullvad-vpn/index.html">查看详情</a>
-          <a class="btn btn-secondary btn-sm" href="../../review/mullvad-vpn/index.html">独立评测</a>
+        <p style="font-size:0.88rem;margin:0;"><strong>主要优点：</strong>¥8/月起步即可使用 200GB 流量，按每 GB ¥0.040 核算处于低价梯队</p>
+        <p style="font-size:0.88rem;margin:0;color:#b45309;"><strong>注意事项：</strong>入门版在特大促销期节点可能触发智能排队</p>
+        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
+          <a class="btn btn-secondary btn-sm" href="../../airport/breezenet/index.html">查看详情</a>
+          <a class="btn btn-secondary btn-sm" href="../../review/breezenet/index.html">评测</a>
         </div>
       </article>
           <article class="card">
         <div class="card-meta">
-          <span class="tag tag-blue">官方资料核验</span>
-          <span class="tag">2026-12-01</span>
+          <span class="tag tag-blue">专线节点</span>
+          
         </div>
-        <h3 class="card-title"><a href="../../airport/proton-vpn/index.html">Proton VPN</a></h3>
-        <p style="font-size:0.92rem;margin-bottom:0.25rem;">由瑞士 Proton AG 运营的开源审计 VPN 服务，提供永久免费不限流量基础档与 Plus 高阶档，内置 Stealth 抗干扰协议。</p>
+        <h3 class="card-title"><a href="../../airport/muguang/index.html">暮光网络</a></h3>
+        <p style="font-size:0.92rem;margin-bottom:0.25rem;">专线节点网络架构，标准月付 ¥20 起含 120GB 流量，支持 VLESS 与 Shadowsocks 协议，兼顾 4–6 台设备在线。</p>
         <div class="kv-list">
-          <div class="kv-row"><span class="kv-label">适合人群</span><span class="kv-val">希望先用官方免费、无流量限制方案入门的新手用户</span></div>
-          <div class="kv-row"><span class="kv-label">起步价格</span><span class="kv-val">免费档 $0 起（付费 USD 9.99/月）</span></div>
-          <div class="kv-row"><span class="kv-label">套餐流量</span><span class="kv-val">官方不限流量</span></div>
-          <div class="kv-row"><span class="kv-label">支持协议</span><span class="kv-val">WireGuard / OpenVPN (UDP/TCP)</span></div>
+          <div class="kv-row"><span class="kv-label">适合人群</span><span class="kv-val">预算中等的办公与视频用户</span></div>
+          <div class="kv-row"><span class="kv-label">起步价格</span><span class="kv-val">¥20/月起</span></div>
+          <div class="kv-row"><span class="kv-label">套餐流量</span><span class="kv-val">120 GB/月</span></div>
+          <div class="kv-row"><span class="kv-label">线路 / 协议</span><span class="kv-val">专线节点 · VLESS/Shadowsocks</span></div>
         </div>
-        <p style="font-size:0.88rem;margin:0;"><strong>主要优点：</strong>提供真正无流量上限的永久免费档，适合零预算先体验基础加密隧道</p>
-        <p style="font-size:0.88rem;margin:0;color:#b45309;"><strong>注意事项：</strong>按月单买 Plus 价格偏高（标准约 $9.99/月），需长期预付才划算</p>
-        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <a class="btn btn-primary btn-sm" href="../../airport/proton-vpn/index.html">查看详情</a>
-          <a class="btn btn-secondary btn-sm" href="../../review/proton-vpn/index.html">独立评测</a>
+        <p style="font-size:0.88rem;margin:0;"><strong>主要优点：</strong>专线节点架构，支持 VLESS 协议</p>
+        <p style="font-size:0.88rem;margin:0;color:#b45309;"><strong>注意事项：</strong>设备数限制在 4–6 台</p>
+        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
+          <a class="btn btn-secondary btn-sm" href="../../airport/muguang/index.html">查看详情</a>
+          <a class="btn btn-secondary btn-sm" href="../../review/muguang/index.html">评测</a>
         </div>
       </article>
           <article class="card">
         <div class="card-meta">
-          <span class="tag tag-blue">官方资料核验</span>
-          <span class="tag">2026-12-01</span>
+          <span class="tag tag-blue">IEPL/IPLC / 优质中转</span>
+          <span class="tag tag-ok">优惠码: flycat888</span>
         </div>
-        <h3 class="card-title"><a href="../../airport/windscribe/index.html">Windscribe</a></h3>
-        <p style="font-size:0.92rem;margin-bottom:0.25rem;">灵活度极高的跨平台 VPN，亮点在于全平台不限同时在线设备数量，并提供免费额度及低至 $3/月的自定义地区 Build-A-Plan 套餐。</p>
+        <h3 class="card-title"><a href="../../airport/feimaoyun/index.html">飞猫云</a></h3>
+        <p style="font-size:0.92rem;margin-bottom:0.25rem;">IEPL/IPLC 与优质中转线路结合，年付折算约 ¥7/月起（150GB/月），标准月付 ¥16 起（350GB/月）。</p>
         <div class="kv-list">
-          <div class="kv-row"><span class="kv-label">适合人群</span><span class="kv-val">拥有多台电脑、手机、平板且不想受设备上限约束的用户</span></div>
-          <div class="kv-row"><span class="kv-label">起步价格</span><span class="kv-val">免费档 $0 起（付费 USD 3/月）</span></div>
-          <div class="kv-row"><span class="kv-label">套餐流量</span><span class="kv-val">10 GB/月</span></div>
-          <div class="kv-row"><span class="kv-label">支持协议</span><span class="kv-val">WireGuard / OpenVPN (UDP/TCP)</span></div>
+          <div class="kv-row"><span class="kv-label">适合人群</span><span class="kv-val">预算有限的入门用户</span></div>
+          <div class="kv-row"><span class="kv-label">起步价格</span><span class="kv-val">¥7/月起（年付折算）</span></div>
+          <div class="kv-row"><span class="kv-label">套餐流量</span><span class="kv-val">150 GB/月</span></div>
+          <div class="kv-row"><span class="kv-label">线路 / 协议</span><span class="kv-val">IEPL/IPLC / 优质中转 · Shadowsocks/V2Ray</span></div>
         </div>
-        <p style="font-size:0.88rem;margin:0;"><strong>主要优点：</strong>不限设备数量，适合设备极多或家庭多终端共用场景</p>
-        <p style="font-size:0.88rem;margin:0;color:#b45309;"><strong>注意事项：</strong>免费版 10GB/月不适合高清视频或大文件下载</p>
-        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <a class="btn btn-primary btn-sm" href="../../airport/windscribe/index.html">查看详情</a>
-          <a class="btn btn-secondary btn-sm" href="../../review/windscribe/index.html">独立评测</a>
+        <p style="font-size:0.88rem;margin:0;"><strong>主要优点：</strong>年付折算约 ¥7/月、标准月付 ¥16/月含 350GB，单 GB 成本约 ¥0.046–¥0.047</p>
+        <p style="font-size:0.88rem;margin:0;color:#b45309;"><strong>注意事项：</strong>¥7/月属于年付折算门槛，单月无绑定购买为 ¥16/月起</p>
+        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
+          <a class="btn btn-secondary btn-sm" href="../../airport/feimaoyun/index.html">查看详情</a>
+          <a class="btn btn-secondary btn-sm" href="../../review/feimaoyun/index.html">评测</a>
+        </div>
+      </article>
+          <article class="card">
+        <div class="card-meta">
+          <span class="tag tag-blue">IPLC</span>
+          <span class="tag tag-ok">优惠码: wuyou666</span>
+        </div>
+        <h3 class="card-title"><a href="../../airport/wuyou/index.html">无忧</a></h3>
+        <p style="font-size:0.92rem;margin-bottom:0.25rem;">IPLC 专线链路架构，基础月付 ¥19 起含 100GB 均衡配额，进阶月付 ¥36 含 260GB，支持 Shadowsocks 与 V2Ray。</p>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-label">适合人群</span><span class="kv-val">偏向 IPLC 专线稳定连接、日常流量在 100GB 左右的用户</span></div>
+          <div class="kv-row"><span class="kv-label">起步价格</span><span class="kv-val">¥19/月起</span></div>
+          <div class="kv-row"><span class="kv-label">套餐流量</span><span class="kv-val">100 GB/月</span></div>
+          <div class="kv-row"><span class="kv-label">线路 / 协议</span><span class="kv-val">IPLC · Shadowsocks/V2Ray</span></div>
+        </div>
+        <p style="font-size:0.88rem;margin:0;"><strong>主要优点：</strong>¥19/月入门门槛进入 IPLC 专线阵营，起步成本相对亲民</p>
+        <p style="font-size:0.88rem;margin:0;color:#b45309;"><strong>注意事项：</strong>基础版 400 Mbps 端口带宽标称处于中等水平</p>
+        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
+          <a class="btn btn-secondary btn-sm" href="../../airport/wuyou/index.html">查看详情</a>
+          <a class="btn btn-secondary btn-sm" href="../../review/wuyou/index.html">评测</a>
+        </div>
+      </article>
+          <article class="card">
+        <div class="card-meta">
+          <span class="tag tag-blue">优质线路</span>
+          <span class="tag tag-ok">优惠码: firefly</span>
+        </div>
+        <h3 class="card-title"><a href="../../airport/firefly/index.html">萤火虫（Firefly）</a></h3>
+        <p style="font-size:0.92rem;margin-bottom:0.25rem;">优质线路与 VLESS/Trojan 协议方案，年付折算约 ¥8/月起（60GB/月），标准月付 ¥16 起（160GB/月）。</p>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-label">适合人群</span><span class="kv-val">轻度网页检索与文字 AI 使用者</span></div>
+          <div class="kv-row"><span class="kv-label">起步价格</span><span class="kv-val">¥8/月起（年付折算）</span></div>
+          <div class="kv-row"><span class="kv-label">套餐流量</span><span class="kv-val">60 GB/月</span></div>
+          <div class="kv-row"><span class="kv-label">线路 / 协议</span><span class="kv-val">优质线路 · VLESS/Trojan</span></div>
+        </div>
+        <p style="font-size:0.88rem;margin:0;"><strong>主要优点：</strong>标准月付 ¥16 含 160GB（单 GB 仅 ¥0.100），轻量年付折算约 ¥8/月</p>
+        <p style="font-size:0.88rem;margin:0;color:#b45309;"><strong>注意事项：</strong>入门年付折算档仅 60GB/月且限 3 台设备</p>
+        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="https://vip02.fireflyaff.com/#/?code=uTKLkAyC" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
+          <a class="btn btn-secondary btn-sm" href="../../airport/firefly/index.html">查看详情</a>
+          <a class="btn btn-secondary btn-sm" href="../../review/firefly/index.html">评测</a>
+        </div>
+      </article>
+          <article class="card">
+        <div class="card-meta">
+          <span class="tag tag-blue">优化线路</span>
+          
+        </div>
+        <h3 class="card-title"><a href="../../airport/feiv/index.html">飞V</a></h3>
+        <p style="font-size:0.92rem;margin-bottom:0.25rem;">超低门槛入门代表，轻量月付 ¥4.9 起含 100GB 流量，另提供 ¥29 200GB 不限时流量包，支持 Trojan 与 V2Ray。</p>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-label">适合人群</span><span class="kv-val">学生党与极低预算用户</span></div>
+          <div class="kv-row"><span class="kv-label">起步价格</span><span class="kv-val">¥4.9/月起</span></div>
+          <div class="kv-row"><span class="kv-label">套餐流量</span><span class="kv-val">100 GB/月</span></div>
+          <div class="kv-row"><span class="kv-label">线路 / 协议</span><span class="kv-val">优化线路 · Trojan/V2Ray</span></div>
+        </div>
+        <p style="font-size:0.88rem;margin:0;"><strong>主要优点：</strong>¥4.9/月含 100GB，单 GB 成本仅 ¥0.049，试错成本极低</p>
+        <p style="font-size:0.88rem;margin:0;color:#b45309;"><strong>注意事项：</strong>属于优化公网线路而非专线，晚高峰带宽表现存在波动可能</p>
+        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="https://varnexa.flyvaff.com/#/?code=Ks7qO8qe" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
+          <a class="btn btn-secondary btn-sm" href="../../airport/feiv/index.html">查看详情</a>
+          <a class="btn btn-secondary btn-sm" href="../../review/feiv/index.html">评测</a>
+        </div>
+      </article>
+          <article class="card">
+        <div class="card-meta">
+          <span class="tag tag-blue">优化节点</span>
+          
+        </div>
+        <h3 class="card-title"><a href="../../airport/lingdongcloud/index.html">灵动云</a></h3>
+        <p style="font-size:0.92rem;margin-bottom:0.25rem;">优化节点加速架构，月付 ¥20 起提供 100GB 均衡流量，畅享版 ¥36 含 260GB，采用 Trojan 与 Shadowsocks 协议。</p>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-label">适合人群</span><span class="kv-val">偏好简单直观套餐配置、日常使用 100GB–260GB 的个人用户</span></div>
+          <div class="kv-row"><span class="kv-label">起步价格</span><span class="kv-val">¥20/月起</span></div>
+          <div class="kv-row"><span class="kv-label">套餐流量</span><span class="kv-val">100 GB/月</span></div>
+          <div class="kv-row"><span class="kv-label">线路 / 协议</span><span class="kv-val">优化节点 · Trojan/Shadowsocks</span></div>
+        </div>
+        <p style="font-size:0.88rem;margin:0;"><strong>主要优点：</strong>100GB/¥20 与 260GB/¥36 阶梯清晰，适合按需选用</p>
+        <p style="font-size:0.88rem;margin:0;color:#b45309;"><strong>注意事项：</strong>促销折扣活动相对较少，基础单价为 ¥0.200/GB</p>
+        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="https://varnexa.lingdongaff.com/#/?code=kd4yTgUr" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
+          <a class="btn btn-secondary btn-sm" href="../../airport/lingdongcloud/index.html">查看详情</a>
+          <a class="btn btn-secondary btn-sm" href="../../review/lingdongcloud/index.html">评测</a>
+        </div>
+      </article>
+          <article class="card">
+        <div class="card-meta">
+          <span class="tag tag-blue">中转优化</span>
+          <span class="tag tag-ok">优惠码: tt88</span>
+        </div>
+        <h3 class="card-title"><a href="../../airport/quanqiuyun/index.html">全球云</a></h3>
+        <p style="font-size:0.92rem;margin-bottom:0.25rem;">深度优化中转架构，月付 ¥20 起含 120GB 经典配额，海量版 ¥38 含 300GB，支持 VLESS 与 Trojan 双协议。</p>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-label">适合人群</span><span class="kv-val">注重协议现代性与价格平衡的新手及日常流媒体用户</span></div>
+          <div class="kv-row"><span class="kv-label">起步价格</span><span class="kv-val">¥20/月起</span></div>
+          <div class="kv-row"><span class="kv-label">套餐流量</span><span class="kv-val">120 GB/月</span></div>
+          <div class="kv-row"><span class="kv-label">线路 / 协议</span><span class="kv-val">中转优化 · VLESS/Trojan</span></div>
+        </div>
+        <p style="font-size:0.88rem;margin:0;"><strong>主要优点：</strong>同时提供 VLESS 与 Trojan 两种主流现代协议</p>
+        <p style="font-size:0.88rem;margin:0;color:#b45309;"><strong>注意事项：</strong>定位中转优化，理论延迟略高于纯内网专线</p>
+        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="https://sswdh.gcvipaff.com/#/?code=8N1mSmYo" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
+          <a class="btn btn-secondary btn-sm" href="../../airport/quanqiuyun/index.html">查看详情</a>
+          <a class="btn btn-secondary btn-sm" href="../../review/quanqiuyun/index.html">评测</a>
         </div>
       </article>
         </div>
 
         <div class="card-muted" style="margin-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
           <div>
-            <strong>下一步建议：</strong>查看完整<a href="../../ranking/overall/index.html">综合排行榜</a>或<a href="../../ranking/value/index.html">性价比排行榜</a>，也可以使用<a href="../../compare/index.html">横向对比工具</a>并排核对参数。
+            <strong>下一步建议：</strong>查看<a href="../../ranking/value/index.html">性价比排行榜</a>按单 GB 成本排序，或打开<a href="../../compare/index.html">横向对比工具</a>逐项对比。
           </div>
           <a class="btn btn-primary btn-sm" href="../../ranking/overall/index.html">前往排行榜</a>
         </div>

@@ -402,42 +402,42 @@ export function buildArticlePages(): BuiltPage[] {
       ],
       sources: [
         "一猫机场编辑部方法论整理",
-        "Mullvad / Proton VPN / IVPN 官方公开条款结构参考"
+        "IEPL/IPLC 专线与中转机场套餐公开参数结构参考"
       ]
     },
     {
       slug: "vpn-vs-airport",
       title: "VPN 与机场节点的本质区别：协议、路线与选型对比 | 一猫机场",
-      desc: "从底层协议、流量计费方式、分流能力、客户端生态和隐私主体五个角度，全面对比传统 VPN 与中文语境下的机场节点。",
+      desc: "从底层协议、流量计费方式、分流能力、客户端生态和线路架构五个角度，全面对比传统 VPN 与中文语境下的机场节点。",
       h1: "VPN 与机场节点的本质区别：协议、路线与选型对比",
       kw: "vpn机场 vpn推荐 机场节点 区别",
       summary:
-        "很多人把“机场”和“VPN”混为一谈，实际上两者在网络协议、分流机制、计费模式与服务主体上有明显差异。弄清区别才能避免买到不合用场景的产品。",
+        "很多人把“机场”和“VPN”混为一谈，实际上两者在网络协议、分流机制、计费模式与线路结构上有明显差异。弄清区别才能避免买到不合用场景的产品。",
       sections: [
         {
           heading: "一、协议与路由机制差异",
           paragraphs: [
-            "传统商业 VPN（如 Mullvad、Proton VPN、IVPN）以系统级加密隧道为主（WireGuard / OpenVPN），默认接管整机流量，强项在于设备到 VPN 网关的端到端加密与隐私审计。",
-            "代理机场则多围绕应用层代理与规则分流构建，常用 VLESS、Trojan、Shadowsocks、Hysteria2 协议，搭配客户端规则实现“国内直连、海外走节点”。"
+            "传统商业 VPN 以系统级加密隧道为主（如 WireGuard / OpenVPN），默认接管整机流量；",
+            "而代理机场则围绕应用层代理与规则分流构建，常用 VLESS、Trojan、Shadowsocks、Hysteria2 协议，搭配 Clash Verge Rev、v2rayNG 或 Shadowrocket 实现“国内直连、海外走节点”。"
           ]
         },
         {
           heading: "二、计费模式与价格结构",
           paragraphs: [
-            "商业 VPN 普遍不限流量、按订阅时长（月付/年付）收费，月均价格多在 $3–$10 之间；代理机场通常按月分配固定流量配额（例如 100GB–500GB），并通过节点倍率区分线路成本。"
+            "传统商业 VPN 常按订阅时长不限流量收费；而中文机场普遍按月分配固定流量配额（例如 100GB–500GB），并通过专线与中转节点区分价格档位，入门月付可低至 ¥4.9–¥20。"
           ]
         },
         {
           heading: "三、该如何根据需求抉择",
           paragraphs: [
-            "如果你更看重公司主体公开透明、独立第三方安全审计、匿名注册和开箱即用客户端，商业 VPN 更契合；如果你需要极其细粒度的分流规则或针对特定跨境路由优化，则需进一步评估具备透明架构的代理方案。"
+            "如果你需要细粒度的国内直连与海外分流规则、多地区节点快速切换以及更灵活的月度流量价格档位（如本站收录的 14 家机场），代理机场生态会更契合日常使用习惯。"
           ]
         }
       ],
       relatedLinks: [
         { label: "推荐专题：按场景筛选合适方案", path: "recommend/index.html" },
         { label: "知识百科：TUN 模式与 VPN 隧道区别", path: "glossary/tun-mode-dns-leak/index.html" },
-        { label: "品牌资料：Mullvad VPN 官方参数", path: "airport/mullvad-vpn/index.html" }
+        { label: "品牌资料：微风网络 Breezenet 参数档案", path: "airport/breezenet/index.html" }
       ],
       sources: [
         "WireGuard / OpenVPN 官方技术白皮书",

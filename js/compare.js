@@ -1,4 +1,4 @@
-/* 机场与 VPN 横向对比工具（数据源由 src/data/airports.ts 同步生成） */
+/* 机场横向对比工具（数据源由 src/data/airports.ts 同步生成） */
 (function () {
   "use strict";
 
@@ -27,24 +27,17 @@
   }
 
   function formatPrice(a) {
-    if (a.startingPrice === 0) {
-      var paid = a.plans.find(function (p) {
-        return p.price > 0;
-      });
-      return paid
-        ? "免费档 $0 起 / 付费 " + paid.currency + " " + paid.price + "/月"
-        : "免费起步（" + (a.currency || "USD") + " 0）";
-    }
-    return a.startingPrice !== undefined
-      ? (a.currency || "") + " " + a.startingPrice + "/月起"
-      : "尚未核实";
+    if (a.startingPrice === undefined) return "尚未核实";
+    var unit = a.currency === "CNY" ? "¥" : (a.currency || "") + " ";
+    return unit + a.startingPrice + "/月起" + (a.couponCode ? "（券: " + a.couponCode + "）" : "");
   }
 
   function formatQuota(a) {
     var parts = a.plans.map(function (p) {
-      if (p.dataGb === null) return p.name + "：官方不限流量";
+      if (p.dataGb === null) return p.name + "：不限流量";
       if (p.dataGb === undefined) return p.name + "：尚未核实";
-      return p.name + "：" + p.dataGb + " GB";
+      var cycle = p.billingCycle === "annual" ? "（年付折算/月）" : p.isUnlimitedTime ? "（不限时）" : "/月";
+      return p.name + "：" + p.dataGb + " GB" + cycle;
     });
     return parts.join("<br>");
   }
@@ -52,17 +45,18 @@
   function formatPerGb(a) {
     var notes = [];
     a.plans.forEach(function (p) {
+      var unit = p.currency === "CNY" ? "¥" : p.currency + " ";
       if (!p.verified) {
         notes.push(p.name + "：尚未核实");
       } else if (p.isUnlimitedTime) {
-        notes.push(p.name + "：不限时流量包不按月折算");
+        notes.push(p.name + "：¥" + (p.price / p.dataGb).toFixed(3) + "/GB（不限时包，不参与月付排序）");
       } else if (p.dataGb === null) {
-        notes.push(p.name + "：不限流量（按时间计费）");
+        notes.push(p.name + "：不限流量");
       } else if (typeof p.dataGb === "number" && p.dataGb > 0) {
         var mult = p.multiplier || 1;
         var months = p.billingCycle === "annual" ? 12 : 1;
         var cost = (p.price / ((p.dataGb / mult) * months)).toFixed(3);
-        notes.push(p.name + "：" + p.currency + " " + cost + "/GB");
+        notes.push(p.name + "：" + unit + cost + "/GB");
       }
     });
     return notes.length ? notes.join("<br>") : "尚未核实";
@@ -129,39 +123,15 @@
       .filter(Boolean);
 
     var rows = [
-      { label: "起步价格（官方公开）", fn: formatPrice },
+      { label: "起步价格", fn: formatPrice },
+      { label: "线路架构", fn: function (a) { return escapeHtml(a.lineType || "尚未核实"); } },
       { label: "套餐流量", fn: formatQuota },
       { label: "每 GB 成本核算", fn: formatPerGb },
-      {
-        label: "节点地区",
-        fn: function (a) {
-          return escapeHtml(a.regions.join("、"));
-        }
-      },
-      {
-        label: "支持协议",
-        fn: function (a) {
-          return escapeHtml(a.protocols.join("、"));
-        }
-      },
-      {
-        label: "设备限制",
-        fn: function (a) {
-          return escapeHtml(a.deviceLimit || "尚未核实");
-        }
-      },
-      {
-        label: "AI 服务支持",
-        fn: function (a) {
-          return escapeHtml((a.aiSupport || ["尚未核实"]).join("；"));
-        }
-      },
-      {
-        label: "流媒体支持",
-        fn: function (a) {
-          return escapeHtml((a.streamingSupport || ["尚未核实"]).join("；"));
-        }
-      },
+      { label: "节点地区", fn: function (a) { return escapeHtml(a.regions.join("、")); } },
+      { label: "支持协议", fn: function (a) { return escapeHtml(a.protocols.join("、")); } },
+      { label: "设备限制", fn: function (a) { return escapeHtml(a.deviceLimit || "尚未核实"); } },
+      { label: "AI 支持", fn: function (a) { return escapeHtml((a.aiSupport || ["尚未核实"]).join("、")); } },
+      { label: "流媒体支持", fn: function (a) { return escapeHtml((a.streamingSupport || ["尚未核实"]).join("、")); } },
       {
         label: "主要优点",
         fn: function (a) {
@@ -169,30 +139,28 @@
         }
       },
       {
-        label: "局限与注意事项",
+        label: "注意事项与缺点",
         fn: function (a) {
           return "<ul style='margin:0;padding-left:1.1rem;'>" + a.disadvantages.map(function (x) { return "<li>" + escapeHtml(x) + "</li>"; }).join("") + "</ul>";
         }
       },
       {
-        label: "核验状态",
+        label: "详情与直达",
         fn: function (a) {
-          return "官方公开资料已核对（" + escapeHtml(a.lastVerified || "尚未核实") + "），本地测速尚未核实";
-        }
-      },
-      {
-        label: "详情与评测",
-        fn: function (a) {
+          var aff = a.affiliateUrl
+            ? ' · <a href="' + escapeHtml(a.affiliateUrl) + '" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>'
+            : "";
           return (
             '<a href="' +
             rootPrefix +
             "airport/" +
             escapeHtml(a.slug) +
-            '/index.html">资料页</a> · <a href="' +
+            '/index.html">资料</a> · <a href="' +
             rootPrefix +
             "review/" +
             escapeHtml(a.slug) +
-            '/index.html">深度评测</a>'
+            '/index.html">评测</a>' +
+            aff
           );
         }
       }

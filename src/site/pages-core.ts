@@ -1,5 +1,5 @@
 import { AIRPORTS, Airport, calculatePerGbCost } from "../data/airports.js";
-import { LAST_UPDATED, PageMeta, SITE_DOMAIN, SITE_FULL_NAME, escapeHtml, getDepth, rel } from "./layout.js";
+import { LAST_UPDATED, PageMeta, SITE_DOMAIN, SITE_FULL_NAME, escapeHtml, rel } from "./layout.js";
 
 export interface BuiltPage {
   meta: PageMeta;
@@ -7,26 +7,44 @@ export interface BuiltPage {
 }
 
 function formatPriceLabel(a: Airport): string {
-  if (a.startingPrice === 0) {
-    const paid = a.plans.find((p) => p.price > 0);
-    return paid ? `免费档 $0 起（付费 ${paid.currency} ${paid.price}/月）` : "免费起步";
-  }
-  return a.startingPrice !== undefined ? `${a.currency || ""} ${a.startingPrice}/月起` : "尚未核实";
+  if (a.startingPrice === undefined) return "尚未核实";
+  const prefix = a.currency === "CNY" ? "¥" : `${a.currency || ""} `;
+  const firstPlan = a.plans[0];
+  const cycleNote = firstPlan?.billingCycle === "annual" ? "（年付折算）" : "";
+  return `${prefix}${a.startingPrice}/月起${cycleNote}`;
 }
 
 function formatQuotaSummary(a: Airport): string {
   const first = a.plans[0];
   if (!first) return "尚未核实";
-  if (first.dataGb === null) return "官方不限流量";
+  if (first.dataGb === null) return "不限流量";
   if (first.dataGb === undefined) return "尚未核实";
   return `${first.dataGb} GB/月`;
 }
 
+function getBestMonthlyPerGb(a: Airport): number | null {
+  let min: number | null = null;
+  for (const p of a.plans) {
+    const c = calculatePerGbCost(p);
+    if (c !== null && (min === null || c < min)) {
+      min = c;
+    }
+  }
+  return min;
+}
+
 function renderAirportCard(a: Airport, depth: number): string {
+  const affBtn = a.affiliateUrl
+    ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>`
+    : "";
+  const couponTag = a.couponCode
+    ? `<span class="tag tag-ok">优惠码: ${escapeHtml(a.couponCode)}</span>`
+    : "";
+
   return `<article class="card">
         <div class="card-meta">
-          <span class="tag tag-blue">官方资料核验</span>
-          <span class="tag">${escapeHtml(a.lastVerified || "尚未核实")}</span>
+          <span class="tag tag-blue">${escapeHtml(a.lineType)}</span>
+          ${couponTag}
         </div>
         <h3 class="card-title"><a href="${rel(depth, `airport/${a.slug}/index.html`)}">${escapeHtml(a.name)}</a></h3>
         <p style="font-size:0.92rem;margin-bottom:0.25rem;">${escapeHtml(a.description)}</p>
@@ -34,13 +52,14 @@ function renderAirportCard(a: Airport, depth: number): string {
           <div class="kv-row"><span class="kv-label">适合人群</span><span class="kv-val">${escapeHtml(a.suitableFor[0] || "尚未核实")}</span></div>
           <div class="kv-row"><span class="kv-label">起步价格</span><span class="kv-val">${escapeHtml(formatPriceLabel(a))}</span></div>
           <div class="kv-row"><span class="kv-label">套餐流量</span><span class="kv-val">${escapeHtml(formatQuotaSummary(a))}</span></div>
-          <div class="kv-row"><span class="kv-label">支持协议</span><span class="kv-val">${escapeHtml(a.protocols.slice(0, 2).join(" / "))}</span></div>
+          <div class="kv-row"><span class="kv-label">线路 / 协议</span><span class="kv-val">${escapeHtml(a.lineType)} · ${escapeHtml(a.protocols.slice(0, 2).join("/"))}</span></div>
         </div>
         <p style="font-size:0.88rem;margin:0;"><strong>主要优点：</strong>${escapeHtml(a.advantages[0])}</p>
         <p style="font-size:0.88rem;margin:0;color:#b45309;"><strong>注意事项：</strong>${escapeHtml(a.disadvantages[0])}</p>
-        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <a class="btn btn-primary btn-sm" href="${rel(depth, `airport/${a.slug}/index.html`)}">查看详情</a>
-          <a class="btn btn-secondary btn-sm" href="${rel(depth, `review/${a.slug}/index.html`)}">独立评测</a>
+        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
+          ${affBtn}
+          <a class="btn btn-secondary btn-sm" href="${rel(depth, `airport/${a.slug}/index.html`)}">查看详情</a>
+          <a class="btn btn-secondary btn-sm" href="${rel(depth, `review/${a.slug}/index.html`)}">评测</a>
         </div>
       </article>`;
 }
@@ -48,7 +67,7 @@ function renderAirportCard(a: Airport, depth: number): string {
 export function buildCorePages(): BuiltPage[] {
   const pages: BuiltPage[] = [];
 
-  // 1. 首页 (index.html) - 严格包含 13 个 Section
+  // 1. 首页 (index.html)
   const homeDepth = 0;
   const homeFaqSchema = {
     "@context": "https://schema.org",
@@ -59,7 +78,7 @@ export function buildCorePages(): BuiltPage[] {
         name: "机场推荐和传统 VPN 推荐有什么本质区别？",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "传统商业 VPN 多基于 WireGuard/OpenVPN 官方客户端且常设不限流量按月计费；中文语境中的“机场”多指提供 Shadowsocks、VLESS、Trojan 或 Hysteria2 节点订阅的服务，需搭配 Clash Verge Rev、Shadowrocket 等第三方客户端并按月流量计费。"
+          text: "中文语境中的“机场”多指提供 Shadowsocks、VLESS、Trojan 或 Hysteria2 节点订阅的服务，需搭配 Clash Verge Rev、Shadowrocket 或 v2rayNG 客户端并按月流量计费；传统商业 VPN 多使用官方自研 WireGuard/OpenVPN 客户端并按时间计费。"
         }
       },
       {
@@ -67,15 +86,15 @@ export function buildCorePages(): BuiltPage[] {
         name: "性价比机场怎么判断才不容易踩坑？",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "先核算每 GB 真实单价（套餐价格 ÷ 有效可用流量，注意乘以节点倍率），再核查设备在线限制、月付还是年付捆绑，以及退款政策是否公开。"
+          text: "先核算每 GB 真实单价（套餐价格 ÷ 有效可用流量，注意乘以节点倍率），再区分月付、年付折算与不限时流量包，并检查设备并发限制。"
         }
       },
       {
         "@type": "Question",
-        name: "为什么本站不直接给出“百兆测速跑分”排名？",
+        name: "为什么本站单独标注“尚未核实”项目？",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "跨境网络速度受本地宽带运营商、时段和路由策略影响极强。对于未经过统一实地测速验证的线路表现、流媒体解锁与 AI 风控状态，本站严格标注为“尚未核实”，仅基于可查证的官方定价与协议数据进行排名。"
+          text: "跨境网络速度受本地宽带运营商、时段和路由策略影响极强。本站收录的 14 个机场品牌价格与流量参数均采集整理自参考站点公开资料，对于未在本站完成本地实测的晚高峰速率、AI 及流媒体实时命中率统一标注为“尚未核实”，不虚构测速结果。"
         }
       },
       {
@@ -83,7 +102,7 @@ export function buildCorePages(): BuiltPage[] {
         name: "新手第一次选梯子或 VPN 建议按什么顺序操作？",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "建议优先明确使用设备与预算，先试免费档或支持短周期月付/周付的方案，避免上来购买长期年付套餐，随后按照 Windows、Android、iOS 或 macOS 教程完成客户端与分流配置。"
+          text: "建议优先明确使用设备与预算，先选支持标准月付的低门槛方案（如 ¥4.9–¥20 档）试错，随后参照 Windows、Android、iOS 或 macOS 教程完成客户端订阅导入与分流设置。"
         }
       }
     ]
@@ -108,9 +127,9 @@ export function buildCorePages(): BuiltPage[] {
     meta: {
       outputPath: "index.html",
       canonicalPath: "/",
-      title: "一猫机场推荐与梯子 VPN 节点评估指南 - 客观资料与性价比参考 | 一猫机场",
+      title: "一猫机场推荐与梯子 VPN 节点评估指南 - 14 大机场价格流量对照 | 一猫机场",
       description:
-        "提供机场推荐、机场节点解析、性价比机场核算方法、梯子推荐与 VPN 对比工具。所有品牌价格、协议与设备数均核对官方公开资料，未测速项如实标注尚未核实。",
+        "提供机场推荐、机场节点解析、性价比机场单 GB 核算、梯子推荐与 VPN 对比工具。完整收录微风网络、暮光网络、飞猫云、无忧、灵猫、隐形人、飞V等 14 家机场价格流量与直达入口。",
       h1: "2026 机场推荐与梯子 VPN 节点实用评估指南",
       navKey: "home",
       extraSchemas: [homeOrgSchema, homeWebSiteSchema, homeFaqSchema],
@@ -121,10 +140,10 @@ export function buildCorePages(): BuiltPage[] {
     <!-- Section 2: Hero -->
     <section class="hero">
       <div class="container">
-        <span class="hero-badge">公开资料核验 · 拒绝对未测数据虚构评分</span>
+        <span class="hero-badge">14 大机场套餐价格与流量已同步 · 拒绝对未测数据虚构跑分</span>
         <h1>2026 机场推荐与梯子 VPN 节点实用评估指南</h1>
         <p class="hero-lead">
-          搜索<strong>机场推荐</strong>、<strong>性价比机场</strong>或 <strong>VPN 推荐</strong>时，最容易遇到的问题是参数不透明、倍率陷阱与虚假跑分。本站汇总经过核对的官方套餐资料，结合机场节点线路科普、横向对比工具与全平台客户端教程，帮助你按预算和真实场景做理性选择。
+          搜索<strong>机场推荐</strong>、<strong>性价比机场</strong>或 <strong>VPN 推荐</strong>时，最容易踩坑的是年付折算误导、倍率陷阱与虚假跑分。本站汇总 14 家主流机场的套餐价格、可用流量、线路类型与优惠信息，并配备横向对比工具与全平台客户端教程，帮助你按真实预算做理性选择。
         </p>
         <div class="hero-links">
           <a class="btn btn-primary" href="${rel(homeDepth, "recommend/index.html")}">按需求看推荐专题</a>
@@ -132,7 +151,7 @@ export function buildCorePages(): BuiltPage[] {
           <a class="btn btn-secondary" href="${rel(homeDepth, "compare/index.html")}">打开横向对比工具</a>
           <a class="btn btn-secondary" href="${rel(homeDepth, "guides/index.html")}">新手客户端教程</a>
         </div>
-        <p class="hero-note">透明声明：当前收录品牌的定价、协议与设备上限均以官方公开页面为准；本地测速、流媒体解锁与 AI 风控表现暂未实测，页面中统一标注“尚未核实”。</p>
+        <p class="hero-note">透明声明：全站 14 个品牌的价格、流量与线路架构均已对齐来源目录（${LAST_UPDATED}）；本地宽带晚高峰测速与实时流媒体/AI 通过率暂未在本站独立实测，页面中统一标明“尚未核实”。</p>
       </div>
     </section>
 
@@ -149,19 +168,19 @@ export function buildCorePages(): BuiltPage[] {
         <div class="grid grid-2">
           <div class="card">
             <h3>1. 新手应该如何选择？</h3>
-            <p>优先确认常用设备（Windows / macOS / iOS / Android）和日常用途（网页检索、AI 工具或影音），首次购买建议只选<strong>月付或免费试用档</strong>，切勿为了低单价一次性绑定 1–2 年长周期。</p>
+            <p>优先确认常用设备（Windows / macOS / iOS / Android）和每月流量需求，首次购买建议只选<strong>标准月付档</strong>（如 ¥4.9–¥20 区间），避免上来绑定长期年付。</p>
           </div>
           <div class="card">
             <h3>2. 哪些因素最值得关注？</h3>
-            <p>重点核查四项硬指标：<strong>协议兼容性</strong>（WireGuard / VLESS / Trojan / Hysteria2）、<strong>同时在线设备数</strong>、<strong>线路架构透明度</strong>（直连、中转或专线），以及清晰的<strong>退款与隐私条款</strong>。</p>
+            <p>重点核查四项指标：<strong>线路类型</strong>（IEPL/IPLC 专线 vs 公网中转）、<strong>协议兼容性</strong>（VLESS / Trojan / Hysteria2 / Shadowsocks）、<strong>设备并发数</strong>与<strong>单 GB 成本</strong>。</p>
           </div>
           <div class="card">
             <h3>3. 如何判断套餐是否划算？</h3>
-            <p>看懂真实单 GB 成本：<code>实际单价 = 套餐价格 ÷ (标称流量 ÷ 节点倍率)</code>。注意区分月付、年付折算与“不限时流量包”，高倍率节点会让标称 200GB 的实际可用流量大幅缩水。</p>
+            <p>看懂真实单 GB 成本：<code>实际单价 = 套餐价格 ÷ (标称流量 ÷ 节点倍率)</code>。注意区分标准月付、“年付折算月均”（如飞猫云 ¥7/月、Firefly ¥8/月）以及不限时流量包（如飞V ¥29/200GB）。</p>
           </div>
           <div class="card">
             <h3>4. 购买前应该检查什么？</h3>
-            <p>确认是否提供适用你设备的客户端或标准订阅链接、是否限制共享或单设备登录、是否支持可信支付与短期退款窗口，并提前查看<a href="${rel(homeDepth, "blog/before-buying-checklist/index.html")}">购前 8 项必查清单</a>。</p>
+            <p>确认是否提供适用于你设备的 Clash / v2rayNG / Shadowrocket 订阅地址、是否限制同时在线设备数量、是否有可用优惠码，并提前查看<a href="${rel(homeDepth, "blog/before-buying-checklist/index.html")}">购前 8 项必查清单</a>。</p>
           </div>
         </div>
       </div>
@@ -172,13 +191,16 @@ export function buildCorePages(): BuiltPage[] {
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>精选服务档案（官方公开资料核验）</h2>
-            <p class="section-desc">数据统一读取自结构化数据库，不虚构跑分，优点与局限并列展示。</p>
+            <h2>精选推荐机场（14 家完整收录）</h2>
+            <p class="section-desc">数据统一读取自结构化数据库，列出每家起步价格、月流量、优缺点与直达入口。</p>
           </div>
-          <a href="${rel(homeDepth, "airport/index.html")}">查看全部品牌档案 →</a>
+          <a href="${rel(homeDepth, "airport/index.html")}">查看全部 14 家品牌档案 →</a>
         </div>
         <div class="grid grid-3">
-          ${AIRPORTS.map((a) => renderAirportCard(a, homeDepth)).join("\n          ")}
+          ${AIRPORTS.slice(0, 6).map((a) => renderAirportCard(a, homeDepth)).join("\n          ")}
+        </div>
+        <div style="text-align:center;margin-top:1.5rem;">
+          <a class="btn btn-secondary" href="${rel(homeDepth, "airport/index.html")}">浏览全部 14 家机场详情与直达链接 →</a>
         </div>
       </div>
     </section>
@@ -188,8 +210,8 @@ export function buildCorePages(): BuiltPage[] {
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>综合排行榜（公开可核验维度）</h2>
-            <p class="section-desc">依据价格透明度、协议成熟度、设备额度与安全审计公开度排序，不掺杂虚构测速分。</p>
+            <h2>综合排行榜（14 家价格与流量一览）</h2>
+            <p class="section-desc">依据线路架构、月付门槛、流量配额与协议支持度整理，不掺杂虚构测速跑分。</p>
           </div>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
             <a href="${rel(homeDepth, "ranking/overall/index.html")}">综合榜</a>
@@ -204,27 +226,32 @@ export function buildCorePages(): BuiltPage[] {
               <tr>
                 <th>排序</th>
                 <th>品牌名称</th>
-                <th>官方套餐价格</th>
-                <th>标称流量</th>
-                <th>核心协议与路线特性</th>
+                <th>起步价格</th>
+                <th>起步流量</th>
+                <th>每 GB 核算</th>
+                <th>线路类型</th>
                 <th>适合人群</th>
-                <th>本地测速</th>
-                <th>详情入口</th>
+                <th>操作入口</th>
               </tr>
             </thead>
             <tbody>
-              ${AIRPORTS.map(
-                (a, idx) => `<tr>
+              ${AIRPORTS.map((a, idx) => {
+                const perGb = getBestMonthlyPerGb(a);
+                const perGbStr = perGb !== null ? `¥${perGb}/GB` : "尚未核实";
+                const affLink = a.affiliateUrl
+                  ? `<a href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a> · `
+                  : "";
+                return `<tr>
                 <td><strong>#${idx + 1}</strong></td>
-                <td><strong>${escapeHtml(a.name)}</strong></td>
+                <td><a href="${rel(homeDepth, `airport/${a.slug}/index.html`)}"><strong>${escapeHtml(a.name)}</strong></a></td>
                 <td>${escapeHtml(formatPriceLabel(a))}</td>
                 <td>${escapeHtml(formatQuotaSummary(a))}</td>
-                <td>${escapeHtml(a.protocols.slice(0, 2).join("、"))}</td>
+                <td>${escapeHtml(perGbStr)}</td>
+                <td>${escapeHtml(a.lineType)}</td>
                 <td>${escapeHtml(a.suitableFor[0] || "尚未核实")}</td>
-                <td><span class="tag tag-warn">尚未核实</span></td>
-                <td><a href="${rel(homeDepth, `airport/${a.slug}/index.html`)}">资料</a> / <a href="${rel(homeDepth, `review/${a.slug}/index.html`)}">评测</a></td>
-              </tr>`
-              ).join("\n              ")}
+                <td>${affLink}<a href="${rel(homeDepth, `review/${a.slug}/index.html`)}">评测</a></td>
+              </tr>`;
+              }).join("\n              ")}
             </tbody>
           </table>
         </div>
@@ -244,32 +271,32 @@ export function buildCorePages(): BuiltPage[] {
           <a class="card" href="${rel(homeDepth, "recommend/budget/index.html")}">
             <span class="tag tag-blue">低预算</span>
             <h3 class="card-title">性价比与低预算方案</h3>
-            <p style="font-size:0.9rem;margin:0;">控制每月花费，重点对比免费起步档、按需自定义套餐与每 GB 成本核算方式。</p>
+            <p style="font-size:0.9rem;margin:0;">覆盖 ¥4.9–¥20 起步入门机场、不限时流量包与单 GB 成本核算。</p>
           </a>
           <a class="card" href="${rel(homeDepth, "recommend/premium/index.html")}">
             <span class="tag tag-blue">高端专线</span>
-            <h3 class="card-title">高规格与专线方案评估</h3>
-            <p style="font-size:0.9rem;margin:0;">解析 Multi-hop 多跳、IEPL/IPLC 专线成本构成与高预算用户的核查重点。</p>
+            <h3 class="card-title">IEPL/IPLC 专线方案</h3>
+            <p style="font-size:0.9rem;margin:0;">聚焦隐形人、闪跃、灵猫、跨界、浪网等纯专线或高并发方案。</p>
           </a>
           <a class="card" href="${rel(homeDepth, "recommend/beginner/index.html")}">
             <span class="tag tag-blue">新手入门</span>
             <h3 class="card-title">新手零基础入门路径</h3>
-            <p style="font-size:0.9rem;margin:0;">从概念区分、短期试用到客户端导入，帮助第一次接触梯子与 VPN 的用户快速上手。</p>
+            <p style="font-size:0.9rem;margin:0;">从低试错月付方案到 Clash Verge Rev / Shadowrocket 一键导入。</p>
           </a>
           <a class="card" href="${rel(homeDepth, "recommend/stable/index.html")}">
             <span class="tag tag-blue">稳定优先</span>
-            <h3 class="card-title">稳定性与抗干扰优先</h3>
-            <p style="font-size:0.9rem;margin:0;">梳理 Stealth / WStunnel 混淆、备用协议与多节点冗余等稳定性保障机制。</p>
+            <h3 class="card-title">稳定性与专线冗余</h3>
+            <p style="font-size:0.9rem;margin:0;">整理全专线架构、Hysteria2/VLESS 抗干扰特性与备选排查思路。</p>
           </a>
           <a class="card" href="${rel(homeDepth, "recommend/ai/index.html")}">
             <span class="tag tag-blue">AI 服务</span>
             <h3 class="card-title">AI 工具访问合规与风控</h3>
-            <p style="font-size:0.9rem;margin:0;">说明使用海外 AI 平台时的地区限制、共享 IP 风控问题与核验要点。</p>
+            <p style="font-size:0.9rem;margin:0;">说明使用 ChatGPT / Claude 等工具时的地区支持与共享 IP 风控要点。</p>
           </a>
           <a class="card" href="${rel(homeDepth, "recommend/streaming/index.html")}">
             <span class="tag tag-blue">流媒体</span>
             <h3 class="card-title">流媒体解锁评估说明</h3>
-            <p style="font-size:0.9rem;margin:0;">解释原生 IP、DNS 解锁与共享节点的局限性，避免轻信夸大的“全解锁”宣传。</p>
+            <p style="font-size:0.9rem;margin:0;">对比 150GB–500GB 大流量套餐及流媒体解锁实测注意事项。</p>
           </a>
         </div>
       </div>
@@ -281,8 +308,8 @@ export function buildCorePages(): BuiltPage[] {
         <div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;background:var(--bg-accent-soft);border-color:var(--brand-light);">
           <div style="max-width:720px;">
             <span class="tag tag-blue" style="margin-bottom:0.5rem;">交互工具</span>
-            <h2 style="margin-bottom:0.4rem;">机场与 VPN 横向对比工具</h2>
-            <p style="margin:0;">同时挑选 2–4 个品牌，在同一表格内对照官方价格、套餐流量、每 GB 成本、支持协议、设备数量上限与已知缺点。</p>
+            <h2 style="margin-bottom:0.4rem;">机场横向对比工具（支持 14 家任选 2–4 家）</h2>
+            <p style="margin:0;">在同一表格内并排对照微风网络、暮光网络、飞猫云、无忧、灵猫、闪跃、隐形人等 14 家机场的价格、流量、每 GB 成本、协议、设备数与直达入口。</p>
           </div>
           <a class="btn btn-primary" href="${rel(homeDepth, "compare/index.html")}">立即开始横向对比</a>
         </div>
@@ -295,9 +322,9 @@ export function buildCorePages(): BuiltPage[] {
         <div class="section-header">
           <div>
             <h2>最新深度评测</h2>
-            <p class="section-desc">每篇评测严格区分官方公开信息与未测试指标，提供可追溯的参考来源。</p>
+            <p class="section-desc">每篇评测均遵循 17 项固定框架，严格区分公开参数与未本地实测项。</p>
           </div>
-          <a href="${rel(homeDepth, "review/index.html")}">全部评测 →</a>
+          <a href="${rel(homeDepth, "review/index.html")}">全部 14 篇评测 →</a>
         </div>
         <div class="grid grid-3">
           ${AIRPORTS.slice(0, 3)
@@ -305,7 +332,7 @@ export function buildCorePages(): BuiltPage[] {
               (a) => `<article class="card">
             <span class="tag">独立评测 · ${escapeHtml(a.lastVerified || LAST_UPDATED)}</span>
             <h3 class="card-title"><a href="${rel(homeDepth, `review/${a.slug}/index.html`)}">${escapeHtml(a.name)} 深度评测</a></h3>
-            <p style="font-size:0.9rem;margin:0;">包含套餐定价核验、协议架构、客户端覆盖、优缺点分析及尚未核实项说明。</p>
+            <p style="font-size:0.9rem;margin:0;">${escapeHtml(a.lineType)} · 起步 ${escapeHtml(formatPriceLabel(a))} · ${escapeHtml(formatQuotaSummary(a))}。</p>
             <a href="${rel(homeDepth, `review/${a.slug}/index.html`)}">阅读评测报告 →</a>
           </article>`
             )
@@ -395,7 +422,7 @@ export function buildCorePages(): BuiltPage[] {
           <article class="card">
             <span class="tag">架构对比 · ${LAST_UPDATED}</span>
             <h3 class="card-title"><a href="${rel(homeDepth, "blog/vpn-vs-airport/index.html")}">VPN 与机场节点的本质区别：协议、路线与选型对比</a></h3>
-            <p style="font-size:0.9rem;margin:0;">分析传统商业 VPN（如 Mullvad/Proton）与订阅制代理机场在适用场景上的差异。</p>
+            <p style="font-size:0.9rem;margin:0;">分析传统商业 VPN 与订阅制代理机场在适用场景上的差异。</p>
           </article>
           <article class="card">
             <span class="tag">成本核算 · ${LAST_UPDATED}</span>
@@ -423,19 +450,19 @@ export function buildCorePages(): BuiltPage[] {
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>机场推荐和传统 VPN 推荐有什么本质区别？</summary>
-            <p style="margin:0;">传统商业 VPN 多通过自研客户端连接（以 WireGuard / OpenVPN 为主），通常按时间不限流量计费且公开公司主体；而代理机场主要下发 Shadowsocks、VLESS、Trojan 或 Hysteria2 节点订阅，需要用户配合 Clash Verge Rev、v2rayNG 或 Shadowrocket 使用，一般按月流量计费。</p>
+            <p style="margin:0;">代理机场（如本站收录的 14 个品牌）下发 Shadowsocks、VLESS、Trojan 或 Hysteria2 节点订阅，配合 Clash Verge Rev、v2rayNG 或 Shadowrocket 按规则分流，通常按月流量配额计费；传统 VPN 多以 WireGuard/OpenVPN 官方客户端接管全局流量。</p>
           </details>
           <details class="faq-item">
             <summary>性价比机场怎么判断才不容易踩坑？</summary>
-            <p style="margin:0;">不能只看首屏宣传月价。应当检查单月流量是否满足需求、高峰期高倍率节点是否会放大消耗、设备在线上限以及是否必须年付才能拿到宣传单价。</p>
+            <p style="margin:0;">不能只看首屏宣传月价。应当检查单月流量是否满足需求、宣传低价是否仅限年付折算、常用节点倍率、设备在线上限以及是否有可复核的价格说明。</p>
           </details>
           <details class="faq-item">
-            <summary>为什么本站排行榜不展示“9.8 分”或虚构测速数字？</summary>
-            <p style="margin:0;">不同地区、不同宽带运营商在不同时段的跨境路由质量差异极大。遵循本站<a href="${rel(homeDepth, "editorial-policy/index.html")}">编辑政策</a>，未经标准化实测的速率、解锁与稳定性一律标明“尚未核实”，仅采用可核查的官方公开参数进行客观整理。</p>
+            <summary>为什么本站单独标注“尚未核实”项目？</summary>
+            <p style="margin:0;">遵循本站<a href="${rel(homeDepth, "editorial-policy/index.html")}">编辑政策</a>，14 个品牌的套餐价格与流量均对照参考来源完成核对，但本地宽带晚高峰速度、实时流媒体及 AI 解锁能力尚未经过本站统一测速抽检，因此一律标明“尚未核实”。</p>
           </details>
           <details class="faq-item">
             <summary>新手第一次选梯子或 VPN 建议按什么顺序操作？</summary>
-            <p style="margin:0;">先确定自己使用的系统平台，再通过<a href="${rel(homeDepth, "compare/index.html")}">对比工具</a>核对价格与设备数，优先选择免费档或月付/周付方案试错，最后参照<a href="${rel(homeDepth, "guides/index.html")}">教程中心</a>完成软件配置。</p>
+            <p style="margin:0;">先确定自己使用的系统平台，再通过<a href="${rel(homeDepth, "compare/index.html")}">对比工具</a>核对 14 家机场的价格与设备数，优先选择标准月付档试错，最后参照<a href="${rel(homeDepth, "guides/index.html")}">教程中心</a>完成客户端配置。</p>
           </details>
         </div>
       </div>
@@ -447,85 +474,85 @@ export function buildCorePages(): BuiltPage[] {
     {
       slug: "budget",
       title: "性价比机场与低预算方案选购指南 - 每 GB 成本与避坑要点 | 一猫机场",
-      desc: "系统整理低预算与性价比机场选购思路，对比免费入门档、自定义地区套餐与每 GB 流量折算逻辑。",
+      desc: "系统整理低预算与性价比机场选购思路，对比微风网络、飞V、飞猫云、萤火虫、无忧、暮光网络等低门槛方案。",
       h1: "性价比机场与低预算方案怎么选",
-      kw: "性价比机场 低预算梯子 便宜vpn",
-      intro: "预算有限时，核心目标是在可控月支出内拿到够用的流量与基本连接可用性，同时避开“廉价年付跑路”或“隐藏高倍率扣费”陷阱。",
+      kw: "性价比机场 低预算梯子 便宜机场",
+      intro: "预算有限时，核心目标是在每月 ¥5–¥20 区间内拿到够用的流量与基本连接可用性，同时注意区分标准月付、年付折算与不限时流量包。",
       filterTag: "budget" as const,
       checklist: [
-        "核对低价档是否仅限“年付折合”，真实月付价格是否翻倍。",
-        "如果使用按流量计费的机场，查看常用地区节点倍率是否为 1x。",
-        "善用官方免费档（如 Proton Free、Windscribe 10GB/月、Cloudflare WARP）做轻度或应急用途。"
+        "区分标准月付（如飞V ¥4.9/月、微风网络 ¥8/月）与年付折算月均价（如飞猫云年付折算 ¥7/月、萤火虫年付折算 ¥8/月）。",
+        "如果使用频率极低，可考虑飞V 的 ¥29/200GB 不限时流量包作为备用通道。",
+        "核对每 GB 真实单价，低价档普遍在 ¥0.04–¥0.17/GB 之间。"
       ]
     },
     {
       slug: "premium",
       title: "高端专线与高稳定性跨境网络方案挑选标准 | 一猫机场",
-      desc: "介绍高端专线方案的架构特征、多跳路由（Multi-hop）、成本构成与核查清单，帮助高要求用户避坑。",
+      desc: "汇总隐形人、闪跃 FlashLeap、灵猫、跨界、浪网 WaveNet 等专线或高规格方案的套餐价格、流量与协议对照。",
       h1: "高端专线方案如何评估：延迟、冗余与透明度参考",
       kw: "高端机场 专线机场 IPLC IEPL",
-      intro: "高单价并不自动等于高品质。真正值得为高价付费的特性，应当体现在清晰的多线冗余架构、独立安全审计或真实的跨网低延迟传输能力上。",
+      intro: "高预算用户通常更看重晚高峰抗拥堵能力、IEPL/IPLC 纯专线架构及更多的同时在线设备数量。选购时应着重核对专线类型与设备并发上限。",
       filterTag: "premium" as const,
       checklist: [
-        "区分商业 VPN 的 Multi-hop 多跳隐私架构与代理机场的 IEPL/IPLC 专线传输。",
-        "优先支持周付或短期试用，先验证本地运营商晚高峰可用性再考虑长期订阅。",
-        "确认多设备同时在线上限是否覆盖日常电脑、手机与备用终端。"
+        "重点关注 IEPL 纯专线 / IPLC 架构品牌（如隐形人、闪跃 FlashLeap、灵猫、跨界）。",
+        "需要多达 5–8 台设备并发时，可优先对比隐形人主力版与浪网 WaveNet。",
+        "即便选择高价位专线，首次也建议先用月付验证自己本地宽带的晚高峰表现。"
       ]
     },
     {
       slug: "beginner",
       title: "新手机场与梯子入门推荐 - 零基础选购与客户端配置路径 | 一猫机场",
-      desc: "专为新手打造的梯子推荐与入门攻略，覆盖官方一键客户端与 Clash/v2rayNG 通用客户端的差异及操作顺序。",
+      desc: "专为新手打造的梯子推荐与入门攻略，覆盖低门槛机场套餐选择以及 Clash Verge Rev / v2rayNG / Shadowrocket 配置步骤。",
       h1: "新手入门指南：第一次选机场与 VPN 应该怎么开始",
-      kw: "新手机场推荐 梯子推荐 新手vpn",
-      intro: "如果你之前从未配置过代理工具，最大障碍往往不是速度，而是分不清客户端、订阅链接与协议格式。建议从界面直观或生态文档清晰的方案入手。",
+      kw: "新手机场推荐 梯子推荐 新手机场",
+      intro: "第一次接触机场订阅时，建议选择套餐清晰、协议通用且月付试错成本低的品牌，避免一开始就购买复杂或长周期绑定方案。",
       filterTag: "beginner" as const,
       checklist: [
-        "官方自研客户端（如 Mullvad、Proton VPN）安装即用，无需手动折腾分流规则。",
-        "若选用支持订阅链接的代理机场，需提前在教程中心了解对应系统的客户端软件。",
-        "切勿使用来路不明的破解版软件或来源可疑的第三方修改端。"
+        "从标准月付入门（如飞V ¥4.9、微风网络 ¥8、飞猫云月付 ¥16 或无忧 ¥19）。",
+        "下单后在后台复制 Clash 或通用订阅链接，参照对应平台教程导入客户端。",
+        "开启规则（Rule）分流模式，确保访问国内网站直接直连不走节点流量。"
       ]
     },
     {
       slug: "stable",
-      title: "稳定优先方案评估 - 协议混淆、多线容灾与排查思路 | 一猫机场",
-      desc: "聚焦连接稳定性，分析 WireGuard 混淆、Stealth、WStunnel 与多协议备份对复杂网络环境的实际意义。",
+      title: "稳定优先方案评估 - 专线架构、协议抗干扰与排查思路 | 一猫机场",
+      desc: "聚焦连接稳定性，梳理 IEPL/IPLC 专线品牌以及 VLESS / Trojan / Hysteria2 协议的适用边界。",
       h1: "稳定优先方案怎么选：协议抗干扰与架构冗余分析",
-      kw: "稳定机场推荐 稳定vpn 抗封锁协议",
-      intro: "长期办公、远程开发或学术检索场景最怕频繁断流。稳定性不仅取决于服务器负载，也与传输协议的抗干扰能力和多入口容灾密切相关。",
+      kw: "稳定机场推荐 稳定梯子 抗干扰协议",
+      intro: "长期办公、远程开发与文献检索最怕晚高峰频繁断流。具备 IEPL/IPLC 专线定位及现代传输协议（VLESS / Trojan / Hysteria2）的方案在架构上更具优势。",
       filterTag: "stable" as const,
       checklist: [
-        "核查服务是否提供多种备选传输协议（如 WireGuard 之外同时具备 TCP/TLS 混淆或 Stealth）。",
-        "避免把全部工作流压在单一节点或单一服务商上，保留一个免费应急方案。",
-        "对于未经过本地宽带实测的品牌，先小额月付验证再主力切换。"
+        "核查服务是否同时支持多协议备份（例如 Shadowsocks + Trojan + Hysteria2 或 VLESS）。",
+        "工作流较重时建议主备双机场搭配（主力专线 + 飞V 等低价不限时包作应急备用）。",
+        "本地宽带差异显著，所有品牌本地实测速率均标为“尚未核实”，建议月付实测确认。"
       ]
     },
     {
       slug: "ai",
       title: "AI 服务访问方案参考 - 地区支持与 IP 风控要点 | 一猫机场",
-      desc: "梳理使用 ChatGPT、Claude 等 AI 服务时面临的地区限制与 IP 纯净度问题，说明如何排查与核验。",
+      desc: "梳理使用 ChatGPT、Claude、Midjourney、Gemini 等 AI 服务时面临的地区限制与 IP 风控问题，汇总适用品牌参考。",
       h1: "AI 服务访问方案：地区支持与 IP 风控注意事项",
-      kw: "AI机场 ChatGPT vpn节点",
-      intro: "绝大多数主流生成式 AI 服务对访问 IP 所属地区与数据中心风控非常敏感。共用出口过多或频繁跳变国家，容易触发验证码或账号封禁风险。",
+      kw: "AI机场 ChatGPT 节点推荐 Claude节点",
+      intro: "生成式 AI 平台对出口 IP 地区与并发风控十分敏感。选择覆盖美国、日本、新加坡、英国等地区且支持稳定传输协议的方案有助于日常稳定访问。",
       filterTag: "ai" as const,
       checklist: [
-        "确认节点所在国家/地区位于目标 AI 服务的官方支持列表中。",
-        "尽量固定使用单一支持地区节点，避免短时间内在多国之间高频切换登录。",
-        "目前本站收录的商业 VPN 出口对各 AI 平台的实时通过率均标注为“尚未核实”，建议先按月试用。"
+        "确认服务提供美、日、新、英等目标 AI 平台支持地区节点。",
+        "尽量在单一支持地区节点下使用同一 AI 账号，减少频繁跨国切 IP 引发验证。",
+        "各品牌对 OpenAI / Anthropic 的实时风控通过率暂未在本站独立实测，均标为待本地验证。"
       ]
     },
     {
       slug: "streaming",
-      title: "流媒体解锁评估指南 - 原生 IP、DNS 解锁与常见限制说明 | 一猫机场",
-      desc: "客观说明流媒体平台对代理 IP 的检测机制、原生 IP 与 DNS 解锁差异，以及购买前的验证建议。",
-      h1: "流媒体解锁能力怎么判断：常见机制与限制说明",
-      kw: "流媒体机场 奈飞解锁 vpn推荐",
-      intro: "流媒体平台的版权区服检测处于动态博弈状态，任何服务都无法保证永久 100% 解锁全部片库。购买前应了解技术原理并关注近期实测边界。",
+      title: "流媒体解锁评估指南 - 流量需求、大流量套餐与常见限制说明 | 一猫机场",
+      desc: "汇总适合高清视频与流媒体观看的大流量机场套餐（120GB–500GB），客观说明解锁机制与实测边界。",
+      h1: "流媒体解锁能力怎么判断：大流量套餐与限制说明",
+      kw: "流媒体机场 奈飞解锁 4K大流量机场",
+      intro: "观看 4K 流媒体对月流量消耗极大，通常建议选择 150GB–500GB 起步的套餐。同时由于流媒体平台风控处于动态变化中，需理性看待宣传解锁列表。",
       filterTag: "streaming" as const,
       checklist: [
-        "注意部分免费档（如 Proton Free、Cloudflare WARP）官方明确不支持或无法指定区域解锁。",
-        "流媒体消耗流量巨大，如使用按流量计费机场，务必核算清楚 4K 视频流量消耗与节点倍率。",
-        "本站对未做实时解锁抽检的品牌统一标注“尚未核实”，不夸大宣传。"
+        "按每小时 4K 视频消耗约 5–7GB 估算，常看高画质流媒体应优先看 150GB–500GB 档（如微风网络、飞猫云、梯子云、闪跃、浪网）。",
+        "留意是否有高倍率节点导致流量快速扣减。",
+        "本站对流媒体实时解锁状态标记为待本地验证，建议月付先测常看片库。"
       ]
     }
   ];
@@ -535,9 +562,9 @@ export function buildCorePages(): BuiltPage[] {
     meta: {
       outputPath: "recommend/index.html",
       canonicalPath: "/recommend/",
-      title: "梯子推荐与跨境网络工具分类选购指南 - 按预算与场景筛选 | 一猫机场",
+      title: "梯子推荐与机场分类选购指南 - 按预算与场景筛选 14 家机场 | 一猫机场",
       description:
-        "按低预算、高端专线、新手入门、稳定优先、AI 服务与流媒体六大场景分类整理梯子推荐与机场选购建议。",
+        "按低预算、高端专线、新手入门、稳定优先、AI 服务与流媒体六大场景分类整理 14 家机场推荐与选购核查建议。",
       h1: "梯子推荐：按预算与使用场景选择合适方案",
       navKey: "recommend",
       breadcrumbs: [
@@ -551,7 +578,7 @@ export function buildCorePages(): BuiltPage[] {
     <section class="section">
       <div class="container">
         <h1>梯子推荐：按预算与使用场景选择合适方案</h1>
-        <p class="section-desc" style="margin-bottom:1.5rem;">不同用户对价格、设备数、协议兼容性与稳定性的权重不同。选择下方对应专题查看针对性核查清单，并可随时跳转至<a href="${rel(recDepth, "ranking/overall/index.html")}">综合排行榜</a>核对具体品牌。</p>
+        <p class="section-desc" style="margin-bottom:1.5rem;">不同用户对月预算、流量配额、协议兼容性与设备上限的权重不同。点击下方场景专题筛选对应机场，或直接跳转<a href="${rel(recDepth, "ranking/overall/index.html")}">综合排行榜</a>。</p>
         <div class="grid grid-3">
           ${recTopics
             .map(
@@ -600,15 +627,15 @@ export function buildCorePages(): BuiltPage[] {
           </ul>
         </div>
 
-        <h2 style="margin-top:2rem;">相关核验品牌参考</h2>
-        <p class="section-desc" style="margin-bottom:1.25rem;">以下条目展示已核对的官方公开资料；本地实际测速与专项解锁状态统一标注为“尚未核实”。</p>
+        <h2 style="margin-top:2rem;">符合本场景的机场参考（${displayAirports.length} 家）</h2>
+        <p class="section-desc" style="margin-bottom:1.25rem;">以下条目均包含公开套餐价格、起步流量与直达官网入口；本地实测速率与解锁状态标为“尚未核实”。</p>
         <div class="grid grid-3">
           ${displayAirports.map((a) => renderAirportCard(a, d)).join("\n          ")}
         </div>
 
         <div class="card-muted" style="margin-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
           <div>
-            <strong>下一步建议：</strong>查看完整<a href="${rel(d, "ranking/overall/index.html")}">综合排行榜</a>或<a href="${rel(d, "ranking/value/index.html")}">性价比排行榜</a>，也可以使用<a href="${rel(d, "compare/index.html")}">横向对比工具</a>并排核对参数。
+            <strong>下一步建议：</strong>查看<a href="${rel(d, "ranking/value/index.html")}">性价比排行榜</a>按单 GB 成本排序，或打开<a href="${rel(d, "compare/index.html")}">横向对比工具</a>逐项对比。
           </div>
           <a class="btn btn-primary btn-sm" href="${rel(d, "ranking/overall/index.html")}">前往排行榜</a>
         </div>
@@ -617,15 +644,15 @@ export function buildCorePages(): BuiltPage[] {
     });
   }
 
-  // 3. 排行榜系统 (/ranking/overall/, /ranking/value/, /ranking/budget/, /ranking/stable/)
+  // 3. 排行榜系统
   const rankIntroPageDepth = 1;
   pages.push({
     meta: {
       outputPath: "ranking/index.html",
       canonicalPath: "/ranking/",
-      title: "机场与 VPN 排行榜汇总 - 综合、性价比、低预算与稳定性榜单 | 一猫机场",
-      description: "汇总综合排行榜、性价比排行榜、低预算排行榜与稳定性评估排行榜，公开全部评分依据与未核实字段。",
-      h1: "机场与 VPN 多维度排行榜汇总",
+      title: "机场排行榜汇总 - 综合、性价比、低预算与稳定性榜单 | 一猫机场",
+      description: "汇总 14 家机场的综合排行榜、性价比每 GB 单价榜、低预算门槛榜与稳定性架构榜。",
+      h1: "机场多维度排行榜汇总",
       navKey: "ranking",
       breadcrumbs: [
         { name: "首页", path: "index.html" },
@@ -637,88 +664,115 @@ export function buildCorePages(): BuiltPage[] {
     body: `
     <section class="section">
       <div class="container">
-        <h1>机场与 VPN 多维度排行榜汇总</h1>
-        <p class="section-desc" style="margin-bottom:1.5rem;">本站所有榜单严格遵循公开核查规则：无实测数据时不使用测速跑分参与排序，未核实套餐不参与自动价格排名。</p>
+        <h1>机场多维度排行榜汇总</h1>
+        <p class="section-desc" style="margin-bottom:1.5rem;">所有榜单数据均读取自 <code>src/data/airports.ts</code>，公开排序依据并明确区分标准月付、年付折算与不限时流量包。</p>
         <div class="grid grid-2">
           <a class="card" href="${rel(rankIntroPageDepth, "ranking/overall/index.html")}">
             <h2 style="font-size:1.2rem;">综合排行榜</h2>
-            <p style="margin:0;">综合评估价格透明度、协议成熟度、设备数与安全审计披露情况。</p>
+            <p style="margin:0;">综合比较 14 家机场的线路架构、月付门槛、流量配额与协议生态。</p>
           </a>
           <a class="card" href="${rel(rankIntroPageDepth, "ranking/value/index.html")}">
-            <h2 style="font-size:1.2rem;">性价比排行榜</h2>
-            <p style="margin:0;">明确区分月付、年付、不限流量与定量套餐，公开每 GB 成本核算公式。</p>
+            <h2 style="font-size:1.2rem;">性价比排行榜（每 GB 成本）</h2>
+            <p style="margin:0;">按每 GB 单价公式自动排序，年付折算与不限时流量包清晰标识。</p>
           </a>
           <a class="card" href="${rel(rankIntroPageDepth, "ranking/budget/index.html")}">
             <h2 style="font-size:1.2rem;">低预算排行榜</h2>
-            <p style="margin:0;">按最低入手门槛排序，重点梳理永久免费档与低月付选项。</p>
+            <p style="margin:0;">按最低月门槛从低到高排序，覆盖 ¥4.9 至 ¥30 各档位。</p>
           </a>
           <a class="card" href="${rel(rankIntroPageDepth, "ranking/stable/index.html")}">
             <h2 style="font-size:1.2rem;">稳定性评估排行榜</h2>
-            <p style="margin:0;">基于公开协议栈、混淆支持与多线结构进行评估，不虚构连通率百分比。</p>
+            <p style="margin:0;">优先展示 IEPL/IPLC 纯专线与支持 VLESS / Hysteria2 现代协议的品牌。</p>
           </a>
         </div>
       </div>
     </section>`
   });
 
+  const valueSorted = [...AIRPORTS].sort((a, b) => {
+    const ca = getBestMonthlyPerGb(a) ?? 999;
+    const cb = getBestMonthlyPerGb(b) ?? 999;
+    return ca - cb;
+  });
+
+  const budgetSorted = [...AIRPORTS].sort((a, b) => (a.startingPrice ?? 999) - (b.startingPrice ?? 999));
+
+  const stableOrderSlugs = [
+    "yinxingren",
+    "flashleap",
+    "lingmao",
+    "kuajiecloud",
+    "breezenet",
+    "wuyou",
+    "muguang",
+    "laddercloud",
+    "wavenet",
+    "feimaoyun",
+    "quanqiuyun",
+    "lingdongcloud",
+    "firefly",
+    "feiv"
+  ];
+  const stableSorted = stableOrderSlugs
+    .map((s) => AIRPORTS.find((a) => a.slug === s))
+    .filter((a): a is Airport => Boolean(a));
+
   const rankingDefs = [
     {
       slug: "overall",
-      title: "2026 综合推荐排行榜 - 基于公开协议、价格与透明度整理 | 一猫机场",
-      desc: "依据官方定价透明度、协议安全性、设备上限与独立审计记录整理的综合排行榜，未测速项明确标明尚未核实。",
-      h1: "综合推荐排行榜（公开资料核验版）",
+      title: "2026 机场综合排行榜 - 14 家机场价格、流量与线路总览 | 一猫机场",
+      desc: "综合对比微风网络、暮光网络、飞猫云、无忧、灵猫、闪跃、萤火虫、跨界、隐形人、飞V、梯子云、浪网、灵动云与全球云。",
+      h1: "综合推荐排行榜（14 家机场公开参数版）",
       quickConclusion:
-        "如果重视定价透明与匿名注册，Mullvad VPN 结构最简单；如果需要零成本尝试或高达 10 台设备，Proton VPN 覆盖面更广；若看重不限设备数量与自选地区灵活性，Windscribe 具有明显优势。",
+        "追求极致低价与 200GB 大流量可优先查看微风网络（¥8/200GB）与飞V（¥4.9/100GB）；看重 IEPL/IPLC 专线与多设备并发可优先查看隐形人、闪跃 FlashLeap、灵猫、无忧与跨界。",
       basis: [
-        "定价与计费周期透明度（是否公开标明月付/年付及续费条件）",
-        "协议栈与安全审计状态（是否开源及公开第三方审计报告）",
-        "同时在线设备限制与多平台客户端支持度",
-        "明确声明：本站尚未开展全国多运营商实测跑分，因此测速结果不参与本榜评分。"
+        "线路架构（IEPL/IPLC 专线、中转优化或常规优化线路）",
+        "起步价格、月流量配额及单 GB 真实折算成本",
+        "协议栈现代化程度（VLESS / Trojan / Hysteria2 / Shadowsocks）与设备并发数",
+        "透明说明：本站未自行执行跨运营商跑分测速，不使用虚构测速分参与排名。"
       ],
       items: AIRPORTS
     },
     {
       slug: "value",
-      title: "性价比排行榜 - 每 GB 单价折算与公开套餐透明对比 | 一猫机场",
-      desc: "展示性价比排行榜与每 GB 成本计算规则：严格区分月付、年付、不限时包与不限流量套餐，未核实套餐不参与自动排序。",
-      h1: "性价比排行榜：按公开套餐与每 GB 成本核算",
+      title: "性价比机场排行榜 - 每 GB 单价自动折算排名 | 一猫机场",
+      desc: "按每 GB 单价公式排序 14 家机场：微风网络 ¥0.040/GB、飞猫云 ¥0.046/GB、飞V ¥0.049/GB，严格区分月付、年付折算与不限时包。",
+      h1: "性价比排行榜：按每 GB 成本核算排序",
       quickConclusion:
-        "官方商业 VPN 多采用“按时间计费、不限流量”模式，而定量流量型免费/入门档（如 Windscribe 10GB 免费版）适合轻度使用。按月付对比时，需警惕“年付折合月均”带来的现金流绑定。",
+        "按公开套餐单 GB 成本核算，微风网络 Breezenet（¥8/200GB，¥0.040/GB）、飞猫云（畅享月付 ¥16/350GB，¥0.046/GB；年付折算 ¥7/月 150GB）与飞V（¥4.9/100GB，¥0.049/GB）处于性价比第一梯队。",
       basis: [
-        "定量套餐计算公式：每 GB 单价 = 套餐价格 ÷ (标称可用流量 ÷ 节点倍率)",
-        "月付与年付在列表中严格区分，不将年付均价直接混作月付门槛",
-        "不限时流量包不按月付折算排名；未核实套餐禁止参与自动排序",
-        "官方标称不限流量的服务以“月付最低可用成本 + 设备上限”辅助对照"
+        "计算公式：每 GB 单价 = 套餐价格 ÷ (标称可用流量 ÷ 节点倍率)",
+        "飞猫云 ¥7/月与萤火虫 ¥8/月为年付折算价，列表中已按年付计算并与标准月付明确区分",
+        "飞V 的 ¥29/200GB 不限时流量包已标记为 isUnlimitedTime，不直接混作月付套餐排序"
       ],
-      items: [...AIRPORTS].sort((a, b) => (a.startingPrice ?? 999) - (b.startingPrice ?? 999))
+      items: valueSorted
     },
     {
       slug: "budget",
-      title: "低预算方案排行榜 - 入门月付门槛与流量限制对比 | 一猫机场",
-      desc: "面向低预算用户的方案排行榜，对比 $0 免费起步档、$3 自定义地区套餐与标准月付门槛。",
-      h1: "低预算方案排行榜：入门价格与可用额度整理",
+      title: "低预算便宜机场排行榜 - ¥4.9 至 ¥30 入门门槛对比 | 一猫机场",
+      desc: "按入门起步价从低到高排序 14 家机场，包含飞V ¥4.9/月、飞猫云年付折算 ¥7/月、微风网络 ¥8/月等低预算选择。",
+      h1: "低预算方案排行榜：入门月付门槛与流量整理",
       quickConclusion:
-        "零预算可先从 Proton Free（不限流量、1 台设备）或 Windscribe 免费版（10GB/月、不限设备）开始；$3–€5 月预算档则可在 Windscribe Build-A-Plan 与 Mullvad 之间抉择。",
+        "纯月付预算 10 元以内首选飞V（¥4.9/100GB）与微风网络（¥8/200GB）；15–20 元区间可选飞猫云月付版（¥16/350GB）、萤火虫月付版（¥16/160GB）、无忧（¥19/100GB IPLC）与暮光网络/跨界/全球云/灵动云（¥20）。",
       basis: [
-        "按官方最低可用门槛（含永久免费档与最低自定义月付档）升序整理",
-        "同步列出免费档在地区选择、设备数或流量上限上的真实限制",
-        "提醒：低价与免费通道往往伴随节点选择受限，不建议用于重度生产力或高带宽流媒体"
+        "按各品牌公开最低套餐价格升序排列",
+        "同步标明“年付折算”与“标准月付”差异，防止把一次性年付门槛误当成单月无绑定消费",
+        "所有优惠码均源自对应资料页面标注，实际可用性以注册结账页为准"
       ],
-      items: [...AIRPORTS].sort((a, b) => (a.startingPrice ?? 999) - (b.startingPrice ?? 999))
+      items: budgetSorted
     },
     {
       slug: "stable",
-      title: "稳定性评估排行榜 - 协议抗干扰能力与多线结构说明 | 一猫机场",
-      desc: "基于公开协议特性（WireGuard 混淆、Stealth、WStunnel、Multi-hop 多跳）整理的稳定性评估榜单，未做实测部分如实声明。",
-      h1: "稳定性评估排行榜（基于公开架构与协议特性）",
+      title: "稳定性评估排行榜 - IEPL/IPLC 专线与现代协议排序 | 一猫机场",
+      desc: "优先梳理 IEPL 纯专线、IPLC 专线及支持 Hysteria2 / VLESS 的高稳定性候选品牌，附参数对照与直达入口。",
+      h1: "稳定性评估排行榜（基于专线定位与协议架构）",
       quickConclusion:
-        "在无法提前做本地实测的前提下，具备多种备用混淆协议（如 Stealth / WStunnel / WireGuard over Shadowsocks）的服务在复杂网络环境下具备更好的容错潜力。",
+        "从架构定位来看，隐形人（IEPL 纯专线 + Hysteria2/Trojan/SS）、闪跃 FlashLeap（IPLC 纯专线）、灵猫（IPLC）、跨界（全专线）与微风网络（IEPL/IPLC + VLESS）具备更明确的专线与多协议基础。",
       basis: [
-        "是否同时具备标准高速协议（WireGuard）与混淆抗干扰协议（Stealth / Shadowsocks / WStunnel）",
-        "是否支持多跳路由或灵活端口回退机制",
-        "严格说明：实际断流率与晚高峰丢包率受本地网络影响极大，目前均标记为“尚未核实”。"
+        "优先排序明确标注 IEPL / IPLC 纯专线及全专线架构的品牌",
+        "结合 VLESS、Trojan、Hysteria2 等协议的抗丢包与抗干扰特性",
+        "明确声明：各地宽带实际晚高峰丢包率属于“尚未核实”，建议通过短周期月付验证。"
       ],
-      items: [AIRPORTS[0], AIRPORTS[1], AIRPORTS[2], AIRPORTS[3], AIRPORTS[4]]
+      items: stableSorted
     }
   ];
 
@@ -758,7 +812,7 @@ export function buildCorePages(): BuiltPage[] {
       <div class="container">
         <div class="card-meta" style="margin-bottom:0.65rem;">
           <span class="tag tag-blue">数据更新：${LAST_UPDATED}</span>
-          <span class="tag">数据来源：各品牌官方定价与技术文档</span>
+          <span class="tag">覆盖全部 14 个品牌</span>
         </div>
         <h1>${escapeHtml(r.h1)}</h1>
 
@@ -779,12 +833,12 @@ export function buildCorePages(): BuiltPage[] {
               <tr>
                 <th>排序</th>
                 <th>品牌</th>
-                <th>官方套餐与价格</th>
-                <th>流量与每 GB 核算</th>
-                <th>设备上限</th>
-                <th>协议特性</th>
-                <th>实测状态</th>
-                <th>评测入口</th>
+                <th>起步价格</th>
+                <th>套餐流量与每 GB 成本</th>
+                <th>线路类型</th>
+                <th>设备限制</th>
+                <th>协议</th>
+                <th>操作入口</th>
               </tr>
             </thead>
             <tbody>
@@ -793,20 +847,23 @@ export function buildCorePages(): BuiltPage[] {
                   const perGbText = a.plans
                     .map((p) => {
                       const cost = calculatePerGbCost(p);
-                      if (cost !== null) return `${p.name}: ${p.currency} ${cost}/GB`;
-                      if (p.dataGb === null) return `${p.name}: 不限流量`;
+                      if (p.isUnlimitedTime) return `${p.name}: ¥${p.price}/${p.dataGb}GB (不限时)`;
+                      if (cost !== null) return `${p.name}: ¥${cost}/GB`;
                       return `${p.name}: 尚未核实`;
                     })
                     .join("；");
+                  const aff = a.affiliateUrl
+                    ? `<a href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a> · `
+                    : "";
                   return `<tr>
                 <td><strong>#${idx + 1}</strong></td>
                 <td><a href="${rel(d, `airport/${a.slug}/index.html`)}"><strong>${escapeHtml(a.name)}</strong></a></td>
                 <td>${escapeHtml(formatPriceLabel(a))}</td>
                 <td>${escapeHtml(perGbText)}</td>
+                <td>${escapeHtml(a.lineType)}</td>
                 <td>${escapeHtml(a.deviceLimit || "尚未核实")}</td>
                 <td>${escapeHtml(a.protocols.slice(0, 2).join("、"))}</td>
-                <td><span class="tag tag-warn">测速尚未核实</span></td>
-                <td><a href="${rel(d, `review/${a.slug}/index.html`)}">深度评测</a></td>
+                <td>${aff}<a href="${rel(d, `review/${a.slug}/index.html`)}">评测</a></td>
               </tr>`;
                 })
                 .join("\n              ")}
@@ -824,8 +881,9 @@ export function buildCorePages(): BuiltPage[] {
             <p style="font-size:0.9rem;margin:0;"><strong>适合人群：</strong>${escapeHtml(a.suitableFor.join("；"))}</p>
             <p style="font-size:0.86rem;color:#64748b;margin:0;"><strong>资料来源：</strong>${escapeHtml(a.sources.join(" , "))}</p>
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;">
-              <a class="btn btn-primary btn-sm" href="${rel(d, `review/${a.slug}/index.html`)}">查看深度评测</a>
-              <a class="btn btn-secondary btn-sm" href="${rel(d, `airport/${a.slug}/index.html`)}">官方资料页</a>
+              ${a.affiliateUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>` : ""}
+              <a class="btn btn-secondary btn-sm" href="${rel(d, `review/${a.slug}/index.html`)}">深度评测</a>
+              <a class="btn btn-secondary btn-sm" href="${rel(d, `airport/${a.slug}/index.html`)}">资料页</a>
             </div>
           </article>`
             )
@@ -842,10 +900,10 @@ export function buildCorePages(): BuiltPage[] {
     meta: {
       outputPath: "compare/index.html",
       canonicalPath: "/compare/",
-      title: "机场与 VPN 横向对比工具 - 价格、协议、设备数与优缺点对照 | 一猫机场",
+      title: "机场横向对比工具 - 14 家机场价格、流量、协议与设备对照 | 一猫机场",
       description:
-        "支持选择 2 至 4 家服务进行横向参数对比，涵盖价格、流量、每 GB 成本、节点地区、协议、设备限制及优缺点。",
-      h1: "机场与 VPN 横向对比工具",
+        "支持从微风网络、暮光网络、飞猫云、无忧、灵猫、闪跃、萤火虫、跨界、隐形人、飞V、梯子云、浪网、灵动云、全球云中任选 2 至 4 家进行横向对比。",
+      h1: "机场横向对比工具",
       navKey: "compare",
       breadcrumbs: [
         { name: "首页", path: "index.html" },
@@ -858,8 +916,8 @@ export function buildCorePages(): BuiltPage[] {
     body: `
     <section class="section">
       <div class="container">
-        <h1>机场与 VPN 横向对比工具</h1>
-        <p class="section-desc" style="margin-bottom:1.25rem;">从下拉菜单选择 2–4 个已核验品牌并排对照全部关键参数。所有数据均同步自统一数据库（<code>src/data/airports.ts</code>），未核实项均直接注明。</p>
+        <h1>机场横向对比工具</h1>
+        <p class="section-desc" style="margin-bottom:1.25rem;">从下拉菜单选择 2–4 个机场品牌并排对照全部关键参数。所有数据均同步自统一数据库（<code>src/data/airports.ts</code>）。</p>
 
         <div id="compare-app">
           <div class="compare-controls">
@@ -870,7 +928,6 @@ export function buildCorePages(): BuiltPage[] {
           </div>
 
           <div id="compare-table-area">
-            <!-- 静态降级表格：确保无 JS 爬虫和首屏即可读取核心参数 -->
             <div class="table-wrap">
               <table>
                 <thead>
@@ -881,15 +938,15 @@ export function buildCorePages(): BuiltPage[] {
                 </thead>
                 <tbody>
                   <tr><th>起步价格</th>${AIRPORTS.slice(0, 3).map((a) => `<td>${escapeHtml(formatPriceLabel(a))}</td>`).join("")}</tr>
-                  <tr><th>标称流量</th>${AIRPORTS.slice(0, 3).map((a) => `<td>${escapeHtml(formatQuotaSummary(a))}</td>`).join("")}</tr>
-                  <tr><th>支持协议</th>${AIRPORTS.slice(0, 3).map((a) => `<td>${escapeHtml(a.protocols.slice(0, 2).join("、"))}</td>`).join("")}</tr>
+                  <tr><th>起步流量</th>${AIRPORTS.slice(0, 3).map((a) => `<td>${escapeHtml(formatQuotaSummary(a))}</td>`).join("")}</tr>
+                  <tr><th>线路类型</th>${AIRPORTS.slice(0, 3).map((a) => `<td>${escapeHtml(a.lineType)}</td>`).join("")}</tr>
                   <tr><th>设备限制</th>${AIRPORTS.slice(0, 3).map((a) => `<td>${escapeHtml(a.deviceLimit || "尚未核实")}</td>`).join("")}</tr>
                 </tbody>
               </table>
             </div>
           </div>
         </div>
-        <p style="font-size:0.88rem;color:#64748b;margin-top:1rem;">提示：在移动端可左右滑动对比表格查看完整列内容。如需查看单项详尽优缺点，请访问对应的<a href="${rel(cmpDepth, "review/index.html")}">独立评测</a>。</p>
+        <p style="font-size:0.88rem;color:#64748b;margin-top:1rem;">提示：移动端支持左右滑动表格。如需查看单品牌详细套餐表与优缺点分析，请访问<a href="${rel(cmpDepth, "review/index.html")}">独立评测栏目</a>。</p>
       </div>
     </section>`
   });
@@ -899,47 +956,47 @@ export function buildCorePages(): BuiltPage[] {
     {
       slug: "about",
       title: "关于我们 - 站点定位与资料整理方式 | 一猫机场",
-      desc: "了解一猫机场资讯（yimaojichang.world）的建站初衷、内容覆盖范围与中立客观的资料整理原则。",
+      desc: "了解一猫机场资讯（yimaojichang.world）的建站初衷、14 家品牌收录方式与客观资料整理原则。",
       h1: "关于一猫机场资讯",
       html: `
-        <p><strong>一猫机场资讯（yimaojichang.world）</strong>是一个面向中文用户的跨境网络工具、机场节点概念与商业 VPN 资料整理站点。</p>
+        <p><strong>一猫机场资讯（yimaojichang.world）</strong>是一个面向中文用户的机场节点推荐、性价比核算与客户端教程资讯站点。</p>
         <h2>我们解决什么问题</h2>
-        <p>用户在搜索“机场推荐”、“性价比机场”或“VPN 推荐”时，经常遇到虚构测速排行、隐瞒高倍率计费与过度营销等问题。本站希望用结构化参数表和可核对的官方来源，降低信息不对称。</p>
+        <p>用户在搜索“机场推荐”、“性价比机场”或“VPN 推荐”时，经常遇到虚构测速排行、隐瞒高倍率计费与年付折算套路等问题。本站希望用结构化参数表和透明核算公式，降低信息不对称。</p>
         <h2>真实性原则</h2>
-        <p>本站不会虚构测试团队履历、虚假用户评论或未实际执行的跑分数据。凡属于官方公开定价与技术文档的参数，均会注明核对日期与出处；凡受限于本地网络条件尚未验证的指标，一律明示“尚未核实”。</p>`
+        <p>本站收录的 14 个机场品牌价格与流量参数均采集整理自指定来源目录并标明来源与核对日期；对于未在本站开展实地测试的本地晚高峰速率、AI 及流媒体实时命中率，一律如实标注“尚未核实”。</p>`
     },
     {
       slug: "contact",
       title: "联系方式与勘误反馈 | 一猫机场",
-      desc: "如发现品牌价格变更、官方链接失效或术语表述偏差，欢迎通过指定渠道向一猫机场资讯提交勘误。",
+      desc: "如发现品牌价格变更、直达链接失效或术语表述偏差，欢迎通过指定渠道向一猫机场资讯提交勘误。",
       h1: "联系方式与资料勘误",
       html: `
-        <p>如果你发现本站收录的服务价格发生变化、官方来源链接更新或教程步骤需要补充，欢迎提交勘误信息。</p>
+        <p>如果你发现本站收录的服务价格发生变化、优惠码失效或教程步骤需要补充，欢迎提交勘误信息。</p>
         <h2>反馈渠道</h2>
         <ul>
           <li>GitHub 仓库 Issue：<a href="https://github.com/tangtang856/yimaojichang.world/issues" rel="noopener noreferrer">tangtang856/yimaojichang.world</a></li>
           <li>网站官方域名：<code>https://yimaojichang.world</code></li>
         </ul>
-        <p>提交价格或功能勘误时，请尽量附带对应服务的官方公告或官网页面链接，以便编辑核对后更新核验日期。</p>`
+        <p>提交价格勘误时，请尽量附带对应服务的官网套餐截图或页面说明，以便核对后更新。</p>`
     },
     {
       slug: "editorial-policy",
-      title: "编辑政策、排行依据与更新机制 | 一猫机场",
-      desc: "公开说明一猫机场资讯的内容来源、推荐标准、排行榜计算公式、更新机制与商业披露原则。",
+      title: "编辑政策、排行依据与推广披露 | 一猫机场",
+      desc: "公开说明一猫机场资讯的内容来源、推荐标准、排行榜计算公式、更新机制与联盟推广链接披露。",
       h1: "编辑政策与评分标准",
       html: `
         <h2>1. 内容来源分类</h2>
         <ul>
-          <li><strong>官方公开资料</strong>：来自服务商官网定价页、支持中心、技术白皮书与公开安全审计报告。</li>
-          <li><strong>编辑整理资料</strong>：基于官方文档进行的中文摘要、术语对比与每 GB 单位成本数学折算。</li>
-          <li><strong>实际测试结果</strong>：仅在完成可复现测试后才会标注为实测数据；当前未经统一实测项一律标记为“尚未核实”。</li>
+          <li><strong>公开整理资料</strong>：品牌起步价格、流量配额、协议与优惠码整理自指定来源（<code>jiediantuijian.shop</code>）公开页面及服务商条目。</li>
+          <li><strong>编辑计算资料</strong>：每 GB 成本核算、月付与年付折算区分、不限时包剥离规则。</li>
+          <li><strong>未实测项标明</strong>：本地三大运营商实际测速、丢包率及实时解锁情况，未完成独立抽测前一律标为“尚未核实”。</li>
         </ul>
         <h2>2. 排行榜依据</h2>
-        <p>综合榜、性价比榜、低预算榜与稳定性榜均公开展示评判维度，绝不使用未实测的速度数字参与评分。未核实套餐不得进入自动排序。</p>
-        <h2>3. 商业合作与联盟推广披露</h2>
-        <p>本站当前未投放横幅广告，资料排序不受付费推广影响。如未来部分条目引入官方联盟推广链接，将在对应页面明确披露，且不改变客观参数与缺点列示。</p>
+        <p>综合榜、性价比榜、低预算榜与稳定性榜均公开展示评判维度，绝不使用未实测的速度数字参与评分。不限时流量包不按月付折算排序。</p>
+        <h2>3. 联盟推广链接披露</h2>
+        <p>本站部分“直达官网”按钮包含合作推广（Affiliate）推荐链接，通过链接注册或购买不会增加你的消费成本，也不会改变本站对其起步价格、局限性与“尚未核实”项的客观列示。</p>
         <h2>4. 更新机制</h2>
-        <p>每篇档案与评测均标注最近核验日期（例如 ${LAST_UPDATED}），遇重大套餐调整或协议变更时同步更新内容与 Sitemap 修改时间。</p>`
+        <p>每篇档案与评测均标注核验日期（${LAST_UPDATED}），套餐调整时同步更新数据库与 Sitemap。</p>`
     },
     {
       slug: "privacy-policy",
@@ -951,8 +1008,8 @@ export function buildCorePages(): BuiltPage[] {
         <h2>信息处理说明</h2>
         <ul>
           <li><strong>本地交互功能</strong>：站内搜索与横向对比工具均在浏览器本地运行静态数据，不会将你的筛选记录上传至后台服务器。</li>
-          <li><strong>托管与网络基础设施</strong>：网站部署于静态托管与 CDN 服务时，基础 HTTP 访问日志由托管平台按其标准安全策略处理，用于防攻击与基础流量统计。</li>
-          <li><strong>外部链接</strong>：点击跳转至服务商官网或 GitHub 仓库后，适用对应第三方网站的隐私政策。</li>
+          <li><strong>托管与网络基础设施</strong>：网站部署于静态托管与 CDN 服务时，基础 HTTP 访问日志由托管平台按其标准安全策略处理。</li>
+          <li><strong>外部链接</strong>：点击“直达官网”跳转至第三方机场服务后，适用对应网站的隐私政策。</li>
         </ul>`
     },
     {
@@ -963,9 +1020,9 @@ export function buildCorePages(): BuiltPage[] {
       html: `
         <p>本站（yimaojichang.world）发布的所有文章、资料档案、价格对比与客户端配置教程，仅作网络技术学习与公开商业资讯参考。</p>
         <ul>
-          <li><strong>价格与条款时效</strong>：商业服务的定价、地区可用性与退款规则可能随时调整，下单前请务必以各服务商官网实时结算页面为准。</li>
-          <li><strong>使用合规性</strong>：请使用者严格遵守所在国家及地区的法律法规，合理合规使用加密通信与跨境网络工具。</li>
-          <li><strong>风险提示</strong>：本站不对任何第三方服务商的持续运营能力、突发停服或网络波动承担连带责任，建议用户优先短周期付费并做好数据备份。</li>
+          <li><strong>价格与条款时效</strong>：各机场服务的套餐定价、优惠码有效性、地区可用性与退款规则可能随时调整，下单前请务必以服务商官网实时结账页面为准。</li>
+          <li><strong>使用合规性</strong>：请使用者严格遵守所在国家及地区的法律法规，合理合规使用网络代理与加密工具。</li>
+          <li><strong>消费风险提示</strong>：本站不对任何第三方机场服务商的持续运营能力承担连带担保，强烈建议新手从月付小额试错开始，切勿盲目购买超长周期套餐。</li>
         </ul>`
     }
   ];

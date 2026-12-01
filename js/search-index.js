@@ -15,7 +15,7 @@ window.YIMAO_SEARCH_INDEX = [
     "title": "性价比机场与低预算方案怎么选",
     "path": "recommend/budget/index.html",
     "category": "推荐专题",
-    "keywords": "性价比机场 低预算梯子 便宜vpn"
+    "keywords": "性价比机场 低预算梯子 便宜机场"
   },
   {
     "title": "高端专线方案如何评估：延迟、冗余与透明度参考",
@@ -27,58 +27,58 @@ window.YIMAO_SEARCH_INDEX = [
     "title": "新手入门指南：第一次选机场与 VPN 应该怎么开始",
     "path": "recommend/beginner/index.html",
     "category": "推荐专题",
-    "keywords": "新手机场推荐 梯子推荐 新手vpn"
+    "keywords": "新手机场推荐 梯子推荐 新手机场"
   },
   {
     "title": "稳定优先方案怎么选：协议抗干扰与架构冗余分析",
     "path": "recommend/stable/index.html",
     "category": "推荐专题",
-    "keywords": "稳定机场推荐 稳定vpn 抗封锁协议"
+    "keywords": "稳定机场推荐 稳定梯子 抗干扰协议"
   },
   {
     "title": "AI 服务访问方案：地区支持与 IP 风控注意事项",
     "path": "recommend/ai/index.html",
     "category": "推荐专题",
-    "keywords": "AI机场 ChatGPT vpn节点"
+    "keywords": "AI机场 ChatGPT 节点推荐 Claude节点"
   },
   {
-    "title": "流媒体解锁能力怎么判断：常见机制与限制说明",
+    "title": "流媒体解锁能力怎么判断：大流量套餐与限制说明",
     "path": "recommend/streaming/index.html",
     "category": "推荐专题",
-    "keywords": "流媒体机场 奈飞解锁 vpn推荐"
+    "keywords": "流媒体机场 奈飞解锁 4K大流量机场"
   },
   {
-    "title": "机场与 VPN 多维度排行榜汇总",
+    "title": "机场多维度排行榜汇总",
     "path": "ranking/index.html",
     "category": "排行榜",
     "keywords": "机场排行 性价比排行 便宜机场 稳定机场"
   },
   {
-    "title": "综合推荐排行榜（公开资料核验版）",
+    "title": "综合推荐排行榜（14 家机场公开参数版）",
     "path": "ranking/overall/index.html",
     "category": "排行榜",
-    "keywords": "综合推荐排行榜（公开资料核验版） 排行榜 性价比"
+    "keywords": "综合推荐排行榜（14 家机场公开参数版） 排行榜 性价比"
   },
   {
-    "title": "性价比排行榜：按公开套餐与每 GB 成本核算",
+    "title": "性价比排行榜：按每 GB 成本核算排序",
     "path": "ranking/value/index.html",
     "category": "排行榜",
-    "keywords": "性价比排行榜：按公开套餐与每 GB 成本核算 排行榜 性价比"
+    "keywords": "性价比排行榜：按每 GB 成本核算排序 排行榜 性价比"
   },
   {
-    "title": "低预算方案排行榜：入门价格与可用额度整理",
+    "title": "低预算方案排行榜：入门月付门槛与流量整理",
     "path": "ranking/budget/index.html",
     "category": "排行榜",
-    "keywords": "低预算方案排行榜：入门价格与可用额度整理 排行榜 性价比"
+    "keywords": "低预算方案排行榜：入门月付门槛与流量整理 排行榜 性价比"
   },
   {
-    "title": "稳定性评估排行榜（基于公开架构与协议特性）",
+    "title": "稳定性评估排行榜（基于专线定位与协议架构）",
     "path": "ranking/stable/index.html",
     "category": "排行榜",
-    "keywords": "稳定性评估排行榜（基于公开架构与协议特性） 排行榜 性价比"
+    "keywords": "稳定性评估排行榜（基于专线定位与协议架构） 排行榜 性价比"
   },
   {
-    "title": "机场与 VPN 横向对比工具",
+    "title": "机场横向对比工具",
     "path": "compare/index.html",
     "category": "工具",
     "keywords": "机场对比 横向比较 参数对照"
@@ -114,76 +114,184 @@ window.YIMAO_SEARCH_INDEX = [
     "keywords": "免责声明"
   },
   {
-    "title": "品牌资料库（官方参数档案）",
+    "title": "品牌资料库（14 家机场参数档案）",
     "path": "airport/index.html",
     "category": "品牌档案",
-    "keywords": "品牌资料 机场参数 VPN套餐"
+    "keywords": "品牌资料 机场参数 套餐价格 流量配额"
   },
   {
-    "title": "独立深度评测报告汇总",
+    "title": "独立深度评测报告汇总（共 14 篇）",
     "path": "review/index.html",
     "category": "独立评测",
-    "keywords": "机场评测 VPN评测 优缺点分析"
+    "keywords": "机场评测 优缺点分析 套餐评测"
   },
   {
-    "title": "Mullvad VPN 官方资料与核心参数",
-    "path": "airport/mullvad-vpn/index.html",
+    "title": "微风网络 Breezenet 套餐价格与核心参数",
+    "path": "airport/breezenet/index.html",
     "category": "品牌档案",
-    "keywords": "Mullvad VPN 资料 套餐 价格 协议"
+    "keywords": "微风网络 Breezenet 资料 套餐 价格 流量 优惠码"
   },
   {
-    "title": "Mullvad VPN 深度评测与核验记录",
-    "path": "review/mullvad-vpn/index.html",
+    "title": "微风网络 Breezenet 深度评测与核验记录",
+    "path": "review/breezenet/index.html",
     "category": "独立评测",
-    "keywords": "Mullvad VPN 评测 优缺点 值不值得买"
+    "keywords": "微风网络 Breezenet 评测 优缺点 价格 流量"
   },
   {
-    "title": "Proton VPN 官方资料与核心参数",
-    "path": "airport/proton-vpn/index.html",
+    "title": "暮光网络 套餐价格与核心参数",
+    "path": "airport/muguang/index.html",
     "category": "品牌档案",
-    "keywords": "Proton VPN 资料 套餐 价格 协议"
+    "keywords": "暮光网络 资料 套餐 价格 流量 优惠码"
   },
   {
-    "title": "Proton VPN 深度评测与核验记录",
-    "path": "review/proton-vpn/index.html",
+    "title": "暮光网络 深度评测与核验记录",
+    "path": "review/muguang/index.html",
     "category": "独立评测",
-    "keywords": "Proton VPN 评测 优缺点 值不值得买"
+    "keywords": "暮光网络 评测 优缺点 价格 流量"
   },
   {
-    "title": "IVPN 官方资料与核心参数",
-    "path": "airport/ivpn/index.html",
+    "title": "飞猫云 套餐价格与核心参数",
+    "path": "airport/feimaoyun/index.html",
     "category": "品牌档案",
-    "keywords": "IVPN 资料 套餐 价格 协议"
+    "keywords": "飞猫云 资料 套餐 价格 流量 优惠码"
   },
   {
-    "title": "IVPN 深度评测与核验记录",
-    "path": "review/ivpn/index.html",
+    "title": "飞猫云 深度评测与核验记录",
+    "path": "review/feimaoyun/index.html",
     "category": "独立评测",
-    "keywords": "IVPN 评测 优缺点 值不值得买"
+    "keywords": "飞猫云 评测 优缺点 价格 流量"
   },
   {
-    "title": "Windscribe 官方资料与核心参数",
-    "path": "airport/windscribe/index.html",
+    "title": "无忧 套餐价格与核心参数",
+    "path": "airport/wuyou/index.html",
     "category": "品牌档案",
-    "keywords": "Windscribe 资料 套餐 价格 协议"
+    "keywords": "无忧 资料 套餐 价格 流量 优惠码"
   },
   {
-    "title": "Windscribe 深度评测与核验记录",
-    "path": "review/windscribe/index.html",
+    "title": "无忧 深度评测与核验记录",
+    "path": "review/wuyou/index.html",
     "category": "独立评测",
-    "keywords": "Windscribe 评测 优缺点 值不值得买"
+    "keywords": "无忧 评测 优缺点 价格 流量"
   },
   {
-    "title": "Cloudflare WARP / Zero Trust 官方资料与核心参数",
-    "path": "airport/cloudflare-warp/index.html",
+    "title": "灵猫 套餐价格与核心参数",
+    "path": "airport/lingmao/index.html",
     "category": "品牌档案",
-    "keywords": "Cloudflare WARP / Zero Trust 资料 套餐 价格 协议"
+    "keywords": "灵猫 资料 套餐 价格 流量 优惠码"
   },
   {
-    "title": "Cloudflare WARP / Zero Trust 深度评测与核验记录",
-    "path": "review/cloudflare-warp/index.html",
+    "title": "灵猫 深度评测与核验记录",
+    "path": "review/lingmao/index.html",
     "category": "独立评测",
-    "keywords": "Cloudflare WARP / Zero Trust 评测 优缺点 值不值得买"
+    "keywords": "灵猫 评测 优缺点 价格 流量"
+  },
+  {
+    "title": "闪跃 FlashLeap 套餐价格与核心参数",
+    "path": "airport/flashleap/index.html",
+    "category": "品牌档案",
+    "keywords": "闪跃 FlashLeap 资料 套餐 价格 流量 优惠码"
+  },
+  {
+    "title": "闪跃 FlashLeap 深度评测与核验记录",
+    "path": "review/flashleap/index.html",
+    "category": "独立评测",
+    "keywords": "闪跃 FlashLeap 评测 优缺点 价格 流量"
+  },
+  {
+    "title": "萤火虫（Firefly） 套餐价格与核心参数",
+    "path": "airport/firefly/index.html",
+    "category": "品牌档案",
+    "keywords": "萤火虫（Firefly） 资料 套餐 价格 流量 优惠码"
+  },
+  {
+    "title": "萤火虫（Firefly） 深度评测与核验记录",
+    "path": "review/firefly/index.html",
+    "category": "独立评测",
+    "keywords": "萤火虫（Firefly） 评测 优缺点 价格 流量"
+  },
+  {
+    "title": "跨界 套餐价格与核心参数",
+    "path": "airport/kuajiecloud/index.html",
+    "category": "品牌档案",
+    "keywords": "跨界 资料 套餐 价格 流量 优惠码"
+  },
+  {
+    "title": "跨界 深度评测与核验记录",
+    "path": "review/kuajiecloud/index.html",
+    "category": "独立评测",
+    "keywords": "跨界 评测 优缺点 价格 流量"
+  },
+  {
+    "title": "隐形人 套餐价格与核心参数",
+    "path": "airport/yinxingren/index.html",
+    "category": "品牌档案",
+    "keywords": "隐形人 资料 套餐 价格 流量 优惠码"
+  },
+  {
+    "title": "隐形人 深度评测与核验记录",
+    "path": "review/yinxingren/index.html",
+    "category": "独立评测",
+    "keywords": "隐形人 评测 优缺点 价格 流量"
+  },
+  {
+    "title": "飞V 套餐价格与核心参数",
+    "path": "airport/feiv/index.html",
+    "category": "品牌档案",
+    "keywords": "飞V 资料 套餐 价格 流量 优惠码"
+  },
+  {
+    "title": "飞V 深度评测与核验记录",
+    "path": "review/feiv/index.html",
+    "category": "独立评测",
+    "keywords": "飞V 评测 优缺点 价格 流量"
+  },
+  {
+    "title": "梯子云 LadderCloud 套餐价格与核心参数",
+    "path": "airport/laddercloud/index.html",
+    "category": "品牌档案",
+    "keywords": "梯子云 LadderCloud 资料 套餐 价格 流量 优惠码"
+  },
+  {
+    "title": "梯子云 LadderCloud 深度评测与核验记录",
+    "path": "review/laddercloud/index.html",
+    "category": "独立评测",
+    "keywords": "梯子云 LadderCloud 评测 优缺点 价格 流量"
+  },
+  {
+    "title": "浪网 WaveNet 套餐价格与核心参数",
+    "path": "airport/wavenet/index.html",
+    "category": "品牌档案",
+    "keywords": "浪网 WaveNet 资料 套餐 价格 流量 优惠码"
+  },
+  {
+    "title": "浪网 WaveNet 深度评测与核验记录",
+    "path": "review/wavenet/index.html",
+    "category": "独立评测",
+    "keywords": "浪网 WaveNet 评测 优缺点 价格 流量"
+  },
+  {
+    "title": "灵动云 套餐价格与核心参数",
+    "path": "airport/lingdongcloud/index.html",
+    "category": "品牌档案",
+    "keywords": "灵动云 资料 套餐 价格 流量 优惠码"
+  },
+  {
+    "title": "灵动云 深度评测与核验记录",
+    "path": "review/lingdongcloud/index.html",
+    "category": "独立评测",
+    "keywords": "灵动云 评测 优缺点 价格 流量"
+  },
+  {
+    "title": "全球云 套餐价格与核心参数",
+    "path": "airport/quanqiuyun/index.html",
+    "category": "品牌档案",
+    "keywords": "全球云 资料 套餐 价格 流量 优惠码"
+  },
+  {
+    "title": "全球云 深度评测与核验记录",
+    "path": "review/quanqiuyun/index.html",
+    "category": "独立评测",
+    "keywords": "全球云 评测 优缺点 价格 流量"
   },
   {
     "title": "全平台客户端使用教程中心",
