@@ -718,7 +718,7 @@ pre code { background: transparent; border: none; padding: 0; color: inherit; }
 .rank-shell-bar strong { font-size: 0.96rem; color: #ffffff; }
 .rank-shell-bar small { font-size: 0.8rem; color: #99f6e4; }
 
-.rank-table { min-width: 580px; }
+.rank-table { width: 100%; }
 .rank-table th {
   background: #f8fafc;
   font-size: 0.82rem;
@@ -981,8 +981,14 @@ pre code { background: transparent; border: none; padding: 0; color: inherit; }
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 680px;
-  font-size: 0.91rem;
+  font-size: 0.9rem;
+}
+.article-body table {
+  font-size: 0.86rem;
+}
+.article-body th,
+.article-body td {
+  padding: 0.62rem 0.68rem;
 }
 th, td {
   padding: 0.75rem 0.85rem;

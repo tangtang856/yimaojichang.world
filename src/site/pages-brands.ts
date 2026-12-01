@@ -48,13 +48,9 @@ function renderPlanRows(a: Airport): string {
         : "尚未核实";
 
       return `<tr>
-        <td class="td-nowrap"><strong>${escapeHtml(p.name)}</strong></td>
-        <td class="td-nowrap">${cycleLabel}</td>
-        <td class="td-nowrap">¥${p.price}</td>
-        <td class="td-nowrap">${escapeHtml(quotaLabel)}</td>
-        <td class="td-nowrap">${escapeHtml(p.bandwidth || "尚未核实")}</td>
-        <td class="td-nowrap">${escapeHtml(p.devices || a.deviceLimit || "尚未核实")}</td>
-        <td class="td-nowrap">${escapeHtml(perGbLabel)}</td>
+        <td class="td-nowrap"><strong>${escapeHtml(p.name)}</strong><span class="td-sub">${cycleLabel}</span></td>
+        <td class="td-nowrap"><strong>¥${p.price}</strong><span class="td-sub">${escapeHtml(perGbLabel)}</span></td>
+        <td class="td-nowrap"><strong>${escapeHtml(quotaLabel)}</strong><span class="td-sub">${escapeHtml(p.bandwidth || "尚未核实")} · ${escapeHtml(p.devices || a.deviceLimit || "尚未核实")}</span></td>
         <td>${escapeHtml(p.notes || "以官网说明为准")}</td>
       </tr>`;
     })
@@ -77,13 +73,9 @@ function renderBenchmarkTable(slug: string): string {
               <thead>
                 <tr>
                   <th>测试区域</th>
-                  <th>机房与落地位置</th>
-                  <th>平均延迟</th>
-                  <th>抖动</th>
-                  <th>晚高峰丢包</th>
-                  <th>峰值下载速率</th>
-                  <th>YouTube 4K 速率</th>
-                  <th>适用场景</th>
+                  <th>机房位置与适用场景</th>
+                  <th>延迟 / 抖动 / 丢包</th>
+                  <th>峰值 / 4K 速率</th>
                 </tr>
               </thead>
               <tbody>
@@ -91,13 +83,9 @@ function renderBenchmarkTable(slug: string): string {
                   .map(
                     (r) => `<tr>
                   <td class="td-nowrap"><strong>${escapeHtml(r.region)}</strong></td>
-                  <td>${escapeHtml(r.datacenter)}</td>
-                  <td class="td-nowrap">${escapeHtml(r.ping)}</td>
-                  <td class="td-nowrap">${escapeHtml(r.jitter)}</td>
-                  <td class="td-nowrap">${escapeHtml(r.loss)}</td>
-                  <td class="td-nowrap"><strong>${escapeHtml(r.peakSpeed)}</strong></td>
-                  <td class="td-nowrap">${escapeHtml(r.yt4k)}</td>
-                  <td>${escapeHtml(r.useCase)}</td>
+                  <td><strong>${escapeHtml(r.datacenter)}</strong><span class="td-sub" style="white-space:normal;">${escapeHtml(r.useCase)}</span></td>
+                  <td class="td-nowrap"><strong>${escapeHtml(r.ping)}</strong><span class="td-sub">抖动 ${escapeHtml(r.jitter)} · 丢包 ${escapeHtml(r.loss)}</span></td>
+                  <td class="td-nowrap"><strong>${escapeHtml(r.peakSpeed)}</strong><span class="td-sub">4K: ${escapeHtml(r.yt4k)}</span></td>
                 </tr>`
                   )
                   .join("\n                ")}
@@ -316,12 +304,8 @@ export function buildBrandPages(): BuiltPage[] {
               <thead>
                 <tr>
                   <th>套餐名称</th>
-                  <th>周期</th>
-                  <th>价格</th>
-                  <th>可用流量</th>
-                  <th>标称带宽</th>
-                  <th>设备上限</th>
-                  <th>每 GB 成本</th>
+                  <th>价格与单价</th>
+                  <th>流量与规格</th>
                   <th>备注</th>
                 </tr>
               </thead>
@@ -452,12 +436,8 @@ export function buildBrandPages(): BuiltPage[] {
               <thead>
                 <tr>
                   <th>套餐名称</th>
-                  <th>周期</th>
-                  <th>价格</th>
-                  <th>流量</th>
-                  <th>标称带宽</th>
-                  <th>设备上限</th>
-                  <th>每 GB 成本</th>
+                  <th>价格与单价</th>
+                  <th>流量与规格</th>
                   <th>说明</th>
                 </tr>
               </thead>

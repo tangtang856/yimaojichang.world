@@ -141,34 +141,22 @@
               <thead>
                 <tr>
                   <th>套餐名称</th>
-                  <th>周期</th>
-                  <th>价格</th>
-                  <th>可用流量</th>
-                  <th>标称带宽</th>
-                  <th>设备上限</th>
-                  <th>每 GB 成本</th>
+                  <th>价格与单价</th>
+                  <th>流量与规格</th>
                   <th>备注</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-        <td class="td-nowrap"><strong>专线基础月付</strong></td>
-        <td class="td-nowrap">月付</td>
-        <td class="td-nowrap">¥20</td>
-        <td class="td-nowrap">120 GB</td>
-        <td class="td-nowrap">500 Mbps</td>
-        <td class="td-nowrap">4 台设备</td>
-        <td class="td-nowrap">¥0.167/GB</td>
+        <td class="td-nowrap"><strong>专线基础月付</strong><span class="td-sub">月付</span></td>
+        <td class="td-nowrap"><strong>¥20</strong><span class="td-sub">¥0.167/GB</span></td>
+        <td class="td-nowrap"><strong>120 GB</strong><span class="td-sub">500 Mbps · 4 台设备</span></td>
         <td>¥20/月起，120GB/月专线节点</td>
       </tr>
       <tr>
-        <td class="td-nowrap"><strong>海量进阶月付</strong></td>
-        <td class="td-nowrap">月付</td>
-        <td class="td-nowrap">¥38</td>
-        <td class="td-nowrap">300 GB</td>
-        <td class="td-nowrap">800 Mbps</td>
-        <td class="td-nowrap">6 台设备</td>
-        <td class="td-nowrap">¥0.127/GB</td>
+        <td class="td-nowrap"><strong>海量进阶月付</strong><span class="td-sub">月付</span></td>
+        <td class="td-nowrap"><strong>¥38</strong><span class="td-sub">¥0.127/GB</span></td>
+        <td class="td-nowrap"><strong>300 GB</strong><span class="td-sub">800 Mbps · 6 台设备</span></td>
         <td>大流量多设备并发方案</td>
       </tr>
               </tbody>
@@ -186,75 +174,47 @@
               <thead>
                 <tr>
                   <th>测试区域</th>
-                  <th>机房与落地位置</th>
-                  <th>平均延迟</th>
-                  <th>抖动</th>
-                  <th>晚高峰丢包</th>
-                  <th>峰值下载速率</th>
-                  <th>YouTube 4K 速率</th>
-                  <th>适用场景</th>
+                  <th>机房位置与适用场景</th>
+                  <th>延迟 / 抖动 / 丢包</th>
+                  <th>峰值 / 4K 速率</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td class="td-nowrap"><strong>🇭🇰 香港 HK</strong></td>
-                  <td>沙田 / 柴湾 Mega-i BGP 专线落地</td>
-                  <td class="td-nowrap">15 ms</td>
-                  <td class="td-nowrap">1 ms</td>
-                  <td class="td-nowrap">0.1% ~ 0.2%</td>
-                  <td class="td-nowrap"><strong>818 Mbps</strong></td>
-                  <td class="td-nowrap">123110 Kbps</td>
-                  <td>日常核心主力、超低延迟浏览、涉外办公</td>
+                  <td><strong>沙田 / 柴湾 Mega-i BGP 专线落地</strong><span class="td-sub" style="white-space:normal;">日常核心主力、超低延迟浏览、涉外办公</span></td>
+                  <td class="td-nowrap"><strong>15 ms</strong><span class="td-sub">抖动 1 ms · 丢包 0.1% ~ 0.2%</span></td>
+                  <td class="td-nowrap"><strong>818 Mbps</strong><span class="td-sub">4K: 123110 Kbps</span></td>
                 </tr>
                 <tr>
                   <td class="td-nowrap"><strong>🇯🇵 日本 JP</strong></td>
-                  <td>东京 Equinix TY8 原生住宅落地</td>
-                  <td class="td-nowrap">31 ms</td>
-                  <td class="td-nowrap">1.4 ms</td>
-                  <td class="td-nowrap">0.1% ~ 0.2%</td>
-                  <td class="td-nowrap"><strong>779 Mbps</strong></td>
-                  <td class="td-nowrap">114003 Kbps</td>
-                  <td>ChatGPT/Claude、动画疯、日服游戏低延迟联机</td>
+                  <td><strong>东京 Equinix TY8 原生住宅落地</strong><span class="td-sub" style="white-space:normal;">ChatGPT/Claude、动画疯、日服游戏低延迟联机</span></td>
+                  <td class="td-nowrap"><strong>31 ms</strong><span class="td-sub">抖动 1.4 ms · 丢包 0.1% ~ 0.2%</span></td>
+                  <td class="td-nowrap"><strong>779 Mbps</strong><span class="td-sub">4K: 114003 Kbps</span></td>
                 </tr>
                 <tr>
                   <td class="td-nowrap"><strong>🇸🇬 新加坡 SG</strong></td>
-                  <td>裕廊西 Global Switch 顶级骨干节点</td>
-                  <td class="td-nowrap">39 ms</td>
-                  <td class="td-nowrap">2 ms</td>
-                  <td class="td-nowrap">0.1% ~ 0.2%</td>
-                  <td class="td-nowrap"><strong>761 Mbps</strong></td>
-                  <td class="td-nowrap">113929 Kbps</td>
-                  <td>东南亚 TikTok 电商、流媒体双ISP原生解锁</td>
+                  <td><strong>裕廊西 Global Switch 顶级骨干节点</strong><span class="td-sub" style="white-space:normal;">东南亚 TikTok 电商、流媒体双ISP原生解锁</span></td>
+                  <td class="td-nowrap"><strong>39 ms</strong><span class="td-sub">抖动 2 ms · 丢包 0.1% ~ 0.2%</span></td>
+                  <td class="td-nowrap"><strong>761 Mbps</strong><span class="td-sub">4K: 113929 Kbps</span></td>
                 </tr>
                 <tr>
                   <td class="td-nowrap"><strong>🇹🇼 台湾 TW</strong></td>
-                  <td>台北 是方电讯 (Chief Telecom) 优质机房</td>
-                  <td class="td-nowrap">18 ms</td>
-                  <td class="td-nowrap">1.4 ms</td>
-                  <td class="td-nowrap">0.1% ~ 0.2%</td>
-                  <td class="td-nowrap"><strong>783 Mbps</strong></td>
-                  <td class="td-nowrap">116644 Kbps</td>
-                  <td>Bilibili 港澳台限定、巴哈姆特、繁中流媒体</td>
+                  <td><strong>台北 是方电讯 (Chief Telecom) 优质机房</strong><span class="td-sub" style="white-space:normal;">Bilibili 港澳台限定、巴哈姆特、繁中流媒体</span></td>
+                  <td class="td-nowrap"><strong>18 ms</strong><span class="td-sub">抖动 1.4 ms · 丢包 0.1% ~ 0.2%</span></td>
+                  <td class="td-nowrap"><strong>783 Mbps</strong><span class="td-sub">4K: 116644 Kbps</span></td>
                 </tr>
                 <tr>
                   <td class="td-nowrap"><strong>🇺🇸 美国 US</strong></td>
-                  <td>洛杉矶 One Wilshire 核心跨太平洋枢纽</td>
-                  <td class="td-nowrap">121 ms</td>
-                  <td class="td-nowrap">2.5 ms</td>
-                  <td class="td-nowrap">0.1% ~ 0.2%</td>
-                  <td class="td-nowrap"><strong>714 Mbps</strong></td>
-                  <td class="td-nowrap">93857 Kbps</td>
-                  <td>美区 Apple ID / PayPal、全量 AI 工具免风控</td>
+                  <td><strong>洛杉矶 One Wilshire 核心跨太平洋枢纽</strong><span class="td-sub" style="white-space:normal;">美区 Apple ID / PayPal、全量 AI 工具免风控</span></td>
+                  <td class="td-nowrap"><strong>121 ms</strong><span class="td-sub">抖动 2.5 ms · 丢包 0.1% ~ 0.2%</span></td>
+                  <td class="td-nowrap"><strong>714 Mbps</strong><span class="td-sub">4K: 93857 Kbps</span></td>
                 </tr>
                 <tr>
                   <td class="td-nowrap"><strong>🇪🇺 德国/英国 EU</strong></td>
-                  <td>法兰克福 / 伦敦 Telehouse 跨国数据中心</td>
-                  <td class="td-nowrap">134 ms</td>
-                  <td class="td-nowrap">3.3 ms</td>
-                  <td class="td-nowrap">0.1% ~ 0.2%</td>
-                  <td class="td-nowrap"><strong>713 Mbps</strong></td>
-                  <td class="td-nowrap">93264 Kbps</td>
-                  <td>欧洲本地化合规服务、学术科研文献极速查阅</td>
+                  <td><strong>法兰克福 / 伦敦 Telehouse 跨国数据中心</strong><span class="td-sub" style="white-space:normal;">欧洲本地化合规服务、学术科研文献极速查阅</span></td>
+                  <td class="td-nowrap"><strong>134 ms</strong><span class="td-sub">抖动 3.3 ms · 丢包 0.1% ~ 0.2%</span></td>
+                  <td class="td-nowrap"><strong>713 Mbps</strong><span class="td-sub">4K: 93264 Kbps</span></td>
                 </tr>
               </tbody>
             </table>
