@@ -118,12 +118,14 @@
             </div>
           </div>
 
-          <h2 id="intro">1. 品牌定位与架构概述</h2>
+          <h2 id="intro">1. 品牌定位与底层协议深度分析</h2>
           <p>IPLC 专线链路架构，基础月付 ¥19 起含 100GB 均衡配额，进阶月付 ¥36 含 260GB，支持 Shadowsocks 与 V2Ray。</p>
+          <p>无忧采用 IPLC 专线链路，协议上支持经典的 Shadowsocks 与 V2Ray。在 IPLC 专线内部已规避常规国际公网拥堵出口的前提下，Shadowsocks 轻量协议在手机后台挂机时电耗较低，而 V2Ray 协议则能作为不同网络环境下的协议备选。</p>
+          <p>基础版 400 Mbps 端口在单个人的 1080P/4K 视频及日常网页浏览下完全够用；如果有大文件快速拉取或家里 5–6 台终端同时并发的需求，进阶版的 800 Mbps 端口会更从容。</p>
           <p><strong>透明度说明：</strong>本评测严格区分<strong>公开来源参数</strong>（套餐价格、月流量配额、端口标称带宽、协议范围）、<strong>第三方测速采样参考</strong>（来源站 2026-11-26 记录）与<strong>本站尚未核实项</strong>（未在本站跨运营商本地宽带独立复测指标）。</p>
 
-          <h2 id="pricing">2. 套餐价格与每 GB 单价核算</h2>
-          <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <h2 id="pricing">2. 套餐价格与每 GB 单价拆解</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -149,8 +151,10 @@
               </tbody>
             </table>
           </div>
+          <p>如果你平时主要用于 Gmail、GitHub、学术文献检索与 AI 问答，每月流量统计通常在 40GB–80GB 之间，无忧基础版（¥19/100GB）非常精准，既不浪费多余流量又能控制成本在 20 元以内；下单前可尝试应用优惠码 wuyou666。</p>
+          <p>如果经常需要和家人共用或观看高码率长视频，¥36 的无忧进阶版提供 260 GB 流量与 6 台并发，每 GB 单价明显更优。</p>
 
-          <h2 id="network">3. 节点地区分布与晚高峰测速参考</h2>
+          <h2 id="network">3. 节点地区分布、应用路由与晚高峰测速参考</h2>
           <ul>
             <li><strong>线路类型：</strong>IPLC</li>
             <li><strong>覆盖节点地区：</strong>香港、台湾、日本、新加坡、美国</li>
@@ -211,9 +215,12 @@
               </tbody>
             </table>
           </div>
+          <p>无忧覆盖香港、台湾、日本、新加坡与美国五大高频地区。来源采样数据显示其香港节点参考延迟 12 ms、台湾 18 ms、日本 33 ms，东亚方向响应较为迅速；使用 ChatGPT / Claude 等工具时建议固定连接日本、新加坡或美国节点。</p>
 
-          <h2 id="clients">4. 客户端支持与设备并发上限</h2>
-          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG。同时在线设备上限为：<strong>4–6 台设备</strong>。配置步骤可参照<a href="../../guides/index.html">客户端使用教程中心</a>。</p>
+          <h2 id="clients">4. 客户端支持与实战配置提示</h2>
+          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG。同时在线设备上限为：<strong>4–6 台设备</strong>。</p>
+          <p>支持 Clash Verge Rev、Shadowrocket、v2rayNG 等主流通用客户端。建议在客户端设置 24 小时自动更新一次订阅，防止后台更新入口端口后旧配置失效。</p>
+          <p>完整操作演示可对照<a href="../../guides/index.html">全平台客户端使用教程中心</a>。</p>
 
           <h2 id="ai-streaming">5. AI 与流媒体支持评估</h2>
           <ul>
@@ -252,6 +259,14 @@
           <h2 id="faq">10. 常见问题 FAQ</h2>
           <div class="faq-list" style="margin-bottom:1.5rem;">
             <details class="faq-item" open>
+              <summary>无忧基础版 100 GB 流量一个月够不够用？</summary>
+              <p style="margin:0;">只要客户端开启了“规则（Rule）”模式让国内软件直连，100 GB 足够每天 1 小时左右 1080P 视频加上全天候网页、邮件与 AI 工作流使用。</p>
+            </details>
+            <details class="faq-item">
+              <summary>无忧支持欧洲英国或德国节点吗？</summary>
+              <p style="margin:0;">当前公开资料显示无忧集中覆盖港、台、日、新、美五大常用地区，暂未列入英国或德国节点。</p>
+            </details>
+            <details class="faq-item">
               <summary>无忧 支持哪些设备与客户端导入？</summary>
               <p style="margin:0;">支持 Clash Verge Rev、Shadowrocket、v2rayNG，协议涵盖 Shadowsocks、V2Ray，同时在线设备上限为 4–6 台设备。</p>
             </details>

@@ -118,12 +118,14 @@
             </div>
           </div>
 
-          <h2 id="intro">1. 品牌定位与架构概述</h2>
+          <h2 id="intro">1. 品牌定位与底层协议深度分析</h2>
           <p>超低门槛入门代表，轻量月付 ¥4.9 起含 100GB 流量，另提供 ¥29 200GB 不限时流量包，支持 Trojan 与 V2Ray。</p>
+          <p>协议采用 Trojan 与 V2Ray，均属于通用兼容性极强的标准代理协议，老旧电脑、Android v2rayNG、iPhone Shadowrocket 与路由器都能顺利连接。</p>
+          <p>基础档端口带宽标称 300 Mbps、不限时包标称 500 Mbps，适合轻中度网页查阅、AI 工具、收发邮件以及作为主力专线机场维护时的热备用逃生通道。</p>
           <p><strong>透明度说明：</strong>本评测严格区分<strong>公开来源参数</strong>（套餐价格、月流量配额、端口标称带宽、协议范围）、<strong>第三方测速采样参考</strong>（来源站 2026-11-26 记录）与<strong>本站尚未核实项</strong>（未在本站跨运营商本地宽带独立复测指标）。</p>
 
-          <h2 id="pricing">2. 套餐价格与每 GB 单价核算</h2>
-          <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <h2 id="pricing">2. 套餐价格与每 GB 单价拆解</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -149,8 +151,10 @@
               </tbody>
             </table>
           </div>
+          <p>如果你是学生党、预算极其紧张或第一次想花不到 5 块钱体验一下什么是机场订阅与 Clash 分流，选 ¥4.9/月的轻量入门版是最无痛的起点。</p>
+          <p>如果你已经有了一家 ¥20–¥30 档的专线主力机场，非常推荐花 ¥29 顺手屯一份飞V 200GB 不限时流量包放进客户端第二个配置栏里——平时一滴不用不扣时间，哪天主力维护时 3 秒切过去救急，能用好几年。</p>
 
-          <h2 id="network">3. 节点地区分布与晚高峰测速参考</h2>
+          <h2 id="network">3. 节点地区分布、应用路由与晚高峰测速参考</h2>
           <ul>
             <li><strong>线路类型：</strong>优化线路</li>
             <li><strong>覆盖节点地区：</strong>香港、台湾、日本、新加坡、美国</li>
@@ -211,9 +215,12 @@
               </tbody>
             </table>
           </div>
+          <p>覆盖香港、台湾、日本、新加坡与美国 5 个核心刚需地区。来源采样数据显示其东亚延迟在 22–42 ms 区间，日常浏览网页、GitHub 检索、YouTube 1080P 与 B 站港澳台均可胜任。</p>
 
-          <h2 id="clients">4. 客户端支持与设备并发上限</h2>
-          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG。同时在线设备上限为：<strong>3–5 台设备</strong>。配置步骤可参照<a href="../../guides/index.html">客户端使用教程中心</a>。</p>
+          <h2 id="clients">4. 客户端支持与实战配置提示</h2>
+          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG。同时在线设备上限为：<strong>3–5 台设备</strong>。</p>
+          <p>建议把飞V 订阅同时保存在 Clash Verge Rev 或 Shadowrocket 中并关闭长期高并发大文件下载。对于不限时套餐，切忌在全局（Global）模式下挂着看国内视频，以免白白消耗永久不清零的流量额度。</p>
+          <p>完整操作演示可对照<a href="../../guides/index.html">全平台客户端使用教程中心</a>。</p>
 
           <h2 id="ai-streaming">5. AI 与流媒体支持评估</h2>
           <ul>
@@ -253,6 +260,14 @@
           <h2 id="faq">10. 常见问题 FAQ</h2>
           <div class="faq-list" style="margin-bottom:1.5rem;">
             <details class="faq-item" open>
+              <summary>飞V ¥29/200GB 不限时流量包真的永远不过期吗？</summary>
+              <p style="margin:0;">来源资料标注其核心卖点即“流量永久不清零”，适合低频与应急备用；购买前仍建议在官网套餐详情页复核最新服务周期条款，且不要用于 BT 下载等违规用途。</p>
+            </details>
+            <details class="faq-item">
+              <summary>飞V 适合重度 4K 影迷或极苛刻的晚高峰办公吗？</summary>
+              <p style="margin:0;">优化线路在成本上决定了晚高峰并发可能存在带宽波动，重度高稳办公或 4K 影音建议搭配隐形人、闪跃、微风进阶等更大带宽或专线方案。</p>
+            </details>
+            <details class="faq-item">
               <summary>飞V 支持哪些设备与客户端导入？</summary>
               <p style="margin:0;">支持 Clash Verge Rev、Shadowrocket、v2rayNG，协议涵盖 Trojan、V2Ray，同时在线设备上限为 3–5 台设备。</p>
             </details>

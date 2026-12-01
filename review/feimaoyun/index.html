@@ -118,12 +118,14 @@
             </div>
           </div>
 
-          <h2 id="intro">1. 品牌定位与架构概述</h2>
+          <h2 id="intro">1. 品牌定位与底层协议深度分析</h2>
           <p>IEPL/IPLC 与优质中转线路结合，年付折算约 ¥7/月起（150GB/月），标准月付 ¥16 起（350GB/月）。</p>
+          <p>飞猫云同时提供 Shadowsocks、V2Ray 与 Trojan 三种成熟协议，客户端覆盖非常全面，几乎不挑设备或内核版本。采用双线冗余入口智能调度意味着当某一条境内入口发生局部波动时，用户可以从订阅内切换备用入口。</p>
+          <p>与纯昂贵内网专线相比，混合中转架构能显著降低大容量套餐的采购成本，这也是为什么飞猫云敢在 ¥16 标准月付档直接给到 350 GB 流量配额的根本原因。</p>
           <p><strong>透明度说明：</strong>本评测严格区分<strong>公开来源参数</strong>（套餐价格、月流量配额、端口标称带宽、协议范围）、<strong>第三方测速采样参考</strong>（来源站 2026-11-26 记录）与<strong>本站尚未核实项</strong>（未在本站跨运营商本地宽带独立复测指标）。</p>
 
-          <h2 id="pricing">2. 套餐价格与每 GB 单价核算</h2>
-          <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <h2 id="pricing">2. 套餐价格与每 GB 单价拆解</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -149,8 +151,9 @@
               </tbody>
             </table>
           </div>
+          <p>首次接触飞猫云的新手，强烈建议优先购买 ¥16/月的畅享月付版（350 GB / 6 台设备 / 800 Mbps），不要为了省几十元差价在第一天直接下重注买年付。亲自跑满 1 个月确认自家宽带晚高峰表现满意后，次月或次季再考虑年付折算档（¥84/年，每月 150 GB，4 台设备）。结账前可输入参考优惠码 flycat888 核验折扣。</p>
 
-          <h2 id="network">3. 节点地区分布与晚高峰测速参考</h2>
+          <h2 id="network">3. 节点地区分布、应用路由与晚高峰测速参考</h2>
           <ul>
             <li><strong>线路类型：</strong>IEPL/IPLC / 优质中转</li>
             <li><strong>覆盖节点地区：</strong>香港、台湾、日本、新加坡、美国、韩国</li>
@@ -217,9 +220,12 @@
               </tbody>
             </table>
           </div>
+          <p>飞猫云除港、台、日、新、美五大主力地区外，还提供韩国节点（来源参考采样首尔延迟约 46 ms）。东亚区域中香港与台湾延迟参考 16–20 ms、日本参考 35 ms，适合高画质视频与常规资料检索；韩国节点则适合韩区游戏社区或韩流流媒体查询；AI 固定使用推荐指向日本、新加坡或美国节点。</p>
 
-          <h2 id="clients">4. 客户端支持与设备并发上限</h2>
-          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。配置步骤可参照<a href="../../guides/index.html">客户端使用教程中心</a>。</p>
+          <h2 id="clients">4. 客户端支持与实战配置提示</h2>
+          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。</p>
+          <p>飞猫云兼容 Shadowsocks、V2Ray 与 Trojan，无论是电脑端的 Clash Verge Rev / v2rayN，还是手机端的 Shadowrocket / v2rayNG / CMFA 都能直接导入使用。因 350GB 配额较充裕，日常仍建议开启“绕过中国大陆”分流规则避免国内流量拖慢速度。</p>
+          <p>完整操作演示可对照<a href="../../guides/index.html">全平台客户端使用教程中心</a>。</p>
 
           <h2 id="ai-streaming">5. AI 与流媒体支持评估</h2>
           <ul>
@@ -259,6 +265,14 @@
           <h2 id="faq">10. 常见问题 FAQ</h2>
           <div class="faq-list" style="margin-bottom:1.5rem;">
             <details class="faq-item" open>
+              <summary>飞猫云 ¥7/月和 ¥16/月为什么流量反而是 ¥16 的更高？</summary>
+              <p style="margin:0;">因为 ¥7/月对应的是特惠年付折算入门档（年付 ¥84，每月 150 GB、4 台设备）；而 ¥16/月是标准月付畅享版，直接提供每月 350 GB、6 台设备和 800 Mbps 标称端口。</p>
+            </details>
+            <details class="faq-item">
+              <summary>使用飞猫云优惠码 flycat888 需要注意什么？</summary>
+              <p style="margin:0;">请在官网结算页输入 flycat888 并点击验证，确认页面显示折扣金额后再支付，并留意提示是否仅限首次订单有效。</p>
+            </details>
+            <details class="faq-item">
               <summary>飞猫云 支持哪些设备与客户端导入？</summary>
               <p style="margin:0;">支持 Clash Verge Rev、Shadowrocket、v2rayNG、sing-box，协议涵盖 Shadowsocks、V2Ray、Trojan，同时在线设备上限为 4–6 台设备。</p>
             </details>

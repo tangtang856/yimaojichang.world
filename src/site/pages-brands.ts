@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { AIRPORTS, Airport, calculatePerGbCost } from "../data/airports.js";
+import { BRAND_EDITORIAL } from "./data-brand-editorial.js";
 import { LAST_UPDATED, SITE_DOMAIN, SITE_FULL_NAME, escapeHtml, rel } from "./layout.js";
 import { BuiltPage } from "./pages-core.js";
 
@@ -204,6 +205,7 @@ export function buildBrandPages(): BuiltPage[] {
     const nextAirport = AIRPORTS[(i + 1) % AIRPORTS.length];
     const peers = [1, 2, 3, 4].map((offset) => AIRPORTS[(i + offset) % AIRPORTS.length]);
     const alias = getBrandSearchAlias(a);
+    const ed = BRAND_EDITORIAL[a.slug];
     const benchRows = BENCHMARKS[a.slug] || [];
     const hkBench = benchRows[0];
     const benchHighlight = hkBench
@@ -293,7 +295,10 @@ export function buildBrandPages(): BuiltPage[] {
             </div>
           </div>
 
-          <h2>一、核心规格与接入参数</h2>
+          <h2>一、品牌定位与市场概述</h2>
+          ${ed ? ed.positioningParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n          ") : `<p>${escapeHtml(a.description)}</p>`}
+
+          <h2>二、核心规格与接入参数</h2>
           <div class="table-wrap" style="margin-bottom:1.5rem;">
             <table>
               <tbody>
@@ -310,8 +315,8 @@ export function buildBrandPages(): BuiltPage[] {
             </table>
           </div>
 
-          <h2>二、套餐价格与每 GB 成本表</h2>
-          <div class="table-wrap" style="margin-bottom:1.5rem;">
+          <h2>三、套餐价格与选档建议</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -326,11 +331,17 @@ export function buildBrandPages(): BuiltPage[] {
               </tbody>
             </table>
           </div>
+          ${ed ? ed.planSelectionAdvice.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n          ") : ""}
 
-          <h2>三、节点分布与晚高峰测速参考</h2>
+          <h2>四、节点分布、区域路由与测速参考</h2>
           ${renderBenchmarkTable(a.slug)}
+          ${ed ? ed.regionUsageGuide.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n          ") : ""}
 
-          <h2>四、核验边界与尚未核实项</h2>
+          <h2>五、客户端配置与协议建议</h2>
+          ${ed ? ed.clientSetupNotes.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n          ") : ""}
+          <p>通用客户端上手步骤可前往<a href="${rel(d, "guides/windows/index.html")}">Windows Clash Verge Rev 教程</a>、<a href="${rel(d, "guides/android/index.html")}">Android v2rayNG 教程</a>或<a href="${rel(d, "guides/ios/index.html")}">iOS Shadowrocket 教程</a>查阅。</p>
+
+          <h2>六、核验边界与尚未核实项</h2>
           <div class="callout callout-warn">
             <span class="callout-title">客观披露说明</span>
             <p style="margin-bottom:0.5rem;">本页资费与节点延迟参考数据整理自公开来源；以下维度因尚未由一毛机场在全国多省市宽带下独立复测，仍标注为<strong>尚未核实</strong>：</p>
@@ -339,7 +350,23 @@ export function buildBrandPages(): BuiltPage[] {
             </ul>
           </div>
 
-          <h2>五、数据来源</h2>
+          ${
+            ed && ed.extraFaqs.length > 0
+              ? `<h2>七、${escapeHtml(a.name)} 常见问题解答</h2>
+          <div class="faq-list" style="margin-bottom:1.5rem;">
+            ${ed.extraFaqs
+              .map(
+                (f, idx) => `<details class="faq-item"${idx === 0 ? " open" : ""}>
+              <summary>${escapeHtml(f.q)}</summary>
+              <p style="margin:0;">${escapeHtml(f.a)}</p>
+            </details>`
+              )
+              .join("\n            ")}
+          </div>`
+              : ""
+          }
+
+          <h2>八、数据来源</h2>
           <ul>
             ${a.sources.map((s) => `<li><a href="${escapeHtml(s)}" rel="noopener noreferrer nofollow" target="_blank">${escapeHtml(s)}</a></li>`).join("\n            ")}
           </ul>
@@ -457,12 +484,13 @@ export function buildBrandPages(): BuiltPage[] {
             </div>
           </div>
 
-          <h2 id="intro">1. 品牌定位与架构概述</h2>
+          <h2 id="intro">1. 品牌定位与底层协议深度分析</h2>
           <p>${escapeHtml(a.description)}</p>
+          ${ed ? ed.architectureAnalysis.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n          ") : ""}
           <p><strong>透明度说明：</strong>本评测严格区分<strong>公开来源参数</strong>（套餐价格、月流量配额、端口标称带宽、协议范围）、<strong>第三方测速采样参考</strong>（来源站 2026-11-26 记录）与<strong>本站尚未核实项</strong>（未在本站跨运营商本地宽带独立复测指标）。</p>
 
-          <h2 id="pricing">2. 套餐价格与每 GB 单价核算</h2>
-          <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <h2 id="pricing">2. 套餐价格与每 GB 单价拆解</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -477,17 +505,21 @@ export function buildBrandPages(): BuiltPage[] {
               </tbody>
             </table>
           </div>
+          ${ed ? ed.planSelectionAdvice.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n          ") : ""}
 
-          <h2 id="network">3. 节点地区分布与晚高峰测速参考</h2>
+          <h2 id="network">3. 节点地区分布、应用路由与晚高峰测速参考</h2>
           <ul>
             <li><strong>线路类型：</strong>${escapeHtml(a.lineType)}</li>
             <li><strong>覆盖节点地区：</strong>${escapeHtml(a.regions.join("、"))}</li>
             <li><strong>支持协议：</strong>${escapeHtml(a.protocols.join("、"))}</li>
           </ul>
           ${renderBenchmarkTable(a.slug)}
+          ${ed ? ed.regionUsageGuide.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n          ") : ""}
 
-          <h2 id="clients">4. 客户端支持与设备并发上限</h2>
-          <p>支持主流通用客户端：${escapeHtml(a.clientSupport.join("、"))}。同时在线设备上限为：<strong>${escapeHtml(a.deviceLimit || "尚未核实")}</strong>。配置步骤可参照<a href="${rel(d, "guides/index.html")}">客户端使用教程中心</a>。</p>
+          <h2 id="clients">4. 客户端支持与实战配置提示</h2>
+          <p>支持主流通用客户端：${escapeHtml(a.clientSupport.join("、"))}。同时在线设备上限为：<strong>${escapeHtml(a.deviceLimit || "尚未核实")}</strong>。</p>
+          ${ed ? ed.clientSetupNotes.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n          ") : ""}
+          <p>完整操作演示可对照<a href="${rel(d, "guides/index.html")}">全平台客户端使用教程中心</a>。</p>
 
           <h2 id="ai-streaming">5. AI 与流媒体支持评估</h2>
           <ul>
@@ -522,7 +554,19 @@ export function buildBrandPages(): BuiltPage[] {
 
           <h2 id="faq">10. 常见问题 FAQ</h2>
           <div class="faq-list" style="margin-bottom:1.5rem;">
-            <details class="faq-item" open>
+            ${
+              ed && ed.extraFaqs.length > 0
+                ? ed.extraFaqs
+                    .map(
+                      (f, idx) => `<details class="faq-item"${idx === 0 ? " open" : ""}>
+              <summary>${escapeHtml(f.q)}</summary>
+              <p style="margin:0;">${escapeHtml(f.a)}</p>
+            </details>`
+                    )
+                    .join("\n            ")
+                : ""
+            }
+            <details class="faq-item">
               <summary>${escapeHtml(a.name)} 支持哪些设备与客户端导入？</summary>
               <p style="margin:0;">支持 ${escapeHtml(a.clientSupport.join("、"))}，协议涵盖 ${escapeHtml(a.protocols.join("、"))}，同时在线设备上限为 ${escapeHtml(a.deviceLimit || "尚未核实")}。</p>
             </details>

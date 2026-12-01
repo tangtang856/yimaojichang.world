@@ -118,12 +118,14 @@
             </div>
           </div>
 
-          <h2 id="intro">1. 品牌定位与架构概述</h2>
+          <h2 id="intro">1. 品牌定位与底层协议深度分析</h2>
           <p>IPLC 专线网络，月付 ¥25 起提供 150GB 月度流量，旗舰版 ¥48 含 350GB 千兆配额，覆盖港台日新美英。</p>
+          <p>灵猫依托 IPLC 国际私用专线承载跨境传输，协议提供 V2Ray 与 Shadowsocks 双支持。从硬件配额看，基础版提供 500 Mbps 端口速率，旗舰版升级至千兆 1000 Mbps 端口并着重标称原生 IP 流媒体与 AI 解锁能力。</p>
+          <p>因属于标准专线定价区间，灵猫并没有靠廉价年付或频繁发券刷存在感，整体产品定位更偏稳健务实。</p>
           <p><strong>透明度说明：</strong>本评测严格区分<strong>公开来源参数</strong>（套餐价格、月流量配额、端口标称带宽、协议范围）、<strong>第三方测速采样参考</strong>（来源站 2026-11-26 记录）与<strong>本站尚未核实项</strong>（未在本站跨运营商本地宽带独立复测指标）。</p>
 
-          <h2 id="pricing">2. 套餐价格与每 GB 单价核算</h2>
-          <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <h2 id="pricing">2. 套餐价格与每 GB 单价拆解</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -149,8 +151,10 @@
               </tbody>
             </table>
           </div>
+          <p>单人主力使用，月流量需求在 100GB–150GB 之间且想用 4 台以内设备（电脑+手机+平板），¥25/月的 IPLC 专线版是最平衡的选择。</p>
+          <p>如果你对多设备（最多 6 台）及 4K 高画质流媒体流量消费较大，¥48/月的旗舰大流量版（350 GB / 1000 Mbps）将每 GB 成本压低到了 ¥0.137/GB。</p>
 
-          <h2 id="network">3. 节点地区分布与晚高峰测速参考</h2>
+          <h2 id="network">3. 节点地区分布、应用路由与晚高峰测速参考</h2>
           <ul>
             <li><strong>线路类型：</strong>IPLC</li>
             <li><strong>覆盖节点地区：</strong>香港、台湾、日本、新加坡、美国、英国</li>
@@ -211,9 +215,12 @@
               </tbody>
             </table>
           </div>
+          <p>灵猫覆盖香港、台湾、日本、新加坡、美国与英国 6 个核心地区。根据来源采样，香港与台湾参考延迟约 13–18 ms，日本约 31 ms，新加坡约 36 ms，美国约 115 ms，英区方向约 128 ms。AI 工具推荐固定日本或美新节点，英区站点可使用英国落地节点。</p>
 
-          <h2 id="clients">4. 客户端支持与设备并发上限</h2>
-          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。配置步骤可参照<a href="../../guides/index.html">客户端使用教程中心</a>。</p>
+          <h2 id="clients">4. 客户端支持与实战配置提示</h2>
+          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。</p>
+          <p>灵猫提供主流 Clash / V2Ray 兼容订阅，在 Clash Verge Rev、Shadowrocket、v2rayNG 和 sing-box 中均可直接拉取配置。切换节点时请保持在规则分流模式，并尽量避免 AI 账号频繁在多国之间来回跳变。</p>
+          <p>完整操作演示可对照<a href="../../guides/index.html">全平台客户端使用教程中心</a>。</p>
 
           <h2 id="ai-streaming">5. AI 与流媒体支持评估</h2>
           <ul>
@@ -252,6 +259,14 @@
           <h2 id="faq">10. 常见问题 FAQ</h2>
           <div class="faq-list" style="margin-bottom:1.5rem;">
             <details class="faq-item" open>
+              <summary>灵猫目前有公开的优惠码吗？</summary>
+              <p style="margin:0;">当前参考资料中灵猫未列出公开通用优惠码，页面所列价格即为标准公开月付价格，实际如有活动以注册后官网后台公告为准。</p>
+            </details>
+            <details class="faq-item">
+              <summary>灵猫和无忧、隐形人这几家专线机场怎么选？</summary>
+              <p style="margin:0;">预算卡在 20 元以内可看无忧（¥19/100GB）；需要英国节点与 150GB 标配可看灵猫（¥25/150GB）；如果需要 Hysteria2 协议或 5–8 台设备并发则看隐形人（¥24/144GB）。</p>
+            </details>
+            <details class="faq-item">
               <summary>灵猫 支持哪些设备与客户端导入？</summary>
               <p style="margin:0;">支持 Clash Verge Rev、Shadowrocket、v2rayNG、sing-box，协议涵盖 V2Ray、Shadowsocks，同时在线设备上限为 4–6 台设备。</p>
             </details>

@@ -118,12 +118,13 @@
             </div>
           </div>
 
-          <h2 id="intro">1. 品牌定位与架构概述</h2>
+          <h2 id="intro">1. 品牌定位与底层协议深度分析</h2>
           <p>优化节点加速架构，月付 ¥20 起提供 100GB 均衡流量，畅享版 ¥36 含 260GB，采用 Trojan 与 Shadowsocks 协议。</p>
+          <p>采用优化节点加速与 Trojan + Shadowsocks 双协议配置。Trojan 依靠标准 TLS 加密通道提供稳定防特征识别能力，Shadowsocks 则为轻量终端保留极低的系统资源占用。</p>
           <p><strong>透明度说明：</strong>本评测严格区分<strong>公开来源参数</strong>（套餐价格、月流量配额、端口标称带宽、协议范围）、<strong>第三方测速采样参考</strong>（来源站 2026-11-26 记录）与<strong>本站尚未核实项</strong>（未在本站跨运营商本地宽带独立复测指标）。</p>
 
-          <h2 id="pricing">2. 套餐价格与每 GB 单价核算</h2>
-          <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <h2 id="pricing">2. 套餐价格与每 GB 单价拆解</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -149,8 +150,9 @@
               </tbody>
             </table>
           </div>
+          <p>单人日常检索、办公文档同步与少量视频浏览，选择 ¥20/月的均衡基础版（100 GB，¥0.200/GB）足够应付；如果每月稳定看视频消耗在 150GB–250GB 左右，¥36/月的畅享月付版（260 GB）把单 GB 成本摊薄到了 ¥0.138/GB，还额外多了 2 台设备并发。</p>
 
-          <h2 id="network">3. 节点地区分布与晚高峰测速参考</h2>
+          <h2 id="network">3. 节点地区分布、应用路由与晚高峰测速参考</h2>
           <ul>
             <li><strong>线路类型：</strong>优化节点</li>
             <li><strong>覆盖节点地区：</strong>香港、台湾、日本、新加坡、美国</li>
@@ -211,9 +213,12 @@
               </tbody>
             </table>
           </div>
+          <p>覆盖香港、台湾、日本、新加坡与美国五大高频地区。来源采样中香港延迟参考 16 ms、台湾 20 ms、日本 34 ms、新加坡 42 ms、美国 123 ms，满足绝大部分亚洲与北美主流服务访问需求。</p>
 
-          <h2 id="clients">4. 客户端支持与设备并发上限</h2>
-          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG。同时在线设备上限为：<strong>4–6 台设备</strong>。配置步骤可参照<a href="../../guides/index.html">客户端使用教程中心</a>。</p>
+          <h2 id="clients">4. 客户端支持与实战配置提示</h2>
+          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG。同时在线设备上限为：<strong>4–6 台设备</strong>。</p>
+          <p>支持 Clash Verge Rev、Shadowrocket、v2rayNG 等常规客户端一键导入。日常保持规则（Rule）分流模式并定期刷新订阅，基本无需额外手动干预。</p>
+          <p>完整操作演示可对照<a href="../../guides/index.html">全平台客户端使用教程中心</a>。</p>
 
           <h2 id="ai-streaming">5. AI 与流媒体支持评估</h2>
           <ul>
@@ -252,6 +257,14 @@
           <h2 id="faq">10. 常见问题 FAQ</h2>
           <div class="faq-list" style="margin-bottom:1.5rem;">
             <details class="faq-item" open>
+              <summary>灵动云有哪些促销或优惠码可用吗？</summary>
+              <p style="margin:0;">灵动云属于公开标价透明、促销活动较少的稳健型方案，参考资料未标注固定常驻优惠码，建议直接按需按月选购。</p>
+            </details>
+            <details class="faq-item">
+              <summary>灵动云基础版 ¥20/100GB 和同价位其他品牌怎么对比？</summary>
+              <p style="margin:0;">若追求同价位更多流量与 VLESS 协议，可对比暮光网络或全球云（¥20/120GB）；若追求极简无套路 Trojan 配置，灵动云清晰直观。</p>
+            </details>
+            <details class="faq-item">
               <summary>灵动云 支持哪些设备与客户端导入？</summary>
               <p style="margin:0;">支持 Clash Verge Rev、Shadowrocket、v2rayNG，协议涵盖 Trojan、Shadowsocks，同时在线设备上限为 4–6 台设备。</p>
             </details>

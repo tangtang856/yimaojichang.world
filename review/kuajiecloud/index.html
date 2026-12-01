@@ -118,12 +118,13 @@
             </div>
           </div>
 
-          <h2 id="intro">1. 品牌定位与架构概述</h2>
+          <h2 id="intro">1. 品牌定位与底层协议深度分析</h2>
           <p>全专线网络架构，月付 ¥20 起提供 120GB 流量，旗舰版 ¥42 含 320GB，采用 Shadowsocks 与 Trojan 协议。</p>
+          <p>全专线架构配合 Shadowsocks 与 Trojan 协议，在移动端长挂即时通讯软件（如 Telegram / WhatsApp / Slack）时 CPU 唤醒与加解密功耗控制较好。在遭遇严格网络特征排查时，可随时把策略组里的节点从 Shadowsocks 切换到基于 TLS 1.3 的 Trojan 协议。</p>
           <p><strong>透明度说明：</strong>本评测严格区分<strong>公开来源参数</strong>（套餐价格、月流量配额、端口标称带宽、协议范围）、<strong>第三方测速采样参考</strong>（来源站 2026-11-26 记录）与<strong>本站尚未核实项</strong>（未在本站跨运营商本地宽带独立复测指标）。</p>
 
-          <h2 id="pricing">2. 套餐价格与每 GB 单价核算</h2>
-          <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <h2 id="pricing">2. 套餐价格与每 GB 单价拆解</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -149,8 +150,9 @@
               </tbody>
             </table>
           </div>
+          <p>个人日常全天挂机办公、AI 检索及适量高清视频，选择 ¥20/月的全专线基础版（120 GB）已足够扎实；若有多终端并发（最多 6 台）或高频 4K 影音需求，升级至 ¥42/月的旗舰版（320 GB / 千兆端口）可把单 GB 成本压低至 ¥0.131/GB。</p>
 
-          <h2 id="network">3. 节点地区分布与晚高峰测速参考</h2>
+          <h2 id="network">3. 节点地区分布、应用路由与晚高峰测速参考</h2>
           <ul>
             <li><strong>线路类型：</strong>全专线架构</li>
             <li><strong>覆盖节点地区：</strong>香港、台湾、日本、新加坡、美国、英国</li>
@@ -211,9 +213,12 @@
               </tbody>
             </table>
           </div>
+          <p>跨界提供香港、台湾、日本、新加坡、美国与英国 6 个地区节点。来源采样显示其香港节点参考延迟 12 ms、台湾 17 ms、日本 32 ms，常规办公与流媒体就近连港台即可；英国与美国方向则方便访问欧美区域工具与全量 AI 模型。</p>
 
-          <h2 id="clients">4. 客户端支持与设备并发上限</h2>
-          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。配置步骤可参照<a href="../../guides/index.html">客户端使用教程中心</a>。</p>
+          <h2 id="clients">4. 客户端支持与实战配置提示</h2>
+          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。</p>
+          <p>Shadowsocks 与 Trojan 几乎是全平台客户端通用度最高的两大协议，旧款安卓机、苹果 Shadowrocket、Windows Clash Verge Rev 乃至老款路由器插件都能轻松导入无需升级特殊实验内核。</p>
+          <p>完整操作演示可对照<a href="../../guides/index.html">全平台客户端使用教程中心</a>。</p>
 
           <h2 id="ai-streaming">5. AI 与流媒体支持评估</h2>
           <ul>
@@ -252,6 +257,14 @@
           <h2 id="faq">10. 常见问题 FAQ</h2>
           <div class="faq-list" style="margin-bottom:1.5rem;">
             <details class="faq-item" open>
+              <summary>跨界的基础版为什么有时会提示缺货或需要等补货？</summary>
+              <p style="margin:0;">部分主打全专线的服务商会限制单批月付在售名额以保障现有用户的带宽冗余，避免超售挤垮晚高峰体验，遇临时售罄可关注官网补货或先对比同价位方案。</p>
+            </details>
+            <details class="faq-item">
+              <summary>跨界和全球云同价同流量，选哪家更合适？</summary>
+              <p style="margin:0;">如果偏爱全专线定位、需要英国节点或手机省电为主，优先看跨界；如果偏爱 VLESS 现代协议或需要使用优惠码 tt88，则看全球云。</p>
+            </details>
+            <details class="faq-item">
               <summary>跨界 支持哪些设备与客户端导入？</summary>
               <p style="margin:0;">支持 Clash Verge Rev、Shadowrocket、v2rayNG、sing-box，协议涵盖 Shadowsocks、Trojan，同时在线设备上限为 4–6 台设备。</p>
             </details>

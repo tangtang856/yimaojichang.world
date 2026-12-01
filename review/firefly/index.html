@@ -118,12 +118,13 @@
             </div>
           </div>
 
-          <h2 id="intro">1. 品牌定位与架构概述</h2>
+          <h2 id="intro">1. 品牌定位与底层协议深度分析</h2>
           <p>优质线路与 VLESS/Trojan 协议方案，年付折算约 ¥8/月起（60GB/月），标准月付 ¥16 起（160GB/月）。</p>
+          <p>萤火虫舍弃了部分老旧冗余协议，聚焦 VLESS 与 Trojan 两个现代主流传输协议。两者都兼具轻量化加密与高伪装特征，无论在家庭宽带还是高校校园网下都能提供较好的握手体验，且在现代客户端上无需复杂参数调试。</p>
           <p><strong>透明度说明：</strong>本评测严格区分<strong>公开来源参数</strong>（套餐价格、月流量配额、端口标称带宽、协议范围）、<strong>第三方测速采样参考</strong>（来源站 2026-11-26 记录）与<strong>本站尚未核实项</strong>（未在本站跨运营商本地宽带独立复测指标）。</p>
 
-          <h2 id="pricing">2. 套餐价格与每 GB 单价核算</h2>
-          <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <h2 id="pricing">2. 套餐价格与每 GB 单价拆解</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -149,8 +150,9 @@
               </tbody>
             </table>
           </div>
+          <p>如果你只是每天查查资料、偶尔问一下 ChatGPT，一年确定不用超过 60GB/月，且能接受 3 台设备限制，可以考虑年付折算档（¥96/年）；但对于大多数第一次接触的新手，更推荐先用 ¥16/月的标准月付版（160 GB / 5 台设备）按月体验，结账可核验优惠码 firefly。</p>
 
-          <h2 id="network">3. 节点地区分布与晚高峰测速参考</h2>
+          <h2 id="network">3. 节点地区分布、应用路由与晚高峰测速参考</h2>
           <ul>
             <li><strong>线路类型：</strong>优质线路</li>
             <li><strong>覆盖节点地区：</strong>香港、台湾、日本、新加坡、美国</li>
@@ -211,9 +213,12 @@
               </tbody>
             </table>
           </div>
+          <p>覆盖香港、台湾、日本、新加坡与美国五大常规区域。来源采样显示香港参考延迟 18 ms、日本 36 ms、美国 126 ms，适合满足文字办公、AI 对话与适度 1080P 流媒体观看。</p>
 
-          <h2 id="clients">4. 客户端支持与设备并发上限</h2>
-          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>3–5 台设备</strong>。配置步骤可参照<a href="../../guides/index.html">客户端使用教程中心</a>。</p>
+          <h2 id="clients">4. 客户端支持与实战配置提示</h2>
+          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>3–5 台设备</strong>。</p>
+          <p>因主推 VLESS 与 Trojan 协议，请使用支持 Mihomo 内核的 Clash Verge Rev / FlClash / CMFA，或使用 Shadowrocket / v2rayNG / sing-box 最新版本导入。</p>
+          <p>完整操作演示可对照<a href="../../guides/index.html">全平台客户端使用教程中心</a>。</p>
 
           <h2 id="ai-streaming">5. AI 与流媒体支持评估</h2>
           <ul>
@@ -253,6 +258,14 @@
           <h2 id="faq">10. 常见问题 FAQ</h2>
           <div class="faq-list" style="margin-bottom:1.5rem;">
             <details class="faq-item" open>
+              <summary>萤火虫 60 GB/月够用吗？会很快用完吗？</summary>
+              <p style="margin:0;">如果只用来刷网页、查 Google Scholar、发邮件和使用 ChatGPT/Claude，一个月通常只消耗 15–30 GB；但如果经常看 1080P/4K 视频，60 GB 几天就会见底，此时建议选标准月付 160 GB 档。</p>
+            </details>
+            <details class="faq-item">
+              <summary>萤火虫年付折算 ¥8/月能按单月买吗？</summary>
+              <p style="margin:0;">不能。¥8/月是按年付总价折算的月均参考值，若只需按月购买请选择 ¥16/月的标准月付版。</p>
+            </details>
+            <details class="faq-item">
               <summary>萤火虫（Firefly） 支持哪些设备与客户端导入？</summary>
               <p style="margin:0;">支持 Clash Verge Rev、Shadowrocket、v2rayNG、sing-box，协议涵盖 VLESS、Trojan，同时在线设备上限为 3–5 台设备。</p>
             </details>

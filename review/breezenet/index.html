@@ -118,12 +118,14 @@
             </div>
           </div>
 
-          <h2 id="intro">1. 品牌定位与架构概述</h2>
+          <h2 id="intro">1. 品牌定位与底层协议深度分析</h2>
           <p>IEPL/IPLC 专线网络架构，入门月付 ¥8 起享 200GB 大流量，支持 VLESS、Shadowsocks 与 Trojan 协议。</p>
+          <p>传输协议层面，微风网络同时支持 VLESS、Shadowsocks 与 Trojan 三种协议。对于桌面端与新款移动客户端（如 Clash Verge Rev、FlClash、v2rayNG、Shadowrocket），优先选用 VLESS 或 Trojan 可以兼顾现代 TLS 握手特征与较低的 CPU 加密开销；在老旧设备或注重手机省电的场景下，则可切换至 Shadowsocks 节点。</p>
+          <p>需要注意的是，任何低单价大流量入门档在大型促销或全网高峰时段都可能面对较高的并发压力。微风网络入门版标称端口为 500 Mbps、4 台设备并发，适合个人使用；如果你需要千兆级端口冗余与 6 台并发，进阶版在每多花 10 元的情况下就把流量和设备限额大幅拉开，容错空间更足。</p>
           <p><strong>透明度说明：</strong>本评测严格区分<strong>公开来源参数</strong>（套餐价格、月流量配额、端口标称带宽、协议范围）、<strong>第三方测速采样参考</strong>（来源站 2026-11-26 记录）与<strong>本站尚未核实项</strong>（未在本站跨运营商本地宽带独立复测指标）。</p>
 
-          <h2 id="pricing">2. 套餐价格与每 GB 单价核算</h2>
-          <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <h2 id="pricing">2. 套餐价格与每 GB 单价拆解</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -149,8 +151,10 @@
               </tbody>
             </table>
           </div>
+          <p>如果你是个人日常网页检索、AI 工具访问与适量 1080P 视频观众，¥8/月的微风入门版（200 GB）在成本上已具备很高弹性，单月即便用不完试错成本也只有一顿快餐钱。</p>
+          <p>如果你经常大屏播放 4K 流媒体、同步大型代码库或同时挂着电脑、平板、两部手机与软路由，直接选 ¥18/月的微风进阶版（500 GB / 6 台设备 / 1000 Mbps）折算单价更低至 ¥0.036/GB，性价比优势进一步放大。结账时可在官网尝试核验参考优惠码 weifeng90。</p>
 
-          <h2 id="network">3. 节点地区分布与晚高峰测速参考</h2>
+          <h2 id="network">3. 节点地区分布、应用路由与晚高峰测速参考</h2>
           <ul>
             <li><strong>线路类型：</strong>IEPL/IPLC</li>
             <li><strong>覆盖节点地区：</strong>香港、台湾、日本、新加坡、美国、英国</li>
@@ -211,9 +215,12 @@
               </tbody>
             </table>
           </div>
+          <p>根据参考采样记录（jiediantuijian.shop 2026-11-26），微风网络覆盖香港、台湾、日本、新加坡、美国与英国/欧洲六大板块：日常低延迟网页浏览建议优先香港节点（参考 15 ms）或台湾节点（参考 17 ms）；使用 ChatGPT、Claude 与 Perplexity 等 AI 工具时，建议避开香港并固定至日本（参考 32 ms）、新加坡（参考 39 ms）或美国（参考 120 ms）节点；需要欧洲地区站点或英区访问时，可选用伦敦/法兰克福方向出口。</p>
 
-          <h2 id="clients">4. 客户端支持与设备并发上限</h2>
-          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。配置步骤可参照<a href="../../guides/index.html">客户端使用教程中心</a>。</p>
+          <h2 id="clients">4. 客户端支持与实战配置提示</h2>
+          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。</p>
+          <p>导入微风网络 Clash/Mihomo 订阅后，建议在 Clash Verge Rev 或 Shadowrocket 中开启“规则（Rule）”模式，让国内应用直连不消耗 200GB 配额。由于订阅含 VLESS 节点，请确保客户端内核已升级至 Mihomo（Clash Meta）或 sing-box，不要使用早已停更的原版旧 Clash 内核。</p>
+          <p>完整操作演示可对照<a href="../../guides/index.html">全平台客户端使用教程中心</a>。</p>
 
           <h2 id="ai-streaming">5. AI 与流媒体支持评估</h2>
           <ul>
@@ -253,6 +260,14 @@
           <h2 id="faq">10. 常见问题 FAQ</h2>
           <div class="faq-list" style="margin-bottom:1.5rem;">
             <details class="faq-item" open>
+              <summary>微风网络入门版和进阶版差 10 元，到底差在哪里？</summary>
+              <p style="margin:0;">入门版 ¥8/月含 200 GB、500 Mbps 标称端口与 4 台设备上限；进阶版 ¥18/月将流量提升至 500 GB（每 GB 成本降至 ¥0.036）、端口升至 1000 Mbps、设备并发升至 6 台，适合大流量或多设备用户。</p>
+            </details>
+            <details class="faq-item">
+              <summary>微风网络的 VLESS 节点用老版 Clash 打不开怎么办？</summary>
+              <p style="margin:0;">原版 Clash 内核不支持 VLESS 协议。请改用内置 Mihomo 内核的 Clash Verge Rev、FlClash、Clash Meta for Android 或 iOS Shadowrocket/Stash。</p>
+            </details>
+            <details class="faq-item">
               <summary>微风网络 Breezenet 支持哪些设备与客户端导入？</summary>
               <p style="margin:0;">支持 Clash Verge Rev、Shadowrocket、v2rayNG、sing-box，协议涵盖 VLESS、Shadowsocks、Trojan，同时在线设备上限为 4–6 台设备。</p>
             </details>

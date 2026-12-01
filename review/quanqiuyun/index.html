@@ -118,12 +118,14 @@
             </div>
           </div>
 
-          <h2 id="intro">1. 品牌定位与架构概述</h2>
+          <h2 id="intro">1. 品牌定位与底层协议深度分析</h2>
           <p>深度优化中转架构，月付 ¥20 起含 120GB 经典配额，海量版 ¥38 含 300GB，支持 VLESS 与 Trojan 双协议。</p>
+          <p>相比纯内网专线高昂的带宽采购价，深度优化中转架构利用高可用多线入口做境外转发，虽然在理论物理跳数上比纯 IPLC 多了微弱的中转延迟（通常仍在低延迟范围），但换来了更充裕的 120GB–300GB 流量配额与高节点可用率。</p>
+          <p>全系标配 VLESS 与 Trojan 协议，在抗干扰能力与现代客户端适配度上表现良好。</p>
           <p><strong>透明度说明：</strong>本评测严格区分<strong>公开来源参数</strong>（套餐价格、月流量配额、端口标称带宽、协议范围）、<strong>第三方测速采样参考</strong>（来源站 2026-11-26 记录）与<strong>本站尚未核实项</strong>（未在本站跨运营商本地宽带独立复测指标）。</p>
 
-          <h2 id="pricing">2. 套餐价格与每 GB 单价核算</h2>
-          <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <h2 id="pricing">2. 套餐价格与每 GB 单价拆解</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -149,8 +151,9 @@
               </tbody>
             </table>
           </div>
+          <p>日常中等强度使用，选 ¥20/月的中转经典版（120 GB / 500 Mbps / 4 台设备）即可；有较高 4K 流媒体需求或 5–6 台设备共存的用户，¥38/月的中转海量版（300 GB / 800 Mbps）单 GB 仅 ¥0.127/GB。下单前记得验证参考优惠码 tt88。</p>
 
-          <h2 id="network">3. 节点地区分布与晚高峰测速参考</h2>
+          <h2 id="network">3. 节点地区分布、应用路由与晚高峰测速参考</h2>
           <ul>
             <li><strong>线路类型：</strong>中转优化</li>
             <li><strong>覆盖节点地区：</strong>香港、台湾、日本、新加坡、美国</li>
@@ -211,9 +214,12 @@
               </tbody>
             </table>
           </div>
+          <p>覆盖香港、台湾、日本、新加坡与美国五大核心区域。来源采样显示香港延迟参考 16 ms、台湾 21 ms、日本 35 ms、新加坡 43 ms、美国 124 ms，适合网页办公、ChatGPT/Claude 固定节点连接以及主流高清流媒体播放。</p>
 
-          <h2 id="clients">4. 客户端支持与设备并发上限</h2>
-          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。配置步骤可参照<a href="../../guides/index.html">客户端使用教程中心</a>。</p>
+          <h2 id="clients">4. 客户端支持与实战配置提示</h2>
+          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。</p>
+          <p>因同时搭载 VLESS 与 Trojan，在 Clash Verge Rev、FlClash、Shadowrocket、v2rayNG 与 sing-box 等客户端中均有出色兼容性。注意不要使用停更的老版本原版 Clash。</p>
+          <p>完整操作演示可对照<a href="../../guides/index.html">全平台客户端使用教程中心</a>。</p>
 
           <h2 id="ai-streaming">5. AI 与流媒体支持评估</h2>
           <ul>
@@ -252,6 +258,14 @@
           <h2 id="faq">10. 常见问题 FAQ</h2>
           <div class="faq-list" style="margin-bottom:1.5rem;">
             <details class="faq-item" open>
+              <summary>全球云的中转优化架构和纯专线（如闪跃、隐形人）差多少？</summary>
+              <p style="margin:0;">来源测速参考中两者东亚延迟通常仅差数毫秒至十余毫秒，主要差异在极端晚高峰跨网抗压与价格：全球云 ¥20/120GB 门槛更低，纯专线 ¥24–¥25/144–150GB 则主打物理内网通道。</p>
+            </details>
+            <details class="faq-item">
+              <summary>全球云优惠码 tt88 如何使用？</summary>
+              <p style="margin:0;">点击官网入口注册后，在选购月付或高阶套餐结账时填入 tt88 并核对折后应付金额即可。</p>
+            </details>
+            <details class="faq-item">
               <summary>全球云 支持哪些设备与客户端导入？</summary>
               <p style="margin:0;">支持 Clash Verge Rev、Shadowrocket、v2rayNG、sing-box，协议涵盖 VLESS、Trojan，同时在线设备上限为 4–6 台设备。</p>
             </details>

@@ -118,12 +118,13 @@
             </div>
           </div>
 
-          <h2 id="intro">1. 品牌定位与架构概述</h2>
+          <h2 id="intro">1. 品牌定位与底层协议深度分析</h2>
           <p>优化中转与专线结合架构，基础月付 ¥25 起含 125GB，高阶档提供 350GB 至 500GB 大流量与千兆带宽上限。</p>
+          <p>协议上同时兼容 Shadowsocks、Trojan 与 V2Ray 三大标准协议，线路上兼顾高性价比高速中转与稳健专线节点，在面对多设备并发大带宽吞吐时具备较高上限（高阶档标称 1000 Mbps）。</p>
           <p><strong>透明度说明：</strong>本评测严格区分<strong>公开来源参数</strong>（套餐价格、月流量配额、端口标称带宽、协议范围）、<strong>第三方测速采样参考</strong>（来源站 2026-11-26 记录）与<strong>本站尚未核实项</strong>（未在本站跨运营商本地宽带独立复测指标）。</p>
 
-          <h2 id="pricing">2. 套餐价格与每 GB 单价核算</h2>
-          <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <h2 id="pricing">2. 套餐价格与每 GB 单价拆解</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -149,8 +150,9 @@
               </tbody>
             </table>
           </div>
+          <p>如果平时月流量在 100GB 上下，可先用 ¥25/月的中转基础版验证本地连接质量；但从单 GB 性价比角度看，¥48/月的海量专线版（350 GB，单价降至 ¥0.137/GB）及以上大流量档位更能发挥梯子云的千兆带宽优势。</p>
 
-          <h2 id="network">3. 节点地区分布与晚高峰测速参考</h2>
+          <h2 id="network">3. 节点地区分布、应用路由与晚高峰测速参考</h2>
           <ul>
             <li><strong>线路类型：</strong>优化中转/专线</li>
             <li><strong>覆盖节点地区：</strong>香港、台湾、日本、新加坡、美国、英国</li>
@@ -211,9 +213,12 @@
               </tbody>
             </table>
           </div>
+          <p>梯子云覆盖香港、台湾、日本、新加坡、美国与英国 6 大地区。来源采样记录显示港台日参考延迟约 13–33 ms，美英方向约 117–131 ms，适合大流量影音观看、跨国研发同步及英国欧洲区站点访问。</p>
 
-          <h2 id="clients">4. 客户端支持与设备并发上限</h2>
-          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。配置步骤可参照<a href="../../guides/index.html">客户端使用教程中心</a>。</p>
+          <h2 id="clients">4. 客户端支持与实战配置提示</h2>
+          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。</p>
+          <p>三协议完整兼容 Clash Verge Rev、Shadowrocket、v2rayNG、sing-box 与 OpenClash。在拉取大文件前先核对客户端选中的节点倍率，优先挑选 1x 倍率高速节点。</p>
+          <p>完整操作演示可对照<a href="../../guides/index.html">全平台客户端使用教程中心</a>。</p>
 
           <h2 id="ai-streaming">5. AI 与流媒体支持评估</h2>
           <ul>
@@ -252,6 +257,14 @@
           <h2 id="faq">10. 常见问题 FAQ</h2>
           <div class="faq-list" style="margin-bottom:1.5rem;">
             <details class="faq-item" open>
+              <summary>梯子云的 500GB 方案在哪里购买？</summary>
+              <p style="margin:0;">基础展示档为 125 GB 与 350 GB，注册登录梯子云官方控制面板后可在订阅商店查看包含更高流量的完整周期及弹性档位。</p>
+            </details>
+            <details class="faq-item">
+              <summary>梯子云基础版 ¥25 只有 125GB，是不是有点贵？</summary>
+              <p style="margin:0;">按基础版计算单价为 ¥0.200/GB 确实处于中高端区间；梯子云的发力点主要在 350GB–500GB 的高阶大流量专线档。</p>
+            </details>
+            <details class="faq-item">
               <summary>梯子云 LadderCloud 支持哪些设备与客户端导入？</summary>
               <p style="margin:0;">支持 Clash Verge Rev、Shadowrocket、v2rayNG、sing-box，协议涵盖 Shadowsocks、Trojan、V2Ray，同时在线设备上限为 4–6 台设备。</p>
             </details>

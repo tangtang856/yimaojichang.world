@@ -118,12 +118,14 @@
             </div>
           </div>
 
-          <h2 id="intro">1. 品牌定位与架构概述</h2>
+          <h2 id="intro">1. 品牌定位与底层协议深度分析</h2>
           <p>专线节点网络架构，标准月付 ¥20 起含 120GB 流量，支持 VLESS 与 Shadowsocks 协议，兼顾 4–6 台设备在线。</p>
+          <p>暮光网络采用专线节点架构，核心协议组合为 VLESS + Shadowsocks。VLESS 舍弃了冗余二次加密开销，配合外层 TLS 伪装在桌面端与移动端上都能保持不错的吞吐效率与握手速度，在校园网或部分对非标准特征较敏感的网络下也有较好兼容性。</p>
+          <p>其高阶档“海量进阶月付”将标称端口带宽从 500 Mbps 提升至 800 Mbps，单 GB 成本从基础版的 ¥0.167/GB 下降到 ¥0.127/GB，对于每月流量徘徊在 150GB–300GB 的用户来说属于平滑升级通道。</p>
           <p><strong>透明度说明：</strong>本评测严格区分<strong>公开来源参数</strong>（套餐价格、月流量配额、端口标称带宽、协议范围）、<strong>第三方测速采样参考</strong>（来源站 2026-11-26 记录）与<strong>本站尚未核实项</strong>（未在本站跨运营商本地宽带独立复测指标）。</p>
 
-          <h2 id="pricing">2. 套餐价格与每 GB 单价核算</h2>
-          <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <h2 id="pricing">2. 套餐价格与每 GB 单价拆解</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -149,8 +151,10 @@
               </tbody>
             </table>
           </div>
+          <p>日常以办公邮件、海外检索、AI 对话为主，偶尔看 1080P 视频的个人用户，选择 ¥20/月的专线基础月付（120 GB / 4 台设备）即可满足需求，且月付无长周期资金锁定风险。</p>
+          <p>若家中电脑、手机与电视盒子等最多 6 台终端同时在线，且每月观看高清视频较多，则可考虑 ¥38/月的海量进阶月付（300 GB）。</p>
 
-          <h2 id="network">3. 节点地区分布与晚高峰测速参考</h2>
+          <h2 id="network">3. 节点地区分布、应用路由与晚高峰测速参考</h2>
           <ul>
             <li><strong>线路类型：</strong>专线节点</li>
             <li><strong>覆盖节点地区：</strong>香港、台湾、日本、新加坡、美国、德国</li>
@@ -211,9 +215,12 @@
               </tbody>
             </table>
           </div>
+          <p>暮光网络覆盖香港、台湾、日本、新加坡、美国与德国 6 大区域。来源参考采样中香港节点延迟参考 12 ms、台湾参考 19 ms，适合高频图文网页加载与代码同步；日本（参考 34 ms）、新加坡（参考 41 ms）与美国（参考 121 ms）适合固定接入主流 AI 平台；德国节点则可用于欧洲科研检索或德区跨境业务查询。</p>
 
-          <h2 id="clients">4. 客户端支持与设备并发上限</h2>
-          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。配置步骤可参照<a href="../../guides/index.html">客户端使用教程中心</a>。</p>
+          <h2 id="clients">4. 客户端支持与实战配置提示</h2>
+          <p>支持主流通用客户端：Clash Verge Rev、Shadowrocket、v2rayNG、sing-box。同时在线设备上限为：<strong>4–6 台设备</strong>。</p>
+          <p>配置暮光网络订阅时，推荐使用 Clash Verge Rev、FlClash、v2rayNG 或 Shadowrocket。日常保持 Rule 规则分流即可；如在公司或学校内网遇到连接波动，可优先测试 VLESS 节点而非纯老式协议。</p>
+          <p>完整操作演示可对照<a href="../../guides/index.html">全平台客户端使用教程中心</a>。</p>
 
           <h2 id="ai-streaming">5. AI 与流媒体支持评估</h2>
           <ul>
@@ -253,6 +260,14 @@
           <h2 id="faq">10. 常见问题 FAQ</h2>
           <div class="faq-list" style="margin-bottom:1.5rem;">
             <details class="faq-item" open>
+              <summary>暮光网络有没有免费试用？新手怎么降低试错成本？</summary>
+              <p style="margin:0;">暮光网络暂无永久免费试用通道，但基础档 ¥20 即可单月购买，建议新手先以基础月付在本地晚高峰实测一周后再决定是否升级或续费。</p>
+            </details>
+            <details class="faq-item">
+              <summary>暮光网络的德国节点适合用来看什么或做什么？</summary>
+              <p style="margin:0;">德国法兰克福骨干机房适合欧洲学术资料库、欧区跨境电商后台检索以及需要欧盟区 IP 的特定工具。</p>
+            </details>
+            <details class="faq-item">
               <summary>暮光网络 支持哪些设备与客户端导入？</summary>
               <p style="margin:0;">支持 Clash Verge Rev、Shadowrocket、v2rayNG、sing-box，协议涵盖 VLESS、Shadowsocks，同时在线设备上限为 4–6 台设备。</p>
             </details>

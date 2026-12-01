@@ -118,7 +118,11 @@
             </div>
           </div>
 
-          <h2>一、核心规格与接入参数</h2>
+          <h2>一、品牌定位与市场概述</h2>
+          <p>微风网络（Breezenet）在当前收录的 14 家机场中属于“低月付门槛 + 大流量配额 + IEPL/IPLC 架构”特征非常突出的代表。在多数专线定位品牌起步价集中在 ¥20–¥25 的市场环境下，微风网络把入门标准月付压到了 ¥8/月起且直接给到 200 GB 月度流量，折算单价仅 ¥0.040/GB。</p>
+          <p>从产品阶梯看，它并没有用复杂的十几个档位制造选择焦虑，而是只设“微风入门版（¥8/200GB）”和“微风进阶版（¥18/500GB）”两级，主攻日常刚需检索、视频流媒体与高频多地区切换用户。</p>
+
+          <h2>二、核心规格与接入参数</h2>
           <div class="table-wrap" style="margin-bottom:1.5rem;">
             <table>
               <tbody>
@@ -135,8 +139,8 @@
             </table>
           </div>
 
-          <h2>二、套餐价格与每 GB 成本表</h2>
-          <div class="table-wrap" style="margin-bottom:1.5rem;">
+          <h2>三、套餐价格与选档建议</h2>
+          <div class="table-wrap" style="margin-bottom:1rem;">
             <table>
               <thead>
                 <tr>
@@ -162,8 +166,10 @@
               </tbody>
             </table>
           </div>
+          <p>如果你是个人日常网页检索、AI 工具访问与适量 1080P 视频观众，¥8/月的微风入门版（200 GB）在成本上已具备很高弹性，单月即便用不完试错成本也只有一顿快餐钱。</p>
+          <p>如果你经常大屏播放 4K 流媒体、同步大型代码库或同时挂着电脑、平板、两部手机与软路由，直接选 ¥18/月的微风进阶版（500 GB / 6 台设备 / 1000 Mbps）折算单价更低至 ¥0.036/GB，性价比优势进一步放大。结账时可在官网尝试核验参考优惠码 weifeng90。</p>
 
-          <h2>三、节点分布与晚高峰测速参考</h2>
+          <h2>四、节点分布、区域路由与测速参考</h2>
           
           <div class="callout" style="margin-bottom:1rem;">
             <span class="callout-title">节点测速数据来源与核验边界声明</span>
@@ -219,8 +225,13 @@
               </tbody>
             </table>
           </div>
+          <p>根据参考采样记录（jiediantuijian.shop 2026-11-26），微风网络覆盖香港、台湾、日本、新加坡、美国与英国/欧洲六大板块：日常低延迟网页浏览建议优先香港节点（参考 15 ms）或台湾节点（参考 17 ms）；使用 ChatGPT、Claude 与 Perplexity 等 AI 工具时，建议避开香港并固定至日本（参考 32 ms）、新加坡（参考 39 ms）或美国（参考 120 ms）节点；需要欧洲地区站点或英区访问时，可选用伦敦/法兰克福方向出口。</p>
 
-          <h2>四、核验边界与尚未核实项</h2>
+          <h2>五、客户端配置与协议建议</h2>
+          <p>导入微风网络 Clash/Mihomo 订阅后，建议在 Clash Verge Rev 或 Shadowrocket 中开启“规则（Rule）”模式，让国内应用直连不消耗 200GB 配额。由于订阅含 VLESS 节点，请确保客户端内核已升级至 Mihomo（Clash Meta）或 sing-box，不要使用早已停更的原版旧 Clash 内核。</p>
+          <p>通用客户端上手步骤可前往<a href="../../guides/windows/index.html">Windows Clash Verge Rev 教程</a>、<a href="../../guides/android/index.html">Android v2rayNG 教程</a>或<a href="../../guides/ios/index.html">iOS Shadowrocket 教程</a>查阅。</p>
+
+          <h2>六、核验边界与尚未核实项</h2>
           <div class="callout callout-warn">
             <span class="callout-title">客观披露说明</span>
             <p style="margin-bottom:0.5rem;">本页资费与节点延迟参考数据整理自公开来源；以下维度因尚未由一毛机场在全国多省市宽带下独立复测，仍标注为<strong>尚未核实</strong>：</p>
@@ -230,7 +241,19 @@
             </ul>
           </div>
 
-          <h2>五、数据来源</h2>
+          <h2>七、微风网络 Breezenet 常见问题解答</h2>
+          <div class="faq-list" style="margin-bottom:1.5rem;">
+            <details class="faq-item" open>
+              <summary>微风网络入门版和进阶版差 10 元，到底差在哪里？</summary>
+              <p style="margin:0;">入门版 ¥8/月含 200 GB、500 Mbps 标称端口与 4 台设备上限；进阶版 ¥18/月将流量提升至 500 GB（每 GB 成本降至 ¥0.036）、端口升至 1000 Mbps、设备并发升至 6 台，适合大流量或多设备用户。</p>
+            </details>
+            <details class="faq-item">
+              <summary>微风网络的 VLESS 节点用老版 Clash 打不开怎么办？</summary>
+              <p style="margin:0;">原版 Clash 内核不支持 VLESS 协议。请改用内置 Mihomo 内核的 Clash Verge Rev、FlClash、Clash Meta for Android 或 iOS Shadowrocket/Stash。</p>
+            </details>
+          </div>
+
+          <h2>八、数据来源</h2>
           <ul>
             <li><a href="https://jiediantuijian.shop/airport/breezenet/" rel="noopener noreferrer nofollow" target="_blank">https://jiediantuijian.shop/airport/breezenet/</a></li>
           </ul>
