@@ -205,6 +205,7 @@ export function buildCorePages(): BuiltPage[] {
       keywords: "机场推荐, 机场节点, 性价比机场, 梯子推荐, vpn, vpn机场, vpn节点, vpn推荐, 一毛机场",
       h1: "2026 机场推荐与梯子 VPN 节点实用评估指南",
       navKey: "home",
+      extraScripts: ["js/airports-data.js", "js/nodes-data.js", "js/nodes-widget.js"],
       extraSchemas: [homeOrgSchema, homeWebSiteSchema, homeFaqSchema],
       searchCategory: "首页总览",
       searchKeywords: "机场推荐 机场节点 性价比机场 梯子推荐 vpn vpn机场 vpn节点 vpn推荐"
@@ -297,13 +298,13 @@ export function buildCorePages(): BuiltPage[] {
       </div>
     </section>
 
-    <!-- Section 5: 综合排行榜（可即时筛选的数据矩阵） -->
+    <!-- Section 5: 综合排行榜 + 右侧动态国家节点面板 -->
     <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>14 家机场综合参数排行榜</h2>
-            <p class="section-desc">所有行单 GB 核算与当行起步价格/流量严格对应；点击标签可按条件即时筛选。</p>
+            <h2>14 家机场综合参数排行榜与动态国家节点</h2>
+            <p class="section-desc">左侧按起步套餐对齐核算单 GB 成本；右侧可点击或自动轮播各国家/地区落地机房延迟参考。</p>
           </div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
             <button type="button" class="btn btn-primary btn-sm" data-rank-filter="all">全部 14 家</button>
@@ -312,46 +313,115 @@ export function buildCorePages(): BuiltPage[] {
             <button type="button" class="btn btn-secondary btn-sm" data-rank-filter="modern">VLESS / Hysteria2</button>
           </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>排序</th>
-                <th>品牌名称</th>
-                <th>起步价格</th>
-                <th>起步流量</th>
-                <th>每 GB 核算</th>
-                <th>线路类型</th>
-                <th>适合人群</th>
-                <th>操作入口</th>
-              </tr>
-            </thead>
-            <tbody id="home-ranking-body">
-              ${AIRPORTS.map((a, idx) => {
-                const perGb = getStarterPerGb(a);
-                const perGbStr = perGb !== null ? `¥${perGb.toFixed(3)}/GB` : "尚未核实";
-                const affLink = a.affiliateUrl
-                  ? `<a href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span>`
-                  : "";
-                return `<tr data-tags="${getRowFilterTags(a)}">
-                <td class="td-nowrap"><strong>#${idx + 1}</strong></td>
-                <td class="td-nowrap"><a href="${rel(homeDepth, `airport/${a.slug}/index.html`)}"><strong>${escapeHtml(a.name)}</strong></a></td>
-                <td class="td-nowrap">${formatPriceCellHtml(a)}</td>
-                <td class="td-nowrap">${escapeHtml(formatQuotaSummary(a))}</td>
-                <td class="td-nowrap">${escapeHtml(perGbStr)}</td>
-                <td class="td-nowrap">${escapeHtml(a.lineType)}</td>
-                <td>${escapeHtml(a.suitableFor[0] || "尚未核实")}</td>
-                <td class="td-nowrap"><span class="table-actions">${affLink}<a href="${rel(homeDepth, `review/${a.slug}/index.html`)}">评测</a></span></td>
-              </tr>`;
-              }).join("\n              ")}
-            </tbody>
-          </table>
-        </div>
-        <div style="margin-top:0.9rem;display:flex;gap:1rem;flex-wrap:wrap;font-size:0.9rem;">
-          <a href="${rel(homeDepth, "ranking/overall/index.html")}">综合排行榜 →</a>
-          <a href="${rel(homeDepth, "ranking/value/index.html")}">性价比排行榜 →</a>
-          <a href="${rel(homeDepth, "ranking/budget/index.html")}">低预算排行榜 →</a>
-          <a href="${rel(homeDepth, "ranking/stable/index.html")}">稳定性排行榜 →</a>
+
+        <div class="ranking-matrix-split">
+          <!-- 左侧：精致 UI 排名矩阵 -->
+          <div>
+            <div class="rank-shell">
+              <div class="rank-shell-bar">
+                <strong>2026 综合资费与协议矩阵</strong>
+                <small>单 GB 成本严格对应起步套餐 · 支持横向对比</small>
+              </div>
+              <div class="table-wrap" style="border:none;border-radius:0;">
+                <table class="rank-table">
+                  <thead>
+                    <tr>
+                      <th>排名</th>
+                      <th>品牌与线路定位</th>
+                      <th>套餐与单价</th>
+                      <th>协议 / 并发</th>
+                      <th>直达与评测</th>
+                    </tr>
+                  </thead>
+                  <tbody id="home-ranking-body">
+                    ${AIRPORTS.map((a, idx) => {
+                      const perGb = getStarterPerGb(a);
+                      const perGbStr = perGb !== null ? `¥${perGb.toFixed(3)}/GB` : "尚未核实";
+                      const badgeCls = idx < 3 ? `rank-badge rank-badge-${idx + 1}` : "rank-badge";
+                      const lineCls = /IEPL|IPLC/i.test(a.lineType)
+                        ? "line-pill line-pill-iepl"
+                        : /专线/.test(a.lineType)
+                        ? "line-pill line-pill-dedicated"
+                        : "line-pill line-pill-transit";
+                      const cycleNote = a.plans[0]?.billingCycle === "annual" ? " · 年付折算" : "";
+                      const affBtn = a.affiliateUrl
+                        ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达</a>`
+                        : "";
+                      return `<tr data-tags="${getRowFilterTags(a)}">
+                      <td class="td-nowrap"><span class="${badgeCls}">#${idx + 1}</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="${rel(homeDepth, `airport/${a.slug}/index.html`)}">${escapeHtml(a.name)}</a>
+                        <span class="${lineCls}">${escapeHtml(a.lineType)}</span>
+                        <span class="rank-sub-line">${escapeHtml(a.suitableFor[0] || "尚未核实")}</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥${escapeHtml(String(a.startingPrice ?? "?"))}/月起</span>
+                        <span class="td-sub">${escapeHtml(formatQuotaSummary(a))} · ${escapeHtml(perGbStr)}${cycleNote}</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">${escapeHtml(a.protocols.slice(0, 2).join(" / "))}</span>
+                        <span class="td-sub">${escapeHtml(a.deviceLimit || "尚未核实")}</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          ${affBtn}
+                          <a class="btn btn-secondary btn-sm" href="${rel(homeDepth, `review/${a.slug}/index.html`)}">评测</a>
+                        </span>
+                      </td>
+                    </tr>`;
+                    }).join("\n                    ")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div style="margin-top:0.9rem;display:flex;gap:1rem;flex-wrap:wrap;font-size:0.88rem;">
+              <a href="${rel(homeDepth, "ranking/overall/index.html")}">综合排行榜 →</a>
+              <a href="${rel(homeDepth, "ranking/value/index.html")}">性价比排行榜 →</a>
+              <a href="${rel(homeDepth, "ranking/budget/index.html")}">低预算排行榜 →</a>
+              <a href="${rel(homeDepth, "ranking/stable/index.html")}">稳定性排行榜 →</a>
+            </div>
+          </div>
+
+          <!-- 右侧：动态国家节点雷达面板 -->
+          <aside class="node-radar-panel" id="node-radar-panel" aria-label="动态国家节点参考面板">
+            <div class="node-radar-head">
+              <span class="node-radar-title"><span class="pulse-dot" aria-hidden="true"></span>动态国家节点</span>
+              <button type="button" class="radar-mode-btn" id="radar-mode-btn">自动轮播中</button>
+            </div>
+            <div class="country-pills" id="country-pills">
+              <button type="button" class="country-pill active" data-region-idx="0">🇭🇰 香港</button>
+              <button type="button" class="country-pill" data-region-idx="1">🇯🇵 日本</button>
+              <button type="button" class="country-pill" data-region-idx="2">🇸🇬 新加坡</button>
+              <button type="button" class="country-pill" data-region-idx="3">🇹🇼 台湾</button>
+              <button type="button" class="country-pill" data-region-idx="4">🇺🇸 美国</button>
+              <button type="button" class="country-pill" data-region-idx="5">🇪🇺 英/德</button>
+              <button type="button" class="country-pill" data-region-idx="6">🇰🇷 韩国</button>
+            </div>
+            <div class="route-flow">
+              <span>本地接入</span>
+              <span class="route-line" aria-hidden="true"></span>
+              <strong id="radar-target-label" style="color:#5eead4;">🇭🇰 香港 · 香港骨干落地</strong>
+            </div>
+            <div class="node-feed-list" id="node-feed-list">
+              ${AIRPORTS.slice(0, 4)
+                .map(
+                  (a) => `<div class="node-feed-card">
+                <div class="node-feed-top">
+                  <a href="${rel(homeDepth, `airport/${a.slug}/index.html`)}">${escapeHtml(a.name)}</a>
+                  <span class="node-ping">${escapeHtml(a.lineType)}</span>
+                </div>
+                <span class="node-feed-dc">覆盖地区：${escapeHtml(a.regions.slice(0, 4).join(" / "))}</span>
+                <div class="node-bar-track"><div class="node-bar-fill" style="width:82%;"></div></div>
+                <div class="node-feed-foot">
+                  <span>¥${escapeHtml(String(a.startingPrice ?? "?"))}/月起 · ${escapeHtml(formatQuotaSummary(a))}</span>
+                  ${a.affiliateUrl ? `<a href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达官网 →</a>` : ""}
+                </div>
+              </div>`
+                )
+                .join("\n              ")}
+            </div>
+            <p class="node-radar-note">采样参考来源：jiediantuijian.shop (2026-11-26 晚高峰)，点击上方国家标签可固定切换节点视图，本站未作本地独立复测。</p>
+          </aside>
         </div>
       </div>
     </section>

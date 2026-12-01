@@ -22,9 +22,13 @@ function main() {
     fs.writeFileSync(outFile, html, "utf-8");
   }
 
-  // 同步生成 js/airports-data.js（供 compare.js 使用，严格来自 src/data/airports.ts）
+  // 同步生成 js/airports-data.js 与 js/nodes-data.js（供 compare.js 与 nodes-widget.js 使用）
   const airportsJs = `// 自动同步自 src/data/airports.ts，请勿手动重复维护价格\nwindow.YIMAO_AIRPORTS = ${JSON.stringify(AIRPORTS, null, 2)};\n`;
   fs.writeFileSync(path.join(ROOT, "js/airports-data.js"), airportsJs, "utf-8");
+
+  const benchmarksJson = fs.readFileSync(path.join(ROOT, "src/data/node-benchmarks.json"), "utf-8");
+  const nodesJs = `// 自动同步自 src/data/node-benchmarks.json\nwindow.YIMAO_BENCHMARKS = ${benchmarksJson.trim()};\n`;
+  fs.writeFileSync(path.join(ROOT, "js/nodes-data.js"), nodesJs, "utf-8");
 
   // 同步生成 js/search-index.js（仅包含公开非 noindex 页面）
   const searchEntries = allPages

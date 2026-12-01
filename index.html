@@ -461,13 +461,13 @@
       </div>
     </section>
 
-    <!-- Section 5: 综合排行榜（可即时筛选的数据矩阵） -->
+    <!-- Section 5: 综合排行榜 + 右侧动态国家节点面板 -->
     <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>14 家机场综合参数排行榜</h2>
-            <p class="section-desc">所有行单 GB 核算与当行起步价格/流量严格对应；点击标签可按条件即时筛选。</p>
+            <h2>14 家机场综合参数排行榜与动态国家节点</h2>
+            <p class="section-desc">左侧按起步套餐对齐核算单 GB 成本；右侧可点击或自动轮播各国家/地区落地机房延迟参考。</p>
           </div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
             <button type="button" class="btn btn-primary btn-sm" data-rank-filter="all">全部 14 家</button>
@@ -476,169 +476,419 @@
             <button type="button" class="btn btn-secondary btn-sm" data-rank-filter="modern">VLESS / Hysteria2</button>
           </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>排序</th>
-                <th>品牌名称</th>
-                <th>起步价格</th>
-                <th>起步流量</th>
-                <th>每 GB 核算</th>
-                <th>线路类型</th>
-                <th>适合人群</th>
-                <th>操作入口</th>
-              </tr>
-            </thead>
-            <tbody id="home-ranking-body">
-              <tr data-tags="budget dedicated modern">
-                <td class="td-nowrap"><strong>#1</strong></td>
-                <td class="td-nowrap"><a href="airport/breezenet/index.html"><strong>微风网络 Breezenet</strong></a></td>
-                <td class="td-nowrap"><strong>¥8/月起</strong></td>
-                <td class="td-nowrap">200 GB/月</td>
-                <td class="td-nowrap">¥0.040/GB</td>
-                <td class="td-nowrap">IEPL/IPLC</td>
-                <td>追求低单价与大流量的性价比用户</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/breezenet/index.html">评测</a></span></td>
-              </tr>
-              <tr data-tags="budget dedicated modern">
-                <td class="td-nowrap"><strong>#2</strong></td>
-                <td class="td-nowrap"><a href="airport/muguang/index.html"><strong>暮光网络</strong></a></td>
-                <td class="td-nowrap"><strong>¥20/月起</strong></td>
-                <td class="td-nowrap">120 GB/月</td>
-                <td class="td-nowrap">¥0.167/GB</td>
-                <td class="td-nowrap">专线节点</td>
-                <td>预算中等的办公与视频用户</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/muguang/index.html">评测</a></span></td>
-              </tr>
-              <tr data-tags="budget dedicated">
-                <td class="td-nowrap"><strong>#3</strong></td>
-                <td class="td-nowrap"><a href="airport/feimaoyun/index.html"><strong>飞猫云</strong></a></td>
-                <td class="td-nowrap"><strong>¥7/月起</strong><span class="td-sub">年付折算</span></td>
-                <td class="td-nowrap">150 GB/月</td>
-                <td class="td-nowrap">¥0.047/GB</td>
-                <td class="td-nowrap">IEPL/IPLC / 优质中转</td>
-                <td>预算有限的入门用户</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/feimaoyun/index.html">评测</a></span></td>
-              </tr>
-              <tr data-tags="budget dedicated">
-                <td class="td-nowrap"><strong>#4</strong></td>
-                <td class="td-nowrap"><a href="airport/wuyou/index.html"><strong>无忧</strong></a></td>
-                <td class="td-nowrap"><strong>¥19/月起</strong></td>
-                <td class="td-nowrap">100 GB/月</td>
-                <td class="td-nowrap">¥0.190/GB</td>
-                <td class="td-nowrap">IPLC</td>
-                <td>偏向 IPLC 专线稳定连接、日常流量在 100GB 左右的用户</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/wuyou/index.html">评测</a></span></td>
-              </tr>
-              <tr data-tags="dedicated">
-                <td class="td-nowrap"><strong>#5</strong></td>
-                <td class="td-nowrap"><a href="airport/lingmao/index.html"><strong>灵猫</strong></a></td>
-                <td class="td-nowrap"><strong>¥25/月起</strong></td>
-                <td class="td-nowrap">150 GB/月</td>
-                <td class="td-nowrap">¥0.167/GB</td>
-                <td class="td-nowrap">IPLC</td>
-                <td>预算在 25 元档、注重专线连接与均衡流量的进阶用户</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://vip02.civetaff.com/#/?code=SXY8qyrG" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/lingmao/index.html">评测</a></span></td>
-              </tr>
-              <tr data-tags="dedicated">
-                <td class="td-nowrap"><strong>#6</strong></td>
-                <td class="td-nowrap"><a href="airport/flashleap/index.html"><strong>闪跃 FlashLeap</strong></a></td>
-                <td class="td-nowrap"><strong>¥24/月起</strong></td>
-                <td class="td-nowrap">150 GB/月</td>
-                <td class="td-nowrap">¥0.160/GB</td>
-                <td class="td-nowrap">IPLC纯专线</td>
-                <td>对低延迟较敏感、需要 150GB 以上月流量的专线用户</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/flashleap/index.html">评测</a></span></td>
-              </tr>
-              <tr data-tags="budget modern">
-                <td class="td-nowrap"><strong>#7</strong></td>
-                <td class="td-nowrap"><a href="airport/firefly/index.html"><strong>萤火虫（Firefly）</strong></a></td>
-                <td class="td-nowrap"><strong>¥8/月起</strong><span class="td-sub">年付折算</span></td>
-                <td class="td-nowrap">60 GB/月</td>
-                <td class="td-nowrap">¥0.133/GB</td>
-                <td class="td-nowrap">优质线路</td>
-                <td>轻度网页检索与文字 AI 使用者</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://vip02.fireflyaff.com/#/?code=uTKLkAyC" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/firefly/index.html">评测</a></span></td>
-              </tr>
-              <tr data-tags="budget dedicated">
-                <td class="td-nowrap"><strong>#8</strong></td>
-                <td class="td-nowrap"><a href="airport/kuajiecloud/index.html"><strong>跨界</strong></a></td>
-                <td class="td-nowrap"><strong>¥20/月起</strong></td>
-                <td class="td-nowrap">120 GB/月</td>
-                <td class="td-nowrap">¥0.167/GB</td>
-                <td class="td-nowrap">全专线架构</td>
-                <td>注重移动设备续航与稳定连接的日常及跨境办公用户</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://vip02.kuajieaff.com/#/?code=CpJKZicY" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/kuajiecloud/index.html">评测</a></span></td>
-              </tr>
-              <tr data-tags="dedicated modern">
-                <td class="td-nowrap"><strong>#9</strong></td>
-                <td class="td-nowrap"><a href="airport/yinxingren/index.html"><strong>隐形人</strong></a></td>
-                <td class="td-nowrap"><strong>¥24/月起</strong></td>
-                <td class="td-nowrap">144 GB/月</td>
-                <td class="td-nowrap">¥0.167/GB</td>
-                <td class="td-nowrap">IEPL纯专线</td>
-                <td>多设备个人或工作室</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://varnexa.invisibleaff.com/#/?code=5BkMj6bD" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/yinxingren/index.html">评测</a></span></td>
-              </tr>
-              <tr data-tags="budget">
-                <td class="td-nowrap"><strong>#10</strong></td>
-                <td class="td-nowrap"><a href="airport/feiv/index.html"><strong>飞V</strong></a></td>
-                <td class="td-nowrap"><strong>¥4.9/月起</strong></td>
-                <td class="td-nowrap">100 GB/月</td>
-                <td class="td-nowrap">¥0.049/GB</td>
-                <td class="td-nowrap">优化线路</td>
-                <td>学生党与极低预算用户</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://varnexa.flyvaff.com/#/?code=Ks7qO8qe" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/feiv/index.html">评测</a></span></td>
-              </tr>
-              <tr data-tags="dedicated">
-                <td class="td-nowrap"><strong>#11</strong></td>
-                <td class="td-nowrap"><a href="airport/laddercloud/index.html"><strong>梯子云 LadderCloud</strong></a></td>
-                <td class="td-nowrap"><strong>¥25/月起</strong></td>
-                <td class="td-nowrap">125 GB/月</td>
-                <td class="td-nowrap">¥0.200/GB</td>
-                <td class="td-nowrap">优化中转/专线</td>
-                <td>有大流量下载或高频高清视频需求的重度用户</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://varnexa.ladderaff.com/#/?code=eC6eLAbq" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/laddercloud/index.html">评测</a></span></td>
-              </tr>
-              <tr data-tags="modern">
-                <td class="td-nowrap"><strong>#12</strong></td>
-                <td class="td-nowrap"><a href="airport/wavenet/index.html"><strong>浪网 WaveNet</strong></a></td>
-                <td class="td-nowrap"><strong>¥30/月起</strong></td>
-                <td class="td-nowrap">150 GB/月</td>
-                <td class="td-nowrap">¥0.200/GB</td>
-                <td class="td-nowrap">自研客户端优化线路</td>
-                <td>预算充足、设备较多的办公及 AI 工具高频使用者</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://varnexa.wavenetaff.com/#/?code=8fwQQBdy" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/wavenet/index.html">评测</a></span></td>
-              </tr>
-              <tr data-tags="budget">
-                <td class="td-nowrap"><strong>#13</strong></td>
-                <td class="td-nowrap"><a href="airport/lingdongcloud/index.html"><strong>灵动云</strong></a></td>
-                <td class="td-nowrap"><strong>¥20/月起</strong></td>
-                <td class="td-nowrap">100 GB/月</td>
-                <td class="td-nowrap">¥0.200/GB</td>
-                <td class="td-nowrap">优化节点</td>
-                <td>偏好简单直观套餐配置、日常使用 100GB–260GB 的个人用户</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://varnexa.lingdongaff.com/#/?code=kd4yTgUr" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/lingdongcloud/index.html">评测</a></span></td>
-              </tr>
-              <tr data-tags="budget modern">
-                <td class="td-nowrap"><strong>#14</strong></td>
-                <td class="td-nowrap"><a href="airport/quanqiuyun/index.html"><strong>全球云</strong></a></td>
-                <td class="td-nowrap"><strong>¥20/月起</strong></td>
-                <td class="td-nowrap">120 GB/月</td>
-                <td class="td-nowrap">¥0.167/GB</td>
-                <td class="td-nowrap">中转优化</td>
-                <td>注重协议现代性与价格平衡的新手及日常流媒体用户</td>
-                <td class="td-nowrap"><span class="table-actions"><a href="https://sswdh.gcvipaff.com/#/?code=8N1mSmYo" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span><a href="review/quanqiuyun/index.html">评测</a></span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div style="margin-top:0.9rem;display:flex;gap:1rem;flex-wrap:wrap;font-size:0.9rem;">
-          <a href="ranking/overall/index.html">综合排行榜 →</a>
-          <a href="ranking/value/index.html">性价比排行榜 →</a>
-          <a href="ranking/budget/index.html">低预算排行榜 →</a>
-          <a href="ranking/stable/index.html">稳定性排行榜 →</a>
+
+        <div class="ranking-matrix-split">
+          <!-- 左侧：精致 UI 排名矩阵 -->
+          <div>
+            <div class="rank-shell">
+              <div class="rank-shell-bar">
+                <strong>2026 综合资费与协议矩阵</strong>
+                <small>单 GB 成本严格对应起步套餐 · 支持横向对比</small>
+              </div>
+              <div class="table-wrap" style="border:none;border-radius:0;">
+                <table class="rank-table">
+                  <thead>
+                    <tr>
+                      <th>排名</th>
+                      <th>品牌与线路定位</th>
+                      <th>套餐与单价</th>
+                      <th>协议 / 并发</th>
+                      <th>直达与评测</th>
+                    </tr>
+                  </thead>
+                  <tbody id="home-ranking-body">
+                    <tr data-tags="budget dedicated modern">
+                      <td class="td-nowrap"><span class="rank-badge rank-badge-1">#1</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/breezenet/index.html">微风网络 Breezenet</a>
+                        <span class="line-pill line-pill-iepl">IEPL/IPLC</span>
+                        <span class="rank-sub-line">追求低单价与大流量的性价比用户</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥8/月起</span>
+                        <span class="td-sub">200 GB/月 · ¥0.040/GB</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">VLESS / Shadowsocks</span>
+                        <span class="td-sub">4–6 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/breezenet/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-tags="budget dedicated modern">
+                      <td class="td-nowrap"><span class="rank-badge rank-badge-2">#2</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/muguang/index.html">暮光网络</a>
+                        <span class="line-pill line-pill-dedicated">专线节点</span>
+                        <span class="rank-sub-line">预算中等的办公与视频用户</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥20/月起</span>
+                        <span class="td-sub">120 GB/月 · ¥0.167/GB</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">VLESS / Shadowsocks</span>
+                        <span class="td-sub">4–6 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/muguang/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-tags="budget dedicated">
+                      <td class="td-nowrap"><span class="rank-badge rank-badge-3">#3</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/feimaoyun/index.html">飞猫云</a>
+                        <span class="line-pill line-pill-iepl">IEPL/IPLC / 优质中转</span>
+                        <span class="rank-sub-line">预算有限的入门用户</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥7/月起</span>
+                        <span class="td-sub">150 GB/月 · ¥0.047/GB · 年付折算</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">Shadowsocks / V2Ray</span>
+                        <span class="td-sub">4–6 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/feimaoyun/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-tags="budget dedicated">
+                      <td class="td-nowrap"><span class="rank-badge">#4</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/wuyou/index.html">无忧</a>
+                        <span class="line-pill line-pill-iepl">IPLC</span>
+                        <span class="rank-sub-line">偏向 IPLC 专线稳定连接、日常流量在 100GB 左右的用户</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥19/月起</span>
+                        <span class="td-sub">100 GB/月 · ¥0.190/GB</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">Shadowsocks / V2Ray</span>
+                        <span class="td-sub">4–6 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/wuyou/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-tags="dedicated">
+                      <td class="td-nowrap"><span class="rank-badge">#5</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/lingmao/index.html">灵猫</a>
+                        <span class="line-pill line-pill-iepl">IPLC</span>
+                        <span class="rank-sub-line">预算在 25 元档、注重专线连接与均衡流量的进阶用户</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥25/月起</span>
+                        <span class="td-sub">150 GB/月 · ¥0.167/GB</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">V2Ray / Shadowsocks</span>
+                        <span class="td-sub">4–6 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://vip02.civetaff.com/#/?code=SXY8qyrG" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/lingmao/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-tags="dedicated">
+                      <td class="td-nowrap"><span class="rank-badge">#6</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/flashleap/index.html">闪跃 FlashLeap</a>
+                        <span class="line-pill line-pill-iepl">IPLC纯专线</span>
+                        <span class="rank-sub-line">对低延迟较敏感、需要 150GB 以上月流量的专线用户</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥24/月起</span>
+                        <span class="td-sub">150 GB/月 · ¥0.160/GB</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">Shadowsocks / Trojan</span>
+                        <span class="td-sub">4–6 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/flashleap/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-tags="budget modern">
+                      <td class="td-nowrap"><span class="rank-badge">#7</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/firefly/index.html">萤火虫（Firefly）</a>
+                        <span class="line-pill line-pill-transit">优质线路</span>
+                        <span class="rank-sub-line">轻度网页检索与文字 AI 使用者</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥8/月起</span>
+                        <span class="td-sub">60 GB/月 · ¥0.133/GB · 年付折算</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">VLESS / Trojan</span>
+                        <span class="td-sub">3–5 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://vip02.fireflyaff.com/#/?code=uTKLkAyC" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/firefly/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-tags="budget dedicated">
+                      <td class="td-nowrap"><span class="rank-badge">#8</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/kuajiecloud/index.html">跨界</a>
+                        <span class="line-pill line-pill-dedicated">全专线架构</span>
+                        <span class="rank-sub-line">注重移动设备续航与稳定连接的日常及跨境办公用户</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥20/月起</span>
+                        <span class="td-sub">120 GB/月 · ¥0.167/GB</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">Shadowsocks / Trojan</span>
+                        <span class="td-sub">4–6 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://vip02.kuajieaff.com/#/?code=CpJKZicY" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/kuajiecloud/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-tags="dedicated modern">
+                      <td class="td-nowrap"><span class="rank-badge">#9</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/yinxingren/index.html">隐形人</a>
+                        <span class="line-pill line-pill-iepl">IEPL纯专线</span>
+                        <span class="rank-sub-line">多设备个人或工作室</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥24/月起</span>
+                        <span class="td-sub">144 GB/月 · ¥0.167/GB</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">Shadowsocks / Trojan</span>
+                        <span class="td-sub">5–8 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://varnexa.invisibleaff.com/#/?code=5BkMj6bD" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/yinxingren/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-tags="budget">
+                      <td class="td-nowrap"><span class="rank-badge">#10</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/feiv/index.html">飞V</a>
+                        <span class="line-pill line-pill-transit">优化线路</span>
+                        <span class="rank-sub-line">学生党与极低预算用户</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥4.9/月起</span>
+                        <span class="td-sub">100 GB/月 · ¥0.049/GB</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">Trojan / V2Ray</span>
+                        <span class="td-sub">3–5 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://varnexa.flyvaff.com/#/?code=Ks7qO8qe" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/feiv/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-tags="dedicated">
+                      <td class="td-nowrap"><span class="rank-badge">#11</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/laddercloud/index.html">梯子云 LadderCloud</a>
+                        <span class="line-pill line-pill-dedicated">优化中转/专线</span>
+                        <span class="rank-sub-line">有大流量下载或高频高清视频需求的重度用户</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥25/月起</span>
+                        <span class="td-sub">125 GB/月 · ¥0.200/GB</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">Shadowsocks / Trojan</span>
+                        <span class="td-sub">4–6 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://varnexa.ladderaff.com/#/?code=eC6eLAbq" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/laddercloud/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-tags="modern">
+                      <td class="td-nowrap"><span class="rank-badge">#12</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/wavenet/index.html">浪网 WaveNet</a>
+                        <span class="line-pill line-pill-transit">自研客户端优化线路</span>
+                        <span class="rank-sub-line">预算充足、设备较多的办公及 AI 工具高频使用者</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥30/月起</span>
+                        <span class="td-sub">150 GB/月 · ¥0.200/GB</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">VLESS / Trojan</span>
+                        <span class="td-sub">5–8 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://varnexa.wavenetaff.com/#/?code=8fwQQBdy" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/wavenet/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-tags="budget">
+                      <td class="td-nowrap"><span class="rank-badge">#13</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/lingdongcloud/index.html">灵动云</a>
+                        <span class="line-pill line-pill-transit">优化节点</span>
+                        <span class="rank-sub-line">偏好简单直观套餐配置、日常使用 100GB–260GB 的个人用户</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥20/月起</span>
+                        <span class="td-sub">100 GB/月 · ¥0.200/GB</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">Trojan / Shadowsocks</span>
+                        <span class="td-sub">4–6 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://varnexa.lingdongaff.com/#/?code=kd4yTgUr" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/lingdongcloud/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-tags="budget modern">
+                      <td class="td-nowrap"><span class="rank-badge">#14</span></td>
+                      <td>
+                        <a class="rank-brand-name" href="airport/quanqiuyun/index.html">全球云</a>
+                        <span class="line-pill line-pill-transit">中转优化</span>
+                        <span class="rank-sub-line">注重协议现代性与价格平衡的新手及日常流媒体用户</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="rank-price-main">¥20/月起</span>
+                        <span class="td-sub">120 GB/月 · ¥0.167/GB</span>
+                      </td>
+                      <td>
+                        <span style="font-size:0.85rem;font-weight:600;">VLESS / Trojan</span>
+                        <span class="td-sub">4–6 台设备</span>
+                      </td>
+                      <td class="td-nowrap">
+                        <span class="table-actions">
+                          <a class="btn btn-primary btn-sm" href="https://sswdh.gcvipaff.com/#/?code=8N1mSmYo" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+                          <a class="btn btn-secondary btn-sm" href="review/quanqiuyun/index.html">评测</a>
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div style="margin-top:0.9rem;display:flex;gap:1rem;flex-wrap:wrap;font-size:0.88rem;">
+              <a href="ranking/overall/index.html">综合排行榜 →</a>
+              <a href="ranking/value/index.html">性价比排行榜 →</a>
+              <a href="ranking/budget/index.html">低预算排行榜 →</a>
+              <a href="ranking/stable/index.html">稳定性排行榜 →</a>
+            </div>
+          </div>
+
+          <!-- 右侧：动态国家节点雷达面板 -->
+          <aside class="node-radar-panel" id="node-radar-panel" aria-label="动态国家节点参考面板">
+            <div class="node-radar-head">
+              <span class="node-radar-title"><span class="pulse-dot" aria-hidden="true"></span>动态国家节点</span>
+              <button type="button" class="radar-mode-btn" id="radar-mode-btn">自动轮播中</button>
+            </div>
+            <div class="country-pills" id="country-pills">
+              <button type="button" class="country-pill active" data-region-idx="0">🇭🇰 香港</button>
+              <button type="button" class="country-pill" data-region-idx="1">🇯🇵 日本</button>
+              <button type="button" class="country-pill" data-region-idx="2">🇸🇬 新加坡</button>
+              <button type="button" class="country-pill" data-region-idx="3">🇹🇼 台湾</button>
+              <button type="button" class="country-pill" data-region-idx="4">🇺🇸 美国</button>
+              <button type="button" class="country-pill" data-region-idx="5">🇪🇺 英/德</button>
+              <button type="button" class="country-pill" data-region-idx="6">🇰🇷 韩国</button>
+            </div>
+            <div class="route-flow">
+              <span>本地接入</span>
+              <span class="route-line" aria-hidden="true"></span>
+              <strong id="radar-target-label" style="color:#5eead4;">🇭🇰 香港 · 香港骨干落地</strong>
+            </div>
+            <div class="node-feed-list" id="node-feed-list">
+              <div class="node-feed-card">
+                <div class="node-feed-top">
+                  <a href="airport/breezenet/index.html">微风网络 Breezenet</a>
+                  <span class="node-ping">IEPL/IPLC</span>
+                </div>
+                <span class="node-feed-dc">覆盖地区：香港 / 台湾 / 日本 / 新加坡</span>
+                <div class="node-bar-track"><div class="node-bar-fill" style="width:82%;"></div></div>
+                <div class="node-feed-foot">
+                  <span>¥8/月起 · 200 GB/月</span>
+                  <a href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow">直达官网 →</a>
+                </div>
+              </div>
+              <div class="node-feed-card">
+                <div class="node-feed-top">
+                  <a href="airport/muguang/index.html">暮光网络</a>
+                  <span class="node-ping">专线节点</span>
+                </div>
+                <span class="node-feed-dc">覆盖地区：香港 / 台湾 / 日本 / 新加坡</span>
+                <div class="node-bar-track"><div class="node-bar-fill" style="width:82%;"></div></div>
+                <div class="node-feed-foot">
+                  <span>¥20/月起 · 120 GB/月</span>
+                  <a href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow">直达官网 →</a>
+                </div>
+              </div>
+              <div class="node-feed-card">
+                <div class="node-feed-top">
+                  <a href="airport/feimaoyun/index.html">飞猫云</a>
+                  <span class="node-ping">IEPL/IPLC / 优质中转</span>
+                </div>
+                <span class="node-feed-dc">覆盖地区：香港 / 台湾 / 日本 / 新加坡</span>
+                <div class="node-bar-track"><div class="node-bar-fill" style="width:82%;"></div></div>
+                <div class="node-feed-foot">
+                  <span>¥7/月起 · 150 GB/月</span>
+                  <a href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow">直达官网 →</a>
+                </div>
+              </div>
+              <div class="node-feed-card">
+                <div class="node-feed-top">
+                  <a href="airport/wuyou/index.html">无忧</a>
+                  <span class="node-ping">IPLC</span>
+                </div>
+                <span class="node-feed-dc">覆盖地区：香港 / 台湾 / 日本 / 新加坡</span>
+                <div class="node-bar-track"><div class="node-bar-fill" style="width:82%;"></div></div>
+                <div class="node-feed-foot">
+                  <span>¥19/月起 · 100 GB/月</span>
+                  <a href="https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J" target="_blank" rel="noopener noreferrer nofollow">直达官网 →</a>
+                </div>
+              </div>
+            </div>
+            <p class="node-radar-note">采样参考来源：jiediantuijian.shop (2026-11-26 晚高峰)，点击上方国家标签可固定切换节点视图，本站未作本地独立复测。</p>
+          </aside>
         </div>
       </div>
     </section>
@@ -894,6 +1144,8 @@
 
   <script src="js/search-index.js" defer></script>
   <script src="js/app.js" defer></script>
-
+  <script src="js/airports-data.js" defer></script>
+  <script src="js/nodes-data.js" defer></script>
+  <script src="js/nodes-widget.js" defer></script>
 </body>
 </html>
