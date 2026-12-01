@@ -46,13 +46,49 @@ function getBestMonthlyPerGb(a: Airport): number | null {
   return min;
 }
 
+function getRowFilterTags(a: Airport): string {
+  const tags: string[] = [];
+  if ((a.startingPrice ?? 999) <= 20) tags.push("budget");
+  if (/IEPL|IPLC|专线/i.test(a.lineType)) tags.push("dedicated");
+  if (a.protocols.some((p) => /VLESS|Hysteria2/i.test(p))) tags.push("modern");
+  return tags.join(" ");
+}
+
+function renderSpotlightRow(a: Airport, depth: number): string {
+  const perGb = getStarterPerGb(a);
+  const perGbLabel = perGb !== null ? `¥${perGb.toFixed(3)}/GB` : "按套餐计";
+  return `<article class="spotlight-row">
+        <div class="spotlight-top">
+          <div>
+            <h3 class="card-title"><a href="${rel(depth, `airport/${a.slug}/index.html`)}">${escapeHtml(a.name)}</a></h3>
+            <span style="font-size:0.84rem;color:#64748b;">适合：${escapeHtml(a.suitableFor[0] || "尚未核实")}</span>
+          </div>
+          <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+            <span class="tag tag-blue">${escapeHtml(a.lineType)}</span>
+            ${a.couponCode ? `<span class="tag tag-ok">券: ${escapeHtml(a.couponCode)}</span>` : ""}
+          </div>
+        </div>
+        <div class="spotlight-metrics">
+          <span>起步：<strong>${escapeHtml(formatPriceLabel(a))}</strong></span>
+          <span>流量：<strong>${escapeHtml(formatQuotaSummary(a))}</strong></span>
+          <span>核算：<strong>${escapeHtml(perGbLabel)}</strong></span>
+          <span>协议：${escapeHtml(a.protocols.slice(0, 2).join("/"))}</span>
+        </div>
+        <p style="font-size:0.88rem;margin:0;"><strong>亮点：</strong>${escapeHtml(a.advantages[0])}</p>
+        <p style="font-size:0.85rem;margin:0;color:#b45309;"><strong>注意：</strong>${escapeHtml(a.disadvantages[0])}</p>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:auto;padding-top:0.25rem;">
+          ${a.affiliateUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>` : ""}
+          <a class="btn btn-secondary btn-sm" href="${rel(depth, `airport/${a.slug}/index.html`)}">参数档案</a>
+          <a class="btn btn-ghost btn-sm" href="${rel(depth, `review/${a.slug}/index.html`)}">深度评测</a>
+        </div>
+      </article>`;
+}
+
 function renderAirportCard(a: Airport, depth: number): string {
   const affBtn = a.affiliateUrl
     ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>`
     : "";
-  const couponTag = a.couponCode
-    ? `<span class="tag tag-ok">优惠码: ${escapeHtml(a.couponCode)}</span>`
-    : "";
+  const couponTag = a.couponCode ? `<span class="tag tag-ok">优惠码: ${escapeHtml(a.couponCode)}</span>` : "";
 
   return `<article class="card">
         <div class="card-meta">
@@ -60,19 +96,19 @@ function renderAirportCard(a: Airport, depth: number): string {
           ${couponTag}
         </div>
         <h3 class="card-title"><a href="${rel(depth, `airport/${a.slug}/index.html`)}">${escapeHtml(a.name)}</a></h3>
-        <p style="font-size:0.92rem;margin-bottom:0.25rem;">${escapeHtml(a.description)}</p>
+        <p style="font-size:0.9rem;margin-bottom:0.2rem;">${escapeHtml(a.description)}</p>
         <div class="kv-list">
           <div class="kv-row"><span class="kv-label">适合人群</span><span class="kv-val">${escapeHtml(a.suitableFor[0] || "尚未核实")}</span></div>
           <div class="kv-row"><span class="kv-label">起步价格</span><span class="kv-val">${escapeHtml(formatPriceLabel(a))}</span></div>
           <div class="kv-row"><span class="kv-label">套餐流量</span><span class="kv-val">${escapeHtml(formatQuotaSummary(a))}</span></div>
-          <div class="kv-row"><span class="kv-label">线路 / 协议</span><span class="kv-val">${escapeHtml(a.lineType)} · ${escapeHtml(a.protocols.slice(0, 2).join("/"))}</span></div>
+          <div class="kv-row"><span class="kv-label">协议支持</span><span class="kv-val">${escapeHtml(a.protocols.slice(0, 2).join(" / "))}</span></div>
         </div>
-        <p style="font-size:0.88rem;margin:0;"><strong>主要优点：</strong>${escapeHtml(a.advantages[0])}</p>
-        <p style="font-size:0.88rem;margin:0;color:#b45309;"><strong>注意事项：</strong>${escapeHtml(a.disadvantages[0])}</p>
-        <div style="margin-top:auto;padding-top:0.5rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
+        <p style="font-size:0.86rem;margin:0;"><strong>优点：</strong>${escapeHtml(a.advantages[0])}</p>
+        <p style="font-size:0.86rem;margin:0;color:#b45309;"><strong>注意：</strong>${escapeHtml(a.disadvantages[0])}</p>
+        <div style="margin-top:auto;padding-top:0.45rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
           ${affBtn}
           <a class="btn btn-secondary btn-sm" href="${rel(depth, `airport/${a.slug}/index.html`)}">查看详情</a>
-          <a class="btn btn-secondary btn-sm" href="${rel(depth, `review/${a.slug}/index.html`)}">评测</a>
+          <a class="btn btn-ghost btn-sm" href="${rel(depth, `review/${a.slug}/index.html`)}">评测</a>
         </div>
       </article>`;
 }
@@ -80,7 +116,7 @@ function renderAirportCard(a: Airport, depth: number): string {
 export function buildCorePages(): BuiltPage[] {
   const pages: BuiltPage[] = [];
 
-  // 1. 首页 (index.html)
+  // 1. 首页 (index.html) - Editorial Bento & Data-Matrix 全新布局框架
   const homeDepth = 0;
   const homeFaqSchema = {
     "@context": "https://schema.org",
@@ -107,7 +143,7 @@ export function buildCorePages(): BuiltPage[] {
         name: "为什么本站单独标注“尚未核实”项目？",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "跨境网络速度受本地宽带运营商、时段和路由策略影响极强。本站收录的 14 个机场品牌价格与流量参数均采集整理自参考站点公开资料，对于未在本站完成本地实测的晚高峰速率、AI 及流媒体实时命中率统一标注为“尚未核实”，不虚构测速结果。"
+          text: "跨境网络速度受本地宽带运营商、时段和路由策略影响极强。本站收录的 14 个机场品牌价格、流量与第三方测速参考均注明来源，对于未在本站完成本地独立复测的指标统一标注为“尚未核实”。"
         }
       },
       {
@@ -115,7 +151,7 @@ export function buildCorePages(): BuiltPage[] {
         name: "新手第一次选梯子或 VPN 建议按什么顺序操作？",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "建议优先明确使用设备与预算，先选支持标准月付的低门槛方案（如 ¥4.9–¥20 档）试错，随后参照 Windows、Android、iOS 或 macOS 教程完成客户端订阅导入与分流设置。"
+          text: "建议优先明确使用设备与预算，先选支持标准月付的低门槛方案试错，随后参照 Windows、Android、iOS 或 macOS 教程完成客户端订阅导入与分流设置。"
         }
       }
     ]
@@ -136,13 +172,37 @@ export function buildCorePages(): BuiltPage[] {
     url: `${SITE_DOMAIN}/`
   };
 
+  const quickBudget = [AIRPORTS[0], AIRPORTS[9], AIRPORTS[2], AIRPORTS[6]]; // breezenet, feiv, feimaoyun, firefly
+  const quickDedicated = [AIRPORTS[8], AIRPORTS[5], AIRPORTS[4], AIRPORTS[3]]; // yinxingren, flashleap, lingmao, wuyou
+  const quickBalanced = [AIRPORTS[1], AIRPORTS[7], AIRPORTS[13], AIRPORTS[10]]; // muguang, kuajiecloud, quanqiuyun, laddercloud
+
+  const renderQuickGroup = (groupKey: string, list: Airport[], visible: boolean) =>
+    `<div class="quick-pick-list" data-quick-group="${groupKey}" style="${visible ? "" : "display:none;"}">
+      ${list
+        .map((a) => {
+          const perGb = getStarterPerGb(a);
+          return `<div class="quick-pick-row">
+            <div>
+              <strong><a href="${rel(homeDepth, `airport/${a.slug}/index.html`)}">${escapeHtml(a.name)}</a></strong>
+              <small>${escapeHtml(a.lineType)} · ${escapeHtml(formatPriceLabel(a))} · ${escapeHtml(formatQuotaSummary(a))}${perGb !== null ? ` · ¥${perGb.toFixed(3)}/GB` : ""}</small>
+            </div>
+            <div style="display:flex;gap:0.35rem;">
+              ${a.affiliateUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达</a>` : ""}
+              <a class="btn btn-secondary btn-sm" href="${rel(homeDepth, `review/${a.slug}/index.html`)}">评测</a>
+            </div>
+          </div>`;
+        })
+        .join("\n      ")}
+    </div>`;
+
   pages.push({
     meta: {
       outputPath: "index.html",
       canonicalPath: "/",
-      title: "一毛机场推荐与梯子 VPN 节点评估指南 - 14 大机场价格流量对照 | 一毛机场",
+      title: "一毛机场推荐与梯子 VPN 节点评估指南 - 14 大机场价格流量与测速对照 | 一毛机场",
       description:
-        "提供机场推荐、机场节点解析、性价比机场单 GB 核算、梯子推荐与 VPN 对比工具。完整收录微风网络、暮光网络、飞猫云、无忧、灵猫、隐形人、飞V等 14 家机场价格流量与直达入口。",
+        "提供机场推荐、机场节点解析、性价比机场单 GB 核算、梯子推荐与 VPN 对比工具。收录微风网络、暮光网络、飞猫云、无忧、灵猫、隐形人、飞V等 14 家机场价格、测速参考、100 篇选购攻略与 30 篇客户端教程。",
+      keywords: "机场推荐, 机场节点, 性价比机场, 梯子推荐, vpn, vpn机场, vpn节点, vpn推荐, 一毛机场",
       h1: "2026 机场推荐与梯子 VPN 节点实用评估指南",
       navKey: "home",
       extraSchemas: [homeOrgSchema, homeWebSiteSchema, homeFaqSchema],
@@ -150,87 +210,106 @@ export function buildCorePages(): BuiltPage[] {
       searchKeywords: "机场推荐 机场节点 性价比机场 梯子推荐 vpn vpn机场 vpn节点 vpn推荐"
     },
     body: `
-    <!-- Section 2: Hero -->
-    <section class="hero">
-      <div class="container">
-        <span class="hero-badge">14 大机场套餐价格与流量已同步 · 拒绝对未测数据虚构跑分</span>
-        <h1>2026 机场推荐与梯子 VPN 节点实用评估指南</h1>
-        <p class="hero-lead">
-          搜索<strong>机场推荐</strong>、<strong>性价比机场</strong>或 <strong>VPN 推荐</strong>时，最容易踩坑的是年付折算误导、倍率陷阱与虚假跑分。本站汇总 14 家主流机场的套餐价格、可用流量、线路类型与优惠信息，并配备横向对比工具与全平台客户端教程，帮助你按真实预算做理性选择。
-        </p>
-        <div class="hero-links">
-          <a class="btn btn-primary" href="${rel(homeDepth, "recommend/index.html")}">按需求看推荐专题</a>
-          <a class="btn btn-secondary" href="${rel(homeDepth, "ranking/overall/index.html")}">查看综合排行榜</a>
-          <a class="btn btn-secondary" href="${rel(homeDepth, "compare/index.html")}">打开横向对比工具</a>
-          <a class="btn btn-secondary" href="${rel(homeDepth, "guides/index.html")}">新手客户端教程</a>
+    <!-- Section 2: Split Asymmetric Hero + Quick Decision Panel -->
+    <section class="hero-split-wrap">
+      <div class="container hero-split">
+        <div>
+          <span class="hero-eyebrow">14 家机场公开资费矩阵 · 100 篇选型文章 · 30 篇教程</span>
+          <h1>2026 机场推荐与梯子 VPN 节点实用评估指南</h1>
+          <p class="hero-lead">
+            面向搜索<strong>机场推荐</strong>、<strong>性价比机场</strong>与 <strong>VPN 推荐</strong>的中文用户，一毛机场直接拆解 14 家服务的起步价格、月度流量、每 GB 成本、协议支持及区域节点延迟参考，省去在营销话术里翻找参数的时间。
+          </p>
+          <div class="hero-links">
+            <a class="btn btn-primary" href="${rel(homeDepth, "compare/index.html")}">打开横向对比工具</a>
+            <a class="btn btn-secondary" href="${rel(homeDepth, "ranking/value/index.html")}">查看性价比排行榜</a>
+            <a class="btn btn-secondary" href="${rel(homeDepth, "guides/index.html")}">30 篇客户端教程</a>
+          </div>
+          <p class="hero-note">透明原则：价格与测速参考均标明出处，本地跨运营商实际复测状态统一标示“尚未核实”。</p>
         </div>
-        <p class="hero-note">透明声明：全站 14 个品牌的价格、流量与线路架构均已对齐来源目录（${LAST_UPDATED}）；本地宽带晚高峰测速与实时流媒体/AI 通过率暂未在本站独立实测，页面中统一标明“尚未核实”。</p>
+
+        <aside class="quick-picker-panel" aria-label="10 秒按预算速选">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+            <strong style="font-size:0.96rem;">按预算 10 秒速选参考</strong>
+            <a href="${rel(homeDepth, "recommend/index.html")}" style="font-size:0.82rem;">全部 6 类场景 →</a>
+          </div>
+          <div class="quick-picker-tabs">
+            <button type="button" class="btn btn-primary btn-sm" data-quick-tab="budget">低预算 ≤¥16</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-quick-tab="dedicated">IEPL/IPLC 专线</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-quick-tab="balanced">¥20+ 均衡大流量</button>
+          </div>
+          ${renderQuickGroup("budget", quickBudget, true)}
+          ${renderQuickGroup("dedicated", quickDedicated, false)}
+          ${renderQuickGroup("balanced", quickBalanced, false)}
+        </aside>
       </div>
     </section>
 
-    <!-- Section 3: 快速答案 -->
+    <!-- Section 3: 快速答案（4 栏数字条，告别大块卡片堆砌） -->
     <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>快速答案：选机场与 VPN 的 4 个核心结论</h2>
-            <p class="section-desc">不用翻几十篇长文，先掌握下面 4 条可落地的判断标准。</p>
+            <h2>快速答案：选机场与 VPN 的 4 条硬规则</h2>
+            <p class="section-desc">先对照这四条核心原则筛一遍，能避开 90% 的年付和虚标坑。</p>
           </div>
-          <a href="${rel(homeDepth, "blog/how-to-choose-airport/index.html")}">阅读完整选购标准 →</a>
+          <a href="${rel(homeDepth, "blog/how-to-choose-airport/index.html")}">完整选购 7 项标准 →</a>
         </div>
-        <div class="grid grid-2">
-          <div class="card">
-            <h3>1. 新手应该如何选择？</h3>
-            <p>优先确认常用设备（Windows / macOS / iOS / Android）和每月流量需求，首次购买建议只选<strong>标准月付档</strong>（如 ¥4.9–¥20 区间），避免上来绑定长期年付。</p>
+        <div class="strip-grid">
+          <div class="strip-item">
+            <span class="strip-num">01 / 起步周期</span>
+            <h3>新手先选标准月付</h3>
+            <p style="font-size:0.9rem;margin:0;">优先用 ¥4.9–¥20 标准月付在自家宽带跑通晚高峰，拒绝一上来绑定超长年付。</p>
           </div>
-          <div class="card">
-            <h3>2. 哪些因素最值得关注？</h3>
-            <p>重点核查四项指标：<strong>线路类型</strong>（IEPL/IPLC 专线 vs 公网中转）、<strong>协议兼容性</strong>（VLESS / Trojan / Hysteria2 / Shadowsocks）、<strong>设备并发数</strong>与<strong>单 GB 成本</strong>。</p>
+          <div class="strip-item">
+            <span class="strip-num">02 / 核心指标</span>
+            <h3>盯紧线路与现代协议</h3>
+            <p style="font-size:0.9rem;margin:0;">重点核查 IEPL/IPLC 专线还是公网中转，以及是否支持 VLESS、Trojan、Hysteria2。</p>
           </div>
-          <div class="card">
-            <h3>3. 如何判断套餐是否划算？</h3>
-            <p>看懂真实单 GB 成本：<code>实际单价 = 套餐价格 ÷ (标称流量 ÷ 节点倍率)</code>。注意区分标准月付、“年付折算月均”（如飞猫云 ¥7/月、Firefly ¥8/月）以及不限时流量包（如飞V ¥29/200GB）。</p>
+          <div class="strip-item">
+            <span class="strip-num">03 / 真实单价</span>
+            <h3>看清倍率与年付折算</h3>
+            <p style="font-size:0.9rem;margin:0;">区分标准月付、年付折算（如 ¥7/月）与不限时包，按 <code>价格 ÷ 有效流量</code> 核算。</p>
           </div>
-          <div class="card">
-            <h3>4. 购买前应该检查什么？</h3>
-            <p>确认是否提供适用于你设备的 Clash / v2rayNG / Shadowrocket 订阅地址、是否限制同时在线设备数量、是否有可用优惠码，并提前查看<a href="${rel(homeDepth, "blog/before-buying-checklist/index.html")}">购前 8 项必查清单</a>。</p>
+          <div class="strip-item">
+            <span class="strip-num">04 / 购前核查</span>
+            <h3>设备并发与客户端兼容</h3>
+            <p style="font-size:0.9rem;margin:0;">核对 3–8 台并发上限与 Clash/Shadowrocket 订阅，详情见<a href="${rel(homeDepth, "blog/before-buying-checklist/index.html")}">购前必查清单</a>。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: 精选推荐 -->
+    <!-- Section 4: 精选推荐（水平紧凑对比条，非重复大卡片） -->
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>精选推荐机场（14 家完整收录）</h2>
-            <p class="section-desc">数据统一读取自结构化数据库，列出每家起步价格、月流量、优缺点与直达入口。</p>
+            <h2>精选推荐机场（多价位代表档案）</h2>
+            <p class="section-desc">从极低门槛到纯专线并发各选代表，完整 14 家请查看<a href="${rel(homeDepth, "airport/index.html")}">品牌资料库</a>。</p>
           </div>
-          <a href="${rel(homeDepth, "airport/index.html")}">查看全部 14 家品牌档案 →</a>
+          <a href="${rel(homeDepth, "airport/index.html")}">全部 14 家档案 →</a>
         </div>
-        <div class="grid grid-3">
-          ${AIRPORTS.slice(0, 6).map((a) => renderAirportCard(a, homeDepth)).join("\n          ")}
-        </div>
-        <div style="text-align:center;margin-top:1.5rem;">
-          <a class="btn btn-secondary" href="${rel(homeDepth, "airport/index.html")}">浏览全部 14 家机场详情与直达链接 →</a>
+        <div class="spotlight-grid">
+          ${[AIRPORTS[0], AIRPORTS[8], AIRPORTS[2], AIRPORTS[9], AIRPORTS[5], AIRPORTS[3]]
+            .map((a) => renderSpotlightRow(a, homeDepth))
+            .join("\n          ")}
         </div>
       </div>
     </section>
 
-    <!-- Section 5: 综合排行榜 -->
+    <!-- Section 5: 综合排行榜（可即时筛选的数据矩阵） -->
     <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>综合排行榜（14 家价格与流量一览）</h2>
-            <p class="section-desc">依据线路架构、月付门槛、流量配额与协议支持度整理，不掺杂虚构测速跑分。</p>
+            <h2>14 家机场综合参数排行榜</h2>
+            <p class="section-desc">所有行单 GB 核算与当行起步价格/流量严格对应；点击标签可按条件即时筛选。</p>
           </div>
-          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-            <a href="${rel(homeDepth, "ranking/overall/index.html")}">综合榜</a>
-            <a href="${rel(homeDepth, "ranking/value/index.html")}">性价比榜</a>
-            <a href="${rel(homeDepth, "ranking/budget/index.html")}">低预算榜</a>
-            <a href="${rel(homeDepth, "ranking/stable/index.html")}">稳定性榜</a>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" data-rank-filter="all">全部 14 家</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-rank-filter="budget">≤ ¥20 低预算</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-rank-filter="dedicated">IEPL/IPLC 专线</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-rank-filter="modern">VLESS / Hysteria2</button>
           </div>
         </div>
         <div class="table-wrap">
@@ -247,14 +326,14 @@ export function buildCorePages(): BuiltPage[] {
                 <th>操作入口</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="home-ranking-body">
               ${AIRPORTS.map((a, idx) => {
                 const perGb = getStarterPerGb(a);
                 const perGbStr = perGb !== null ? `¥${perGb.toFixed(3)}/GB` : "尚未核实";
                 const affLink = a.affiliateUrl
                   ? `<a href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span>`
                   : "";
-                return `<tr>
+                return `<tr data-tags="${getRowFilterTags(a)}">
                 <td class="td-nowrap"><strong>#${idx + 1}</strong></td>
                 <td class="td-nowrap"><a href="${rel(homeDepth, `airport/${a.slug}/index.html`)}"><strong>${escapeHtml(a.name)}</strong></a></td>
                 <td class="td-nowrap">${formatPriceCellHtml(a)}</td>
@@ -268,202 +347,179 @@ export function buildCorePages(): BuiltPage[] {
             </tbody>
           </table>
         </div>
+        <div style="margin-top:0.9rem;display:flex;gap:1rem;flex-wrap:wrap;font-size:0.9rem;">
+          <a href="${rel(homeDepth, "ranking/overall/index.html")}">综合排行榜 →</a>
+          <a href="${rel(homeDepth, "ranking/value/index.html")}">性价比排行榜 →</a>
+          <a href="${rel(homeDepth, "ranking/budget/index.html")}">低预算排行榜 →</a>
+          <a href="${rel(homeDepth, "ranking/stable/index.html")}">稳定性排行榜 →</a>
+        </div>
       </div>
     </section>
 
-    <!-- Section 6: 按需求选择 -->
+    <!-- Section 6: 按需求选择（6 格 Bento 导航条） -->
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>按使用需求选择专题</h2>
-            <p class="section-desc">不同场景对线路、价格和出口 IP 的要求差异很大，对号入座可避免买错套餐。</p>
+            <h2>按使用场景筛选专题</h2>
+            <p class="section-desc">按预算、线路与特定应用一键进入对应专题筛选。</p>
           </div>
         </div>
-        <div class="grid grid-3">
-          <a class="card" href="${rel(homeDepth, "recommend/budget/index.html")}">
+        <div class="bento-6">
+          <a class="bento-tile" href="${rel(homeDepth, "recommend/budget/index.html")}">
             <span class="tag tag-blue">低预算</span>
-            <h3 class="card-title">性价比与低预算方案</h3>
-            <p style="font-size:0.9rem;margin:0;">覆盖 ¥4.9–¥20 起步入门机场、不限时流量包与单 GB 成本核算。</p>
+            <strong>性价比方案</strong>
+            <small style="color:#64748b;">¥4.9–¥20 档位</small>
           </a>
-          <a class="card" href="${rel(homeDepth, "recommend/premium/index.html")}">
+          <a class="bento-tile" href="${rel(homeDepth, "recommend/premium/index.html")}">
             <span class="tag tag-blue">高端专线</span>
-            <h3 class="card-title">IEPL/IPLC 专线方案</h3>
-            <p style="font-size:0.9rem;margin:0;">聚焦隐形人、闪跃、灵猫、跨界、浪网等纯专线或高并发方案。</p>
+            <strong>IEPL / IPLC</strong>
+            <small style="color:#64748b;">低丢包多并发</small>
           </a>
-          <a class="card" href="${rel(homeDepth, "recommend/beginner/index.html")}">
+          <a class="bento-tile" href="${rel(homeDepth, "recommend/beginner/index.html")}">
             <span class="tag tag-blue">新手入门</span>
-            <h3 class="card-title">新手零基础入门路径</h3>
-            <p style="font-size:0.9rem;margin:0;">从低试错月付方案到 Clash Verge Rev / Shadowrocket 一键导入。</p>
+            <strong>零基础上手</strong>
+            <small style="color:#64748b;">低门槛好配置</small>
           </a>
-          <a class="card" href="${rel(homeDepth, "recommend/stable/index.html")}">
+          <a class="bento-tile" href="${rel(homeDepth, "recommend/stable/index.html")}">
             <span class="tag tag-blue">稳定优先</span>
-            <h3 class="card-title">稳定性与专线冗余</h3>
-            <p style="font-size:0.9rem;margin:0;">整理全专线架构、Hysteria2/VLESS 抗干扰特性与备选排查思路。</p>
+            <strong>协议与容灾</strong>
+            <small style="color:#64748b;">抗干扰多协议</small>
           </a>
-          <a class="card" href="${rel(homeDepth, "recommend/ai/index.html")}">
+          <a class="bento-tile" href="${rel(homeDepth, "recommend/ai/index.html")}">
             <span class="tag tag-blue">AI 服务</span>
-            <h3 class="card-title">AI 工具访问合规与风控</h3>
-            <p style="font-size:0.9rem;margin:0;">说明使用 ChatGPT / Claude 等工具时的地区支持与共享 IP 风控要点。</p>
+            <strong>ChatGPT/Claude</strong>
+            <small style="color:#64748b;">地区与防风控</small>
           </a>
-          <a class="card" href="${rel(homeDepth, "recommend/streaming/index.html")}">
+          <a class="bento-tile" href="${rel(homeDepth, "recommend/streaming/index.html")}">
             <span class="tag tag-blue">流媒体</span>
-            <h3 class="card-title">流媒体解锁评估说明</h3>
-            <p style="font-size:0.9rem;margin:0;">对比 150GB–500GB 大流量套餐及流媒体解锁实测注意事项。</p>
+            <strong>大流量影音</strong>
+            <small style="color:#64748b;">150–500GB 档</small>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Section 7: 机场比较 -->
+    <!-- Section 7: 机场比较（深色视觉焦点条） -->
     <section class="section">
       <div class="container">
-        <div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;background:var(--bg-accent-soft);border-color:var(--brand-light);">
-          <div style="max-width:720px;">
-            <span class="tag tag-blue" style="margin-bottom:0.5rem;">交互工具</span>
-            <h2 style="margin-bottom:0.4rem;">机场横向对比工具（支持 14 家任选 2–4 家）</h2>
-            <p style="margin:0;">在同一表格内并排对照微风网络、暮光网络、飞猫云、无忧、灵猫、闪跃、隐形人等 14 家机场的价格、流量、每 GB 成本、协议、设备数与直达入口。</p>
-          </div>
-          <a class="btn btn-primary" href="${rel(homeDepth, "compare/index.html")}">立即开始横向对比</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 8: 最新深度评测 -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
+        <div class="dark-banner">
           <div>
-            <h2>最新深度评测</h2>
-            <p class="section-desc">每篇评测均遵循 17 项固定框架，严格区分公开参数与未本地实测项。</p>
+            <span class="tag" style="background:#1e293b;color:#5eead4;border-color:#334155;margin-bottom:0.5rem;">交互对比矩阵</span>
+            <h2>拿不准买哪家？同屏对比 2–4 家机场全参数</h2>
+            <p>支持从 14 家收录品牌中任选 2–4 家，直观对照月付/年付成本、每 GB 单价、协议、设备并发及优缺点。</p>
           </div>
-          <a href="${rel(homeDepth, "review/index.html")}">全部 14 篇评测 →</a>
-        </div>
-        <div class="grid grid-3">
-          ${AIRPORTS.slice(0, 3)
-            .map(
-              (a) => `<article class="card">
-            <span class="tag">独立评测 · ${escapeHtml(a.lastVerified || LAST_UPDATED)}</span>
-            <h3 class="card-title"><a href="${rel(homeDepth, `review/${a.slug}/index.html`)}">${escapeHtml(a.name)} 深度评测</a></h3>
-            <p style="font-size:0.9rem;margin:0;">${escapeHtml(a.lineType)} · 起步 ${escapeHtml(formatPriceLabel(a))} · ${escapeHtml(formatQuotaSummary(a))}。</p>
-            <a href="${rel(homeDepth, `review/${a.slug}/index.html`)}">阅读评测报告 →</a>
-          </article>`
-            )
-            .join("\n          ")}
+          <a class="btn btn-primary" href="${rel(homeDepth, "compare/index.html")}">进入横向对比工具 →</a>
         </div>
       </div>
     </section>
 
-    <!-- Section 9: 教程中心 -->
+    <!-- Section 8–11: 杂志双栏信息流（深度评测 + 文章 + 教程 + 百科，告别重复卡片墙） -->
+    <section class="section section-alt">
+      <div class="container magazine-split">
+        <div>
+          <div class="section-header" style="margin-bottom:0.85rem;">
+            <div>
+              <h2>深度评测与精选攻略</h2>
+              <p class="section-desc">收录 14 篇品牌深度评测与 100 篇原创指南文章。</p>
+            </div>
+            <div style="display:flex;gap:0.75rem;">
+              <a href="${rel(homeDepth, "review/index.html")}">14 篇评测 →</a>
+              <a href="${rel(homeDepth, "blog/index.html")}">100 篇文章 →</a>
+            </div>
+          </div>
+
+          <div class="feed-list" style="margin-bottom:1.25rem;">
+            ${AIRPORTS.slice(0, 3)
+              .map(
+                (a) => `<div class="feed-item">
+              <div>
+                <a class="feed-item-title" href="${rel(homeDepth, `review/${a.slug}/index.html`)}">${escapeHtml(a.name)} 深度评测与节点测速参考</a>
+                <p class="feed-item-desc">${escapeHtml(a.lineType)} · ${escapeHtml(formatPriceLabel(a))} · ${escapeHtml(formatQuotaSummary(a))}</p>
+              </div>
+              <span class="tag tag-blue">评测</span>
+            </div>`
+              )
+              .join("\n            ")}
+          </div>
+
+          <div class="feed-list">
+            <div class="feed-item">
+              <div>
+                <a class="feed-item-title" href="${rel(homeDepth, "blog/how-to-choose-airport/index.html")}">机场怎么选：新手选购机场与梯子的 7 个核查标准</a>
+                <p class="feed-item-desc">从计费周期、协议兼容、并发限制到退款规则，建立个人筛选基准。</p>
+              </div>
+              <span class="tag">选型避坑</span>
+            </div>
+            <div class="feed-item">
+              <div>
+                <a class="feed-item-title" href="${rel(homeDepth, "blog/vpn-vs-airport/index.html")}">VPN 与机场节点的本质区别：协议、路线与选型对比</a>
+                <p class="feed-item-desc">拆解应用层分流代理与系统级加密隧道在日常场景下的适用边界。</p>
+              </div>
+              <span class="tag">线路原理</span>
+            </div>
+            <div class="feed-item">
+              <div>
+                <a class="feed-item-title" href="${rel(homeDepth, "blog/cost-per-gb-guide/index.html")}">性价比机场怎么算：流量倍率、月付与年付避坑指南</a>
+                <p class="feed-item-desc">公式拆解真实每 GB 支出，避免被低价年付或高倍率节点误导。</p>
+              </div>
+              <span class="tag">成本核算</span>
+            </div>
+            <div class="feed-item">
+              <div>
+                <a class="feed-item-title" href="${rel(homeDepth, "blog/iepl-iplc-vs-direct/index.html")}">机场节点线路解析：直连、BGP 中转与 IEPL/IPLC 专线差异</a>
+                <p class="feed-item-desc">理解不同跨境路由在晚高峰丢包与成本上的真实差异。</p>
+              </div>
+              <span class="tag">线路基础</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sidebar-box" style="margin-bottom:1.15rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+              <h3 style="margin:0;border:none;padding:0;">客户端教程中心（30 篇）</h3>
+              <a href="${rel(homeDepth, "guides/index.html")}" style="font-size:0.84rem;">全部 →</a>
+            </div>
+            <ul class="sidebar-list">
+              <li><a href="${rel(homeDepth, "guides/windows/index.html")}">Windows：Clash Verge Rev 安装与配置</a></li>
+              <li><a href="${rel(homeDepth, "guides/windows-flclash/index.html")}">Windows：FlClash 与 WebDAV 同步</a></li>
+              <li><a href="${rel(homeDepth, "guides/android/index.html")}">Android：v2rayNG 导入订阅与分流</a></li>
+              <li><a href="${rel(homeDepth, "guides/ios/index.html")}">iOS：Shadowrocket 小火箭配置教程</a></li>
+              <li><a href="${rel(homeDepth, "guides/macos/index.html")}">macOS：客户端权限与 TUN 模式设置</a></li>
+              <li><a href="${rel(homeDepth, "guides/openwrt-openclash/index.html")}">软路由：OpenWrt OpenClash 指南</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+              <h3 style="margin:0;border:none;padding:0;">知识百科术语速查</h3>
+              <a href="${rel(homeDepth, "glossary/index.html")}" style="font-size:0.84rem;">全部 →</a>
+            </div>
+            <ul class="sidebar-list">
+              <li><a href="${rel(homeDepth, "glossary/iepl-iplc/index.html")}">IEPL 与 IPLC 跨境专线定义</a></li>
+              <li><a href="${rel(homeDepth, "glossary/traffic-multiplier/index.html")}">节点倍率（0.5x / 1x / 3x）计费规则</a></li>
+              <li><a href="${rel(homeDepth, "glossary/vless-trojan-hysteria2/index.html")}">VLESS、Trojan 与 Hysteria2 区别</a></li>
+              <li><a href="${rel(homeDepth, "glossary/clash-subscription/index.html")}">订阅链接与 Clash 规则分流原理</a></li>
+              <li><a href="${rel(homeDepth, "glossary/tun-mode-dns-leak/index.html")}">TUN 虚拟网卡与 DNS 泄露防护</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 12: FAQ（双栏分列） -->
     <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>全平台客户端使用教程中心</h2>
-            <p class="section-desc">收录 30 篇实操教程，覆盖 Windows、Android、iOS、macOS、Linux、软路由与排障指南。</p>
-          </div>
-          <a href="${rel(homeDepth, "guides/index.html")}">查看全部 30 篇教程 →</a>
-        </div>
-        <div class="grid grid-4">
-          <a class="card" href="${rel(homeDepth, "guides/windows/index.html")}">
-            <span class="tag tag-blue">Windows</span>
-            <h3 class="card-title">Clash Verge Rev 教程</h3>
-            <p style="font-size:0.88rem;margin:0;">安装验证、导入订阅链接、规则分流与系统代理切换。</p>
-          </a>
-          <a class="card" href="${rel(homeDepth, "guides/android/index.html")}">
-            <span class="tag tag-blue">Android</span>
-            <h3 class="card-title">v2rayNG 配置指南</h3>
-            <p style="font-size:0.88rem;margin:0;">订阅更新、路由模式设置与电池后台保活说明。</p>
-          </a>
-          <a class="card" href="${rel(homeDepth, "guides/ios/index.html")}">
-            <span class="tag tag-blue">iOS</span>
-            <h3 class="card-title">Shadowrocket 小火箭教程</h3>
-            <p style="font-size:0.88rem;margin:0;">App Store 购买注意、导入订阅与按规则分流设置。</p>
-          </a>
-          <a class="card" href="${rel(homeDepth, "guides/macos/index.html")}">
-            <span class="tag tag-blue">macOS</span>
-            <h3 class="card-title">macOS 客户端设置</h3>
-            <p style="font-size:0.88rem;margin:0;">系统代理、TUN 虚拟网卡权限与终端环境变量配置。</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 10: 知识百科 -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>知识百科：看懂机场与 VPN 常见术语</h2>
-            <p class="section-desc">理解底层协议、专线架构与计费倍率，再也不会被营销术语绕晕。</p>
-          </div>
-          <a href="${rel(homeDepth, "glossary/index.html")}">进入知识百科 →</a>
-        </div>
-        <div class="grid grid-3">
-          <a class="card" href="${rel(homeDepth, "glossary/iepl-iplc/index.html")}">
-            <h3 class="card-title">IEPL 与 IPLC 专线解析</h3>
-            <p style="font-size:0.88rem;margin:0;">弄清跨境内网专线、BGP 中转与普通直连在路由路径上的差异。</p>
-          </a>
-          <a class="card" href="${rel(homeDepth, "glossary/traffic-multiplier/index.html")}">
-            <h3 class="card-title">节点倍率与流量计算</h3>
-            <p style="font-size:0.88rem;margin:0;">0.5x、1x 与 3x 倍率如何影响套餐的实际可用流量。</p>
-          </a>
-          <a class="card" href="${rel(homeDepth, "glossary/vless-trojan-hysteria2/index.html")}">
-            <h3 class="card-title">VLESS、Trojan 与 Hysteria2</h3>
-            <p style="font-size:0.88rem;margin:0;">主流代理传输协议的特点、抗干扰能力与客户端支持对比。</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 11: 最新文章 -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>最新选购指南与深度文章</h2>
-            <p class="section-desc">全站共收录 100 篇原创干货文章，涵盖选型避坑、线路原理、AI/流媒体场景及品牌横评。</p>
-          </div>
-          <a href="${rel(homeDepth, "blog/index.html")}">浏览全部 100 篇文章 →</a>
-        </div>
-        <div class="grid grid-2">
-          <article class="card">
-            <span class="tag">选型指南 · ${LAST_UPDATED}</span>
-            <h3 class="card-title"><a href="${rel(homeDepth, "blog/how-to-choose-airport/index.html")}">机场怎么选：新手选购机场与梯子的 7 个核查标准</a></h3>
-            <p style="font-size:0.9rem;margin:0;">从协议栈、套餐周期、设备限制到透明度，系统建立个人筛选清单。</p>
-          </article>
-          <article class="card">
-            <span class="tag">架构对比 · ${LAST_UPDATED}</span>
-            <h3 class="card-title"><a href="${rel(homeDepth, "blog/vpn-vs-airport/index.html")}">VPN 与机场节点的本质区别：协议、路线与选型对比</a></h3>
-            <p style="font-size:0.9rem;margin:0;">分析传统商业 VPN 与订阅制代理机场在适用场景上的差异。</p>
-          </article>
-          <article class="card">
-            <span class="tag">成本核算 · ${LAST_UPDATED}</span>
-            <h3 class="card-title"><a href="${rel(homeDepth, "blog/cost-per-gb-guide/index.html")}">性价比机场怎么算：流量倍率、月付与年付避坑指南</a></h3>
-            <p style="font-size:0.9rem;margin:0;">拆解常见价格误区，教你计算真实单 GB 支出并避开超长周期绑定风险。</p>
-          </article>
-          <article class="card">
-            <span class="tag">线路基础 · ${LAST_UPDATED}</span>
-            <h3 class="card-title"><a href="${rel(homeDepth, "blog/iepl-iplc-vs-direct/index.html")}">机场节点线路解析：直连、BGP 中转与 IEPL/IPLC 专线差异</a></h3>
-            <p style="font-size:0.9rem;margin:0;">通俗说明不同线路形态的稳定性特征与合理成本区间。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 12: FAQ -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>常见问题 FAQ</h2>
-            <p class="section-desc">针对机场推荐、VPN 节点与套餐选择的常见疑问解答。</p>
-          </div>
+      <div class="container faq-split">
+        <div>
+          <h2>常见问题 FAQ</h2>
+          <p class="section-desc">购买机场、配置客户端与核对测速参考前的高频疑问汇总。</p>
+          <p style="margin-top:0.85rem;font-size:0.9rem;">更多细节可查阅<a href="${rel(homeDepth, "editorial-policy/index.html")}">编辑政策与评分标准</a>。</p>
         </div>
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>机场推荐和传统 VPN 推荐有什么本质区别？</summary>
-            <p style="margin:0;">代理机场（如本站收录的 14 个品牌）下发 Shadowsocks、VLESS、Trojan 或 Hysteria2 节点订阅，配合 Clash Verge Rev、v2rayNG 或 Shadowrocket 按规则分流，通常按月流量配额计费；传统 VPN 多以 WireGuard/OpenVPN 官方客户端接管全局流量。</p>
+            <p style="margin:0;">代理机场下发 Shadowsocks、VLESS、Trojan 或 Hysteria2 节点订阅，配合 Clash Verge Rev、v2rayNG 或 Shadowrocket 按规则分流，通常按月流量配额计费；传统 VPN 多以 WireGuard/OpenVPN 官方客户端接管全局流量。</p>
           </details>
           <details class="faq-item">
             <summary>性价比机场怎么判断才不容易踩坑？</summary>
@@ -471,7 +527,7 @@ export function buildCorePages(): BuiltPage[] {
           </details>
           <details class="faq-item">
             <summary>为什么本站单独标注“尚未核实”项目？</summary>
-            <p style="margin:0;">遵循本站<a href="${rel(homeDepth, "editorial-policy/index.html")}">编辑政策</a>，14 个品牌的套餐价格与流量均对照参考来源完成核对，但本地宽带晚高峰速度、实时流媒体及 AI 解锁能力尚未经过本站统一测速抽检，因此一律标明“尚未核实”。</p>
+            <p style="margin:0;">遵循本站<a href="${rel(homeDepth, "editorial-policy/index.html")}">编辑政策</a>，14 个品牌的套餐价格与流量均对照参考来源完成核对，但本地宽带晚高峰独立复测尚未在本站完成，因此一律诚实标明边界。</p>
           </details>
           <details class="faq-item">
             <summary>新手第一次选梯子或 VPN 建议按什么顺序操作？</summary>
@@ -495,7 +551,7 @@ export function buildCorePages(): BuiltPage[] {
       checklist: [
         "区分标准月付（如飞V ¥4.9/月、微风网络 ¥8/月）与年付折算月均价（如飞猫云年付折算 ¥7/月、萤火虫年付折算 ¥8/月）。",
         "如果使用频率极低，可考虑飞V 的 ¥29/200GB 不限时流量包作为备用通道。",
-        "核对每 GB 真实单价，低价档普遍在 ¥0.04–¥0.17/GB 之间。"
+        "核对每 GB 真实单价，低价档普遍在 ¥0.040–¥0.170/GB 之间。"
       ]
     },
     {
@@ -537,7 +593,7 @@ export function buildCorePages(): BuiltPage[] {
       checklist: [
         "核查服务是否同时支持多协议备份（例如 Shadowsocks + Trojan + Hysteria2 或 VLESS）。",
         "工作流较重时建议主备双机场搭配（主力专线 + 飞V 等低价不限时包作应急备用）。",
-        "本地宽带差异显著，所有品牌本地实测速率均标为“尚未核实”，建议月付实测确认。"
+        "本地宽带差异显著，建议先按月付费在常用网络下实测确认。"
       ]
     },
     {
@@ -576,8 +632,7 @@ export function buildCorePages(): BuiltPage[] {
       outputPath: "recommend/index.html",
       canonicalPath: "/recommend/",
       title: "梯子推荐与机场分类选购指南 - 按预算与场景筛选 14 家机场 | 一毛机场",
-      description:
-        "按低预算、高端专线、新手入门、稳定优先、AI 服务与流媒体六大场景分类整理 14 家机场推荐与选购核查建议。",
+      description: "按低预算、高端专线、新手入门、稳定优先、AI 服务与流媒体六大场景分类整理 14 家机场推荐与选购核查建议。",
       h1: "梯子推荐：按预算与使用场景选择合适方案",
       navKey: "recommend",
       breadcrumbs: [
@@ -641,9 +696,9 @@ export function buildCorePages(): BuiltPage[] {
         </div>
 
         <h2 style="margin-top:2rem;">符合本场景的机场参考（${displayAirports.length} 家）</h2>
-        <p class="section-desc" style="margin-bottom:1.25rem;">以下条目均包含公开套餐价格、起步流量与直达官网入口；本地实测速率与解锁状态标为“尚未核实”。</p>
-        <div class="grid grid-3">
-          ${displayAirports.map((a) => renderAirportCard(a, d)).join("\n          ")}
+        <p class="section-desc" style="margin-bottom:1.25rem;">以下条目均包含公开套餐价格、起步流量与直达官网入口。</p>
+        <div class="spotlight-grid">
+          ${displayAirports.map((a) => renderSpotlightRow(a, d)).join("\n          ")}
         </div>
 
         <div class="card-muted" style="margin-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
@@ -748,10 +803,10 @@ export function buildCorePages(): BuiltPage[] {
     {
       slug: "value",
       title: "性价比机场排行榜 - 每 GB 单价自动折算排名 | 一毛机场",
-      desc: "按每 GB 单价公式排序 14 家机场：微风网络 ¥0.040/GB、飞猫云 ¥0.046/GB、飞V ¥0.049/GB，严格区分月付、年付折算与不限时包。",
+      desc: "按每 GB 单价公式排序 14 家机场：微风网络 ¥0.036–¥0.040/GB、飞猫云 ¥0.046/GB、飞V ¥0.049/GB，严格区分月付、年付折算与不限时包。",
       h1: "性价比排行榜：按每 GB 成本核算排序",
       quickConclusion:
-        "按公开套餐单 GB 成本核算，微风网络 Breezenet（¥8/200GB，¥0.040/GB）、飞猫云（畅享月付 ¥16/350GB，¥0.046/GB；年付折算 ¥7/月 150GB）与飞V（¥4.9/100GB，¥0.049/GB）处于性价比第一梯队。",
+        "按公开套餐单 GB 成本核算，微风网络 Breezenet（入门 ¥0.040/GB，进阶 ¥0.036/GB）、飞猫云（畅享月付 ¥16/350GB，¥0.046/GB）与飞V（¥4.9/100GB，¥0.049/GB）处于性价比第一梯队。",
       basis: [
         "计算公式：每 GB 单价 = 套餐价格 ÷ (标称可用流量 ÷ 节点倍率)",
         "飞猫云 ¥7/月与萤火虫 ¥8/月为年付折算价，列表中已按年付计算并与标准月付明确区分",
@@ -834,12 +889,33 @@ export function buildCorePages(): BuiltPage[] {
           <p style="margin:0;">${escapeHtml(r.quickConclusion)}</p>
         </div>
 
+        <h2>前三名速览（Top 3）</h2>
+        <div class="podium-grid">
+          ${r.items
+            .slice(0, 3)
+            .map(
+              (a, idx) => `<article class="podium-card">
+            <div class="card-meta">
+              <span class="tag tag-blue">#${idx + 1}</span>
+              <span class="tag">${escapeHtml(a.lineType)}</span>
+            </div>
+            <h3 class="card-title"><a href="${rel(d, `airport/${a.slug}/index.html`)}">${escapeHtml(a.name)}</a></h3>
+            <p style="font-size:0.88rem;margin:0;">${escapeHtml(formatPriceLabel(a))} · ${escapeHtml(formatQuotaSummary(a))}</p>
+            <div style="display:flex;gap:0.45rem;margin-top:auto;padding-top:0.35rem;">
+              ${a.affiliateUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>` : ""}
+              <a class="btn btn-secondary btn-sm" href="${rel(d, `review/${a.slug}/index.html`)}">深度评测</a>
+            </div>
+          </article>`
+            )
+            .join("\n          ")}
+        </div>
+
         <h2>排名依据与规则说明</h2>
         <ul>
           ${r.basis.map((b) => `<li>${escapeHtml(b)}</li>`).join("\n          ")}
         </ul>
 
-        <h2 style="margin-top:1.75rem;">比较表格</h2>
+        <h2 style="margin-top:1.75rem;">完整比较表格</h2>
         <div class="table-wrap" style="margin-bottom:2rem;">
           <table>
             <thead>
@@ -884,21 +960,20 @@ export function buildCorePages(): BuiltPage[] {
           </table>
         </div>
 
-        <h2>各品牌简介与适合人群</h2>
-        <div class="grid grid-2">
+        <h2>各品牌适合人群与资料来源</h2>
+        <div class="feed-list">
           ${r.items
             .map(
-              (a, idx) => `<article class="card">
-            <h3 class="card-title">#${idx + 1} ${escapeHtml(a.name)}</h3>
-            <p style="font-size:0.92rem;margin:0;">${escapeHtml(a.description)}</p>
-            <p style="font-size:0.9rem;margin:0;"><strong>适合人群：</strong>${escapeHtml(a.suitableFor.join("；"))}</p>
-            <p style="font-size:0.86rem;color:#64748b;margin:0;"><strong>资料来源：</strong>${escapeHtml(a.sources.join(" , "))}</p>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;">
-              ${a.affiliateUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>` : ""}
-              <a class="btn btn-secondary btn-sm" href="${rel(d, `review/${a.slug}/index.html`)}">深度评测</a>
-              <a class="btn btn-secondary btn-sm" href="${rel(d, `airport/${a.slug}/index.html`)}">资料页</a>
+              (a, idx) => `<div class="feed-item">
+            <div>
+              <a class="feed-item-title" href="${rel(d, `review/${a.slug}/index.html`)}">#${idx + 1} ${escapeHtml(a.name)} — ${escapeHtml(a.suitableFor.join("；"))}</a>
+              <p class="feed-item-desc">${escapeHtml(a.description)}（来源：${escapeHtml(a.sources.join(" , "))}）</p>
             </div>
-          </article>`
+            <div style="display:flex;gap:0.4rem;flex-shrink:0;">
+              ${a.affiliateUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达</a>` : ""}
+              <a class="btn btn-secondary btn-sm" href="${rel(d, `airport/${a.slug}/index.html`)}">资料</a>
+            </div>
+          </div>`
             )
             .join("\n          ")}
         </div>
@@ -959,7 +1034,7 @@ export function buildCorePages(): BuiltPage[] {
             </div>
           </div>
         </div>
-        <p style="font-size:0.88rem;color:#64748b;margin-top:1rem;">提示：移动端支持左右滑动表格。如需查看单品牌详细套餐表与优缺点分析，请访问<a href="${rel(cmpDepth, "review/index.html")}">独立评测栏目</a>。</p>
+        <p style="font-size:0.88rem;color:#64748b;margin-top:1rem;">提示：移动端支持左右滑动表格。如需查看单品牌详细套餐表与测速参考，请访问<a href="${rel(cmpDepth, "review/index.html")}">独立评测栏目</a>。</p>
       </div>
     </section>`
   });
@@ -976,7 +1051,7 @@ export function buildCorePages(): BuiltPage[] {
         <h2>我们解决什么问题</h2>
         <p>用户在搜索“机场推荐”、“性价比机场”或“VPN 推荐”时，经常遇到虚构测速排行、隐瞒高倍率计费与年付折算套路等问题。本站希望用结构化参数表和透明核算公式，降低信息不对称。</p>
         <h2>真实性原则</h2>
-        <p>本站收录的 14 个机场品牌价格与流量参数均采集整理自指定来源目录并标明来源与核对日期；对于未在本站开展实地测试的本地晚高峰速率、AI 及流媒体实时命中率，一律如实标注“尚未核实”。</p>`
+        <p>本站收录的 14 个机场品牌价格、流量与节点测速参考均标明出处与核对日期；对于未在本站开展实地复测的指标，一律如实说明核验边界。</p>`
     },
     {
       slug: "contact",
@@ -1000,12 +1075,12 @@ export function buildCorePages(): BuiltPage[] {
       html: `
         <h2>1. 内容来源分类</h2>
         <ul>
-          <li><strong>公开整理资料</strong>：品牌起步价格、流量配额、协议与优惠码整理自指定来源（<code>jiediantuijian.shop</code>）公开页面及服务商条目。</li>
+          <li><strong>公开整理资料</strong>：品牌起步价格、流量配额、协议、优惠码与节点采样数据整理自指定来源（<code>jiediantuijian.shop</code>）公开页面。</li>
           <li><strong>编辑计算资料</strong>：每 GB 成本核算、月付与年付折算区分、不限时包剥离规则。</li>
-          <li><strong>未实测项标明</strong>：本地三大运营商实际测速、丢包率及实时解锁情况，未完成独立抽测前一律标为“尚未核实”。</li>
+          <li><strong>未实测项标明</strong>：本地三大运营商独立复测状态一律标明“尚未核实”。</li>
         </ul>
         <h2>2. 排行榜依据</h2>
-        <p>综合榜、性价比榜、低预算榜与稳定性榜均公开展示评判维度，绝不使用未实测的速度数字参与评分。不限时流量包不按月付折算排序。</p>
+        <p>综合榜、性价比榜、低预算榜与稳定性榜均公开展示评判维度，绝不虚构本站实地测速分数。不限时流量包不按月付折算排序。</p>
         <h2>3. 联盟推广链接披露</h2>
         <p>本站部分“直达官网”按钮包含合作推广（Affiliate）推荐链接，通过链接注册或购买不会增加你的消费成本，也不会改变本站对其起步价格、局限性与“尚未核实”项的客观列示。</p>
         <h2>4. 更新机制</h2>

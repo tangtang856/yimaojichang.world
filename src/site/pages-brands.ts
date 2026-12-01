@@ -278,16 +278,20 @@ export function buildBrandPages(): BuiltPage[] {
             <span class="tag tag-warn">本地独立复测：尚未核实</span>
           </div>
           <h1>${escapeHtml(alias)}如何？${escapeHtml(a.name)} 套餐价格、流量与节点测速档案</h1>
-          <p>${escapeHtml(a.description)}</p>
-
-          ${
-            a.affiliateUrl
-              ? `<div style="margin-bottom:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
-            <a class="btn btn-primary" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">前往 ${escapeHtml(a.name)} 官网 / 注册</a>
-            ${a.couponCode ? `<span class="tag tag-ok">参考优惠码：${escapeHtml(a.couponCode)}</span>` : ""}
-          </div>`
-              : ""
-          }
+          <div class="brand-hero-bar">
+            <p style="margin:0 0 0.9rem;">${escapeHtml(a.description)}</p>
+            <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center;">
+              ${a.affiliateUrl ? `<a class="btn btn-primary" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">前往 ${escapeHtml(a.name)} 官网 / 注册</a>` : ""}
+              <a class="btn btn-secondary" href="${rel(d, `review/${a.slug}/index.html`)}">切换至深度评测 →</a>
+              ${a.couponCode ? `<button type="button" class="btn btn-ghost btn-sm" data-copy-coupon="${escapeHtml(a.couponCode)}">复制优惠码：${escapeHtml(a.couponCode)}</button>` : ""}
+            </div>
+            <div class="brand-stat-strip">
+              <div class="brand-stat-box"><small>起步价格</small><strong>${escapeHtml(startingStr)}</strong></div>
+              <div class="brand-stat-box"><small>起步流量</small><strong>${escapeHtml(String(a.baseTrafficGb || "尚未核实"))} GB/月</strong></div>
+              <div class="brand-stat-box"><small>单 GB 核算</small><strong>${escapeHtml(perGbSummary)}</strong></div>
+              <div class="brand-stat-box"><small>设备并发</small><strong>${escapeHtml(a.deviceLimit || "尚未核实")}</strong></div>
+            </div>
+          </div>
 
           <h2>一、核心规格与接入参数</h2>
           <div class="table-wrap" style="margin-bottom:1.5rem;">
@@ -423,19 +427,20 @@ export function buildBrandPages(): BuiltPage[] {
           </div>
           <h1>${escapeHtml(alias)}怎么样？2026 ${escapeHtml(a.name)} 深度评测与节点表现分析</h1>
 
-          <div class="callout">
-            <span class="callout-title">一句话结论</span>
-            <p style="margin:0;">${escapeHtml(oneLineConclusion)}</p>
+          <div class="brand-hero-bar">
+            <p style="margin:0 0 0.9rem;"><strong>核心结论：</strong>${escapeHtml(oneLineConclusion)}</p>
+            <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center;">
+              ${a.affiliateUrl ? `<a class="btn btn-primary" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达 ${escapeHtml(a.name)} 官网注册</a>` : ""}
+              <a class="btn btn-secondary" href="${rel(d, `airport/${a.slug}/index.html`)}">查看参数档案 →</a>
+              ${a.couponCode ? `<button type="button" class="btn btn-ghost btn-sm" data-copy-coupon="${escapeHtml(a.couponCode)}">复制优惠码：${escapeHtml(a.couponCode)}</button>` : ""}
+            </div>
+            <div class="brand-stat-strip">
+              <div class="brand-stat-box"><small>线路架构</small><strong>${escapeHtml(a.lineType)}</strong></div>
+              <div class="brand-stat-box"><small>起步门槛</small><strong>${escapeHtml(startingStr)}</strong></div>
+              <div class="brand-stat-box"><small>香港延迟参考</small><strong>${escapeHtml(hkBench?.ping || "尚未核实")}</strong></div>
+              <div class="brand-stat-box"><small>峰值下载参考</small><strong>${escapeHtml(hkBench?.peakSpeed || "尚未核实")}</strong></div>
+            </div>
           </div>
-
-          ${
-            a.affiliateUrl
-              ? `<div style="margin-bottom:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
-            <a class="btn btn-primary" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达 ${escapeHtml(a.name)} 官网注册</a>
-            ${a.couponCode ? `<span class="tag tag-ok">参考优惠码：${escapeHtml(a.couponCode)}</span>` : ""}
-          </div>`
-              : ""
-          }
 
           <h2 id="intro">1. 品牌定位与架构概述</h2>
           <p>${escapeHtml(a.description)}</p>

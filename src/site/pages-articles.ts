@@ -148,24 +148,31 @@ export function buildArticlePages(): BuiltPage[] {
         <h1>全平台客户端使用教程中心（共 ${GUIDES_DATA.length} 篇）</h1>
         <p class="section-desc" style="margin-bottom:1.25rem;">覆盖 Windows、Android、iOS、macOS、Linux 与软路由全场景，点击下方平台标签可快速筛选对应教程。</p>
 
-        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;" data-filter-bar="guides-list">
-          <button type="button" class="btn btn-primary btn-sm" data-cat="all">全部（${GUIDES_DATA.length}）</button>
-          ${guidePlatforms
-            .map((p) => {
-              const cnt = GUIDES_DATA.filter((g) => g.platformGroup === p).length;
-              return `<button type="button" class="btn btn-secondary btn-sm" data-cat="${escapeHtml(p)}">${escapeHtml(p)}（${cnt}）</button>`;
-            })
-            .join("\n          ")}
+        <div class="archive-toolbar">
+          <input type="search" class="archive-search-input" data-archive-search="guides-list" placeholder="输入系统或软件关键词筛选教程（如 Clash、v2rayNG、TUN、Mac）..." aria-label="筛选教程">
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;" data-filter-bar="guides-list">
+            <button type="button" class="btn btn-primary btn-sm" data-cat="all">全部（${GUIDES_DATA.length}）</button>
+            ${guidePlatforms
+              .map((p) => {
+                const cnt = GUIDES_DATA.filter((g) => g.platformGroup === p).length;
+                return `<button type="button" class="btn btn-secondary btn-sm" data-cat="${escapeHtml(p)}">${escapeHtml(p)}（${cnt}）</button>`;
+              })
+              .join("\n            ")}
+          </div>
         </div>
 
-        <div class="grid grid-3" id="guides-list">
+        <div class="feed-list" id="guides-list">
           ${GUIDES_DATA.map(
-            (g) => `<article class="card" data-cat="${escapeHtml(g.platformGroup)}">
-            <span class="tag tag-blue">${escapeHtml(g.platformGroup)}</span>
-            <h2 style="font-size:1.12rem;"><a href="${rel(guideIdxDepth, `guides/${g.slug}/index.html`)}">${escapeHtml(g.h1)}</a></h2>
-            <p style="font-size:0.9rem;">${escapeHtml(g.summary)}</p>
-            <a class="btn btn-secondary btn-sm" href="${rel(guideIdxDepth, `guides/${g.slug}/index.html`)}" style="margin-top:auto;">查看步骤 →</a>
-          </article>`
+            (g) => `<div class="feed-item" data-cat="${escapeHtml(g.platformGroup)}">
+            <div>
+              <a class="feed-item-title" href="${rel(guideIdxDepth, `guides/${g.slug}/index.html`)}">${escapeHtml(g.h1)}</a>
+              <p class="feed-item-desc">${escapeHtml(g.summary)}</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-shrink:0;">
+              <span class="tag tag-blue">${escapeHtml(g.platformGroup)}</span>
+              <a class="btn btn-secondary btn-sm" href="${rel(guideIdxDepth, `guides/${g.slug}/index.html`)}">查看</a>
+            </div>
+          </div>`
           ).join("\n          ")}
         </div>
       </div>
@@ -202,27 +209,31 @@ export function buildArticlePages(): BuiltPage[] {
         <h1>博客文章与深度选购指南（共 ${ALL_BLOGS.length} 篇）</h1>
         <p class="section-desc" style="margin-bottom:1.25rem;">系统覆盖选型避坑、线路与原理、协议与客户端、AI 与办公、流媒体与影音、14 家品牌对比及分流安全实务，点击标签即可快速按专题过滤。</p>
 
-        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;" data-filter-bar="blog-list">
-          <button type="button" class="btn btn-primary btn-sm" data-cat="all">全部文章（${ALL_BLOGS.length}）</button>
-          ${blogCategories
-            .map((c) => {
-              const cnt = ALL_BLOGS.filter((b) => b.category === c).length;
-              return `<button type="button" class="btn btn-secondary btn-sm" data-cat="${escapeHtml(c)}">${escapeHtml(c)}（${cnt}）</button>`;
-            })
-            .join("\n          ")}
+        <div class="archive-toolbar">
+          <input type="search" class="archive-search-input" data-archive-search="blog-list" placeholder="输入关键词快速过滤 100 篇文章（如 IEPL、ChatGPT、4K、微风网络、倍率）..." aria-label="筛选文章">
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;" data-filter-bar="blog-list">
+            <button type="button" class="btn btn-primary btn-sm" data-cat="all">全部文章（${ALL_BLOGS.length}）</button>
+            ${blogCategories
+              .map((c) => {
+                const cnt = ALL_BLOGS.filter((b) => b.category === c).length;
+                return `<button type="button" class="btn btn-secondary btn-sm" data-cat="${escapeHtml(c)}">${escapeHtml(c)}（${cnt}）</button>`;
+              })
+              .join("\n            ")}
+          </div>
         </div>
 
-        <div class="grid grid-2" id="blog-list">
+        <div class="feed-list" id="blog-list">
           ${ALL_BLOGS.map(
-            (b) => `<article class="card" data-cat="${escapeHtml(b.category)}">
-            <div class="card-meta">
-              <span class="tag tag-blue">${escapeHtml(b.category)}</span>
-              <span class="tag">${LAST_UPDATED}</span>
+            (b) => `<div class="feed-item" data-cat="${escapeHtml(b.category)}">
+            <div>
+              <a class="feed-item-title" href="${rel(blogIdxDepth, `blog/${b.slug}/index.html`)}">${escapeHtml(b.h1)}</a>
+              <p class="feed-item-desc">${escapeHtml(b.summary)}</p>
             </div>
-            <h2 style="font-size:1.15rem;"><a href="${rel(blogIdxDepth, `blog/${b.slug}/index.html`)}">${escapeHtml(b.h1)}</a></h2>
-            <p style="font-size:0.9rem;">${escapeHtml(b.summary)}</p>
-            <a class="btn btn-secondary btn-sm" href="${rel(blogIdxDepth, `blog/${b.slug}/index.html`)}" style="margin-top:auto;">阅读全文 →</a>
-          </article>`
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-shrink:0;">
+              <span class="tag tag-blue">${escapeHtml(b.category)}</span>
+              <a class="btn btn-secondary btn-sm" href="${rel(blogIdxDepth, `blog/${b.slug}/index.html`)}">阅读</a>
+            </div>
+          </div>`
           ).join("\n          ")}
         </div>
       </div>

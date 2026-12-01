@@ -14,7 +14,7 @@
     });
   }
 
-  // 搜索弹窗交互
+  // 全站搜索弹窗
   var searchBtn = document.getElementById("search-open-btn");
   var overlay = document.getElementById("search-overlay");
   var closeBtn = document.getElementById("search-close-btn");
@@ -41,10 +41,10 @@
     searchResults.innerHTML = matched
       .slice(0, 10)
       .map(function (item) {
-        var href = rootPrefix + item.path;
         return (
           '<a class="search-result-item" href="' +
-          href +
+          rootPrefix +
+          item.path +
           '">' +
           '<span class="search-result-title">' +
           item.title +
@@ -90,30 +90,102 @@
     if (e.key === "Escape") closeSearch();
   });
 
-  // 列表页分类筛选标签（渐进增强：无 JS 时全部静态展示）
-  var filterContainers = document.querySelectorAll("[data-filter-bar]");
-  for (var f = 0; f < filterContainers.length; f++) {
+  // 首页 Hero 速选面板切换
+  var quickTabs = document.querySelectorAll("[data-quick-tab]");
+  var quickGroups = document.querySelectorAll("[data-quick-group]");
+  for (var qt = 0; qt < quickTabs.length; qt++) {
+    quickTabs[qt].addEventListener("click", function (e) {
+      var target = e.currentTarget.getAttribute("data-quick-tab");
+      for (var i = 0; i < quickTabs.length; i++) {
+        quickTabs[i].classList.remove("btn-primary");
+        quickTabs[i].classList.add("btn-secondary");
+      }
+      e.currentTarget.classList.remove("btn-secondary");
+      e.currentTarget.classList.add("btn-primary");
+      for (var j = 0; j < quickGroups.length; j++) {
+        quickGroups[j].style.display =
+          quickGroups[j].getAttribute("data-quick-group") === target ? "grid" : "none";
+      }
+    });
+  }
+
+  // 首页综合表快捷过滤
+  var rankFilterBtns = document.querySelectorAll("[data-rank-filter]");
+  var rankRows = document.querySelectorAll("#home-ranking-body tr");
+  for (var rf = 0; rf < rankFilterBtns.length; rf++) {
+    rankFilterBtns[rf].addEventListener("click", function (e) {
+      var mode = e.currentTarget.getAttribute("data-rank-filter");
+      for (var i = 0; i < rankFilterBtns.length; i++) {
+        rankFilterBtns[i].classList.remove("btn-primary");
+        rankFilterBtns[i].classList.add("btn-secondary");
+      }
+      e.currentTarget.classList.remove("btn-secondary");
+      e.currentTarget.classList.add("btn-primary");
+      for (var r = 0; r < rankRows.length; r++) {
+        var tags = rankRows[r].getAttribute("data-tags") || "";
+        rankRows[r].style.display = mode === "all" || tags.indexOf(mode) !== -1 ? "" : "none";
+      }
+    });
+  }
+
+  // 列表页分类标签 + 关键词实时筛选（blog/index.html & guides/index.html）
+  var filterBars = document.querySelectorAll("[data-filter-bar]");
+  for (var f = 0; f < filterBars.length; f++) {
     (function (bar) {
       var listId = bar.getAttribute("data-filter-bar");
       var listEl = document.getElementById(listId);
       if (!listEl) return;
       var btns = bar.querySelectorAll("button[data-cat]");
-      var cards = listEl.querySelectorAll("[data-cat]");
+      var searchBox = document.querySelector('[data-archive-search="' + listId + '"]');
+      var items = listEl.querySelectorAll("[data-cat]");
+      var activeCat = "all";
+
+      function applyFilter() {
+        var q = searchBox ? searchBox.value.trim().toLowerCase() : "";
+        for (var k = 0; k < items.length; k++) {
+          var itemCat = items[k].getAttribute("data-cat");
+          var text = items[k].textContent.toLowerCase();
+          var catMatch = activeCat === "all" || itemCat === activeCat;
+          var qMatch = !q || text.indexOf(q) !== -1;
+          items[k].style.display = catMatch && qMatch ? "" : "none";
+        }
+      }
+
       for (var b = 0; b < btns.length; b++) {
         btns[b].addEventListener("click", function (e) {
-          var selected = e.currentTarget.getAttribute("data-cat");
+          activeCat = e.currentTarget.getAttribute("data-cat");
           for (var j = 0; j < btns.length; j++) {
             btns[j].classList.remove("btn-primary");
             btns[j].classList.add("btn-secondary");
           }
           e.currentTarget.classList.remove("btn-secondary");
           e.currentTarget.classList.add("btn-primary");
-          for (var k = 0; k < cards.length; k++) {
-            var cardCat = cards[k].getAttribute("data-cat");
-            cards[k].style.display = selected === "all" || cardCat === selected ? "" : "none";
-          }
+          applyFilter();
         });
       }
-    })(filterContainers[f]);
+
+      if (searchBox) {
+        searchBox.addEventListener("input", applyFilter);
+      }
+    })(filterBars[f]);
+  }
+
+  // 一键复制优惠码
+  var copyBtns = document.querySelectorAll("[data-copy-coupon]");
+  for (var c = 0; c < copyBtns.length; c++) {
+    copyBtns[c].addEventListener("click", function (e) {
+      var btn = e.currentTarget;
+      var code = btn.getAttribute("data-copy-coupon");
+      if (!code) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(function () {});
+      }
+      var orig = btn.getAttribute("data-orig") || btn.textContent;
+      btn.setAttribute("data-orig", orig);
+      btn.textContent = "已复制: " + code;
+      setTimeout(function () {
+        btn.textContent = orig;
+      }, 1800);
+    });
   }
 })();
