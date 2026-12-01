@@ -55,7 +55,11 @@ function main() {
       }
     }
 
-    // 3. 唯一 H1
+    // 2.5 缺失 Keywords（全站 TDK 完整度校验）
+    const kwMatch = html.match(/<meta\s+name="keywords"\s+content="([^"]*)"/i);
+    if (!kwMatch || !kwMatch[1].trim()) {
+      errors.push(`[Missing Keywords] ${relPath}`);
+    }
     const h1Matches = html.match(/<h1[\s>]/gi) || [];
     if (h1Matches.length !== 1) {
       errors.push(`[H1 Count=${h1Matches.length}] ${relPath}`);

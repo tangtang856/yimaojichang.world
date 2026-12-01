@@ -114,184 +114,184 @@ window.YIMAO_SEARCH_INDEX = [
     "keywords": "免责声明"
   },
   {
-    "title": "品牌资料库（14 家机场参数档案）",
+    "title": "品牌资料库（14 家机场参数与节点档案）",
     "path": "airport/index.html",
     "category": "品牌档案",
-    "keywords": "品牌资料 机场参数 套餐价格 流量配额"
+    "keywords": "品牌资料 机场参数 套餐价格 流量配额 节点测速"
   },
   {
     "title": "独立深度评测报告汇总（共 14 篇）",
     "path": "review/index.html",
     "category": "独立评测",
-    "keywords": "机场评测 优缺点分析 套餐评测"
+    "keywords": "机场评测 优缺点分析 套餐评测 节点测速"
   },
   {
-    "title": "微风网络 Breezenet 套餐价格与核心参数",
+    "title": "微风网络机场如何？微风网络 Breezenet 套餐价格、流量与节点测速档案",
     "path": "airport/breezenet/index.html",
     "category": "品牌档案",
-    "keywords": "微风网络 Breezenet 资料 套餐 价格 流量 优惠码"
+    "keywords": "微风网络 Breezenet 微风网络机场 套餐 价格 流量 节点测速 weifeng90"
   },
   {
-    "title": "微风网络 Breezenet 深度评测与核验记录",
+    "title": "微风网络机场怎么样？2026 微风网络 Breezenet 深度评测与节点表现分析",
     "path": "review/breezenet/index.html",
     "category": "独立评测",
-    "keywords": "微风网络 Breezenet 评测 优缺点 价格 流量"
+    "keywords": "微风网络 Breezenet 微风网络机场 评测 优缺点 节点测速 价格 流量"
   },
   {
-    "title": "暮光网络 套餐价格与核心参数",
+    "title": "暮光网络机场如何？暮光网络 套餐价格、流量与节点测速档案",
     "path": "airport/muguang/index.html",
     "category": "品牌档案",
-    "keywords": "暮光网络 资料 套餐 价格 流量 优惠码"
+    "keywords": "暮光网络 暮光网络机场 套餐 价格 流量 节点测速 "
   },
   {
-    "title": "暮光网络 深度评测与核验记录",
+    "title": "暮光网络机场怎么样？2026 暮光网络 深度评测与节点表现分析",
     "path": "review/muguang/index.html",
     "category": "独立评测",
-    "keywords": "暮光网络 评测 优缺点 价格 流量"
+    "keywords": "暮光网络 暮光网络机场 评测 优缺点 节点测速 价格 流量"
   },
   {
-    "title": "飞猫云 套餐价格与核心参数",
+    "title": "飞猫云机场如何？飞猫云 套餐价格、流量与节点测速档案",
     "path": "airport/feimaoyun/index.html",
     "category": "品牌档案",
-    "keywords": "飞猫云 资料 套餐 价格 流量 优惠码"
+    "keywords": "飞猫云 飞猫云机场 套餐 价格 流量 节点测速 flycat888"
   },
   {
-    "title": "飞猫云 深度评测与核验记录",
+    "title": "飞猫云机场怎么样？2026 飞猫云 深度评测与节点表现分析",
     "path": "review/feimaoyun/index.html",
     "category": "独立评测",
-    "keywords": "飞猫云 评测 优缺点 价格 流量"
+    "keywords": "飞猫云 飞猫云机场 评测 优缺点 节点测速 价格 流量"
   },
   {
-    "title": "无忧 套餐价格与核心参数",
+    "title": "无忧机场如何？无忧 套餐价格、流量与节点测速档案",
     "path": "airport/wuyou/index.html",
     "category": "品牌档案",
-    "keywords": "无忧 资料 套餐 价格 流量 优惠码"
+    "keywords": "无忧 无忧机场 套餐 价格 流量 节点测速 wuyou666"
   },
   {
-    "title": "无忧 深度评测与核验记录",
+    "title": "无忧机场怎么样？2026 无忧 深度评测与节点表现分析",
     "path": "review/wuyou/index.html",
     "category": "独立评测",
-    "keywords": "无忧 评测 优缺点 价格 流量"
+    "keywords": "无忧 无忧机场 评测 优缺点 节点测速 价格 流量"
   },
   {
-    "title": "灵猫 套餐价格与核心参数",
+    "title": "灵猫机场如何？灵猫 套餐价格、流量与节点测速档案",
     "path": "airport/lingmao/index.html",
     "category": "品牌档案",
-    "keywords": "灵猫 资料 套餐 价格 流量 优惠码"
+    "keywords": "灵猫 灵猫机场 套餐 价格 流量 节点测速 "
   },
   {
-    "title": "灵猫 深度评测与核验记录",
+    "title": "灵猫机场怎么样？2026 灵猫 深度评测与节点表现分析",
     "path": "review/lingmao/index.html",
     "category": "独立评测",
-    "keywords": "灵猫 评测 优缺点 价格 流量"
+    "keywords": "灵猫 灵猫机场 评测 优缺点 节点测速 价格 流量"
   },
   {
-    "title": "闪跃 FlashLeap 套餐价格与核心参数",
+    "title": "闪跃机场如何？闪跃 FlashLeap 套餐价格、流量与节点测速档案",
     "path": "airport/flashleap/index.html",
     "category": "品牌档案",
-    "keywords": "闪跃 FlashLeap 资料 套餐 价格 流量 优惠码"
+    "keywords": "闪跃 FlashLeap 闪跃机场 套餐 价格 流量 节点测速 shanyue"
   },
   {
-    "title": "闪跃 FlashLeap 深度评测与核验记录",
+    "title": "闪跃机场怎么样？2026 闪跃 FlashLeap 深度评测与节点表现分析",
     "path": "review/flashleap/index.html",
     "category": "独立评测",
-    "keywords": "闪跃 FlashLeap 评测 优缺点 价格 流量"
+    "keywords": "闪跃 FlashLeap 闪跃机场 评测 优缺点 节点测速 价格 流量"
   },
   {
-    "title": "萤火虫（Firefly） 套餐价格与核心参数",
+    "title": "萤火虫机场如何？萤火虫（Firefly） 套餐价格、流量与节点测速档案",
     "path": "airport/firefly/index.html",
     "category": "品牌档案",
-    "keywords": "萤火虫（Firefly） 资料 套餐 价格 流量 优惠码"
+    "keywords": "萤火虫（Firefly） 萤火虫机场 套餐 价格 流量 节点测速 firefly"
   },
   {
-    "title": "萤火虫（Firefly） 深度评测与核验记录",
+    "title": "萤火虫机场怎么样？2026 萤火虫（Firefly） 深度评测与节点表现分析",
     "path": "review/firefly/index.html",
     "category": "独立评测",
-    "keywords": "萤火虫（Firefly） 评测 优缺点 价格 流量"
+    "keywords": "萤火虫（Firefly） 萤火虫机场 评测 优缺点 节点测速 价格 流量"
   },
   {
-    "title": "跨界 套餐价格与核心参数",
+    "title": "跨界机场如何？跨界 套餐价格、流量与节点测速档案",
     "path": "airport/kuajiecloud/index.html",
     "category": "品牌档案",
-    "keywords": "跨界 资料 套餐 价格 流量 优惠码"
+    "keywords": "跨界 跨界机场 套餐 价格 流量 节点测速 "
   },
   {
-    "title": "跨界 深度评测与核验记录",
+    "title": "跨界机场怎么样？2026 跨界 深度评测与节点表现分析",
     "path": "review/kuajiecloud/index.html",
     "category": "独立评测",
-    "keywords": "跨界 评测 优缺点 价格 流量"
+    "keywords": "跨界 跨界机场 评测 优缺点 节点测速 价格 流量"
   },
   {
-    "title": "隐形人 套餐价格与核心参数",
+    "title": "隐形人机场如何？隐形人 套餐价格、流量与节点测速档案",
     "path": "airport/yinxingren/index.html",
     "category": "品牌档案",
-    "keywords": "隐形人 资料 套餐 价格 流量 优惠码"
+    "keywords": "隐形人 隐形人机场 套餐 价格 流量 节点测速 yxr888"
   },
   {
-    "title": "隐形人 深度评测与核验记录",
+    "title": "隐形人机场怎么样？2026 隐形人 深度评测与节点表现分析",
     "path": "review/yinxingren/index.html",
     "category": "独立评测",
-    "keywords": "隐形人 评测 优缺点 价格 流量"
+    "keywords": "隐形人 隐形人机场 评测 优缺点 节点测速 价格 流量"
   },
   {
-    "title": "飞V 套餐价格与核心参数",
+    "title": "飞V机场如何？飞V 套餐价格、流量与节点测速档案",
     "path": "airport/feiv/index.html",
     "category": "品牌档案",
-    "keywords": "飞V 资料 套餐 价格 流量 优惠码"
+    "keywords": "飞V 飞V机场 套餐 价格 流量 节点测速 "
   },
   {
-    "title": "飞V 深度评测与核验记录",
+    "title": "飞V机场怎么样？2026 飞V 深度评测与节点表现分析",
     "path": "review/feiv/index.html",
     "category": "独立评测",
-    "keywords": "飞V 评测 优缺点 价格 流量"
+    "keywords": "飞V 飞V机场 评测 优缺点 节点测速 价格 流量"
   },
   {
-    "title": "梯子云 LadderCloud 套餐价格与核心参数",
+    "title": "梯子云机场如何？梯子云 LadderCloud 套餐价格、流量与节点测速档案",
     "path": "airport/laddercloud/index.html",
     "category": "品牌档案",
-    "keywords": "梯子云 LadderCloud 资料 套餐 价格 流量 优惠码"
+    "keywords": "梯子云 LadderCloud 梯子云机场 套餐 价格 流量 节点测速 "
   },
   {
-    "title": "梯子云 LadderCloud 深度评测与核验记录",
+    "title": "梯子云机场怎么样？2026 梯子云 LadderCloud 深度评测与节点表现分析",
     "path": "review/laddercloud/index.html",
     "category": "独立评测",
-    "keywords": "梯子云 LadderCloud 评测 优缺点 价格 流量"
+    "keywords": "梯子云 LadderCloud 梯子云机场 评测 优缺点 节点测速 价格 流量"
   },
   {
-    "title": "浪网 WaveNet 套餐价格与核心参数",
+    "title": "浪网机场如何？浪网 WaveNet 套餐价格、流量与节点测速档案",
     "path": "airport/wavenet/index.html",
     "category": "品牌档案",
-    "keywords": "浪网 WaveNet 资料 套餐 价格 流量 优惠码"
+    "keywords": "浪网 WaveNet 浪网机场 套餐 价格 流量 节点测速 "
   },
   {
-    "title": "浪网 WaveNet 深度评测与核验记录",
+    "title": "浪网机场怎么样？2026 浪网 WaveNet 深度评测与节点表现分析",
     "path": "review/wavenet/index.html",
     "category": "独立评测",
-    "keywords": "浪网 WaveNet 评测 优缺点 价格 流量"
+    "keywords": "浪网 WaveNet 浪网机场 评测 优缺点 节点测速 价格 流量"
   },
   {
-    "title": "灵动云 套餐价格与核心参数",
+    "title": "灵动云机场如何？灵动云 套餐价格、流量与节点测速档案",
     "path": "airport/lingdongcloud/index.html",
     "category": "品牌档案",
-    "keywords": "灵动云 资料 套餐 价格 流量 优惠码"
+    "keywords": "灵动云 灵动云机场 套餐 价格 流量 节点测速 "
   },
   {
-    "title": "灵动云 深度评测与核验记录",
+    "title": "灵动云机场怎么样？2026 灵动云 深度评测与节点表现分析",
     "path": "review/lingdongcloud/index.html",
     "category": "独立评测",
-    "keywords": "灵动云 评测 优缺点 价格 流量"
+    "keywords": "灵动云 灵动云机场 评测 优缺点 节点测速 价格 流量"
   },
   {
-    "title": "全球云 套餐价格与核心参数",
+    "title": "全球云机场如何？全球云 套餐价格、流量与节点测速档案",
     "path": "airport/quanqiuyun/index.html",
     "category": "品牌档案",
-    "keywords": "全球云 资料 套餐 价格 流量 优惠码"
+    "keywords": "全球云 全球云机场 套餐 价格 流量 节点测速 tt88"
   },
   {
-    "title": "全球云 深度评测与核验记录",
+    "title": "全球云机场怎么样？2026 全球云 深度评测与节点表现分析",
     "path": "review/quanqiuyun/index.html",
     "category": "独立评测",
-    "keywords": "全球云 评测 优缺点 价格 流量"
+    "keywords": "全球云 全球云机场 评测 优缺点 节点测速 价格 流量"
   },
   {
     "title": "全平台客户端使用教程中心（共 30 篇）",

@@ -16,6 +16,7 @@ export interface PageMeta {
   canonicalPath: string;
   title: string;
   description: string;
+  keywords?: string;
   h1: string;
   ogType?: "website" | "article";
   noindex?: boolean;
@@ -132,6 +133,8 @@ export function renderPage(meta: PageMeta, mainContentHtml: string): string {
     .map((s) => `  <script src="${rel(depth, s)}" defer></script>`)
     .join("\n");
 
+  const keywordsContent = meta.keywords || (meta.searchKeywords ? meta.searchKeywords.trim().replace(/\s+/g, ", ") : "机场推荐, 机场节点, 性价比机场, 一毛机场");
+
   return `<!DOCTYPE html>
 <html lang="zh-CN" data-root="${rootPrefix}">
 <head>
@@ -139,6 +142,7 @@ export function renderPage(meta: PageMeta, mainContentHtml: string): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(meta.title)}</title>
   <meta name="description" content="${escapeHtml(meta.description)}">
+  <meta name="keywords" content="${escapeHtml(keywordsContent)}">
   <meta name="robots" content="${robotsContent}">
   <link rel="canonical" href="${canonicalUrl}">
   <meta property="og:type" content="${ogType}">
