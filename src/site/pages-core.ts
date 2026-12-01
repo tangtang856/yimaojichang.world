@@ -1120,7 +1120,7 @@ export function buildCorePages(): BuiltPage[] {
               (a, idx) => `<div class="feed-item">
             <div>
               <a class="feed-item-title" href="${rel(d, `review/${a.slug}/index.html`)}">#${idx + 1} ${escapeHtml(a.name)} — ${escapeHtml(a.suitableFor.join("；"))}</a>
-              <p class="feed-item-desc">${escapeHtml(a.description)}（来源：${escapeHtml(a.sources.join(" , "))}）</p>
+              <p class="feed-item-desc">${escapeHtml(a.description)}</p>
             </div>
             <div style="display:flex;gap:0.4rem;flex-shrink:0;">
               ${a.affiliateUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达</a>` : ""}

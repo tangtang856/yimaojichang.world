@@ -28,6 +28,21 @@ function getBrandSearchAlias(a: Airport): string {
     : `${base}机场`;
 }
 
+/** 渲染文末官方直达按钮与核验提示，统一使用各品牌专属推广直达链接。 */
+function renderSourceAffAction(a: Airport): string {
+  const shortLabel = a.slug === "muguang" ? "暮光" : a.name;
+  const affBtn = a.affiliateUrl
+    ? `<a class="btn btn-primary" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">立刻前往${escapeHtml(shortLabel)}</a>`
+    : "";
+  const couponBtn = a.couponCode
+    ? `<button type="button" class="btn btn-secondary" data-copy-coupon="${escapeHtml(a.couponCode)}">复制优惠码：${escapeHtml(a.couponCode)}</button>`
+    : "";
+  return `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;margin:0.85rem 0 0.75rem;">
+            ${affBtn}
+            ${couponBtn}
+          </div>`;
+}
+
 function renderPlanRows(a: Airport): string {
   return a.plans
     .map((p) => {
@@ -366,10 +381,9 @@ export function buildBrandPages(): BuiltPage[] {
               : ""
           }
 
-          <h2>八、数据来源</h2>
-          <ul>
-            ${a.sources.map((s) => `<li><a href="${escapeHtml(s)}" rel="noopener noreferrer nofollow" target="_blank">${escapeHtml(s)}</a></li>`).join("\n            ")}
-          </ul>
+          <h2>八、数据来源与官网直达</h2>
+          ${renderSourceAffAction(a)}
+          <p><strong>最后核验日期：</strong>${escapeHtml(a.lastVerified || LAST_UPDATED)}</p>
 
           <nav class="article-pager" aria-label="品牌资料连续浏览">
             <a class="pager-card" href="${rel(d, `airport/${prevAirport.slug}/index.html`)}">
@@ -583,9 +597,7 @@ export function buildBrandPages(): BuiltPage[] {
           </ul>
 
           <h2 id="sources">12. 数据来源与最后核验日期</h2>
-          <ul>
-            ${a.sources.map((s) => `<li><a href="${escapeHtml(s)}" rel="noopener noreferrer nofollow" target="_blank">${escapeHtml(s)}</a></li>`).join("\n            ")}
-          </ul>
+          ${renderSourceAffAction(a)}
           <p><strong>最后核验日期：</strong>${escapeHtml(a.lastVerified || LAST_UPDATED)}</p>
 
           <nav class="article-pager" aria-label="评测报告连续浏览">
