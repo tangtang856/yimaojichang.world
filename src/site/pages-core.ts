@@ -1209,16 +1209,52 @@ export function buildCorePages(): BuiltPage[] {
     {
       slug: "contact",
       title: "联系方式与勘误反馈 | 一毛机场",
-      desc: "如发现品牌价格变更、直达链接失效或术语表述偏差，欢迎通过指定渠道向一毛机场资讯提交勘误。",
-      h1: "联系方式与资料勘误",
+      desc: "通过一毛机场官方 Gmail（xintangtang888@gmail.com）或 Telegram（@xintangtang）提交品牌价格勘误、线路反馈与商务合作对接。",
+      h1: "联络我们与资料勘误",
       html: `
-        <p>如果你发现本站收录的服务价格发生变化、优惠码失效或教程步骤需要补充，欢迎提交勘误信息。</p>
-        <h2>反馈渠道</h2>
+        <p>欢迎与<strong>一毛机场资讯（yimaojichang.world）</strong>编辑部取得联系。无论是品牌资费变动勘误、优惠码失效提醒、节点延迟反馈，还是品牌收录与商务合作对接，请认准以下唯一官方联络方式：</p>
+        <h2>官方直连渠道</h2>
+        <div class="contact-channel-grid" style="margin:1.1rem 0 1.4rem;">
+          <div class="contact-channel-card">
+            <div class="contact-channel-top">
+              <span class="contact-icon-badge contact-icon-gmail" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <div>
+                <p class="contact-channel-name">Gmail 官方邮箱</p>
+                <p class="contact-channel-role">商务合作 · 深度评测 · 正式勘误函</p>
+              </div>
+            </div>
+            <span class="contact-channel-value">xintangtang888@gmail.com</span>
+            <div class="contact-channel-actions">
+              <a class="btn btn-gmail btn-sm" href="mailto:xintangtang888@gmail.com">发送 Gmail 邮件</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="xintangtang888@gmail.com">复制邮箱</button>
+            </div>
+          </div>
+          <div class="contact-channel-card">
+            <div class="contact-channel-top">
+              <span class="contact-icon-badge contact-icon-tlg" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </span>
+              <div>
+                <p class="contact-channel-name">Telegram 官方账号</p>
+                <p class="contact-channel-role">即时沟通 · 节点异常反馈 · 快速对接</p>
+              </div>
+            </div>
+            <span class="contact-channel-value">@xintangtang</span>
+            <div class="contact-channel-actions">
+              <a class="btn btn-telegram btn-sm" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">前往 Telegram 对话</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="@xintangtang">复制账号</button>
+            </div>
+          </div>
+        </div>
+        <h2>反馈受理范围与建议格式</h2>
         <ul>
-          <li>GitHub 仓库 Issue：<a href="https://github.com/tangtang856/yimaojichang.world/issues" rel="noopener noreferrer">tangtang856/yimaojichang.world</a></li>
-          <li>网站官方域名：<code>https://yimaojichang.world</code></li>
+          <li><strong>价格与套餐勘误</strong>：请附带官网最新套餐页面截图或文字说明，核实后将于次日内同步更新对应品牌档案。</li>
+          <li><strong>商务收录与测评对接</strong>：请通过 Gmail 或 Telegram 发送品牌简介、线路架构、月付/年付标准与公开测试信息。</li>
+          <li><strong>GitHub 开源勘误通道</strong>：<a href="https://github.com/tangtang856/yimaojichang.world/issues" target="_blank" rel="noopener noreferrer">tangtang856/yimaojichang.world Issues</a></li>
         </ul>
-        <p>提交价格勘误时，请尽量附带对应服务的官网套餐截图或页面说明，以便核对后更新。</p>`
+        <p>安全提醒：本站官方域名仅限 <code>https://yimaojichang.world</code>，除上述 Gmail 与 Telegram 账号外，本站不通过任何第三方私人代理或群组进行商业联系。</p>`
     },
     {
       slug: "editorial-policy",

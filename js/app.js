@@ -87,8 +87,40 @@
     });
   }
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeSearch();
+    if (e.key === "Escape") {
+      closeSearch();
+      closeContact();
+    }
   });
+
+  // 联络我们弹窗
+  var contactBtn = document.getElementById("contact-open-btn");
+  var contactOverlay = document.getElementById("contact-overlay");
+  var contactCloseBtn = document.getElementById("contact-close-btn");
+
+  function openContact() {
+    if (!contactOverlay) return;
+    closeSearch();
+    contactOverlay.classList.add("open");
+    if (contactCloseBtn) {
+      setTimeout(function () {
+        contactCloseBtn.focus();
+      }, 20);
+    }
+  }
+
+  function closeContact() {
+    if (!contactOverlay) return;
+    contactOverlay.classList.remove("open");
+  }
+
+  if (contactBtn) contactBtn.addEventListener("click", openContact);
+  if (contactCloseBtn) contactCloseBtn.addEventListener("click", closeContact);
+  if (contactOverlay) {
+    contactOverlay.addEventListener("click", function (e) {
+      if (e.target === contactOverlay) closeContact();
+    });
+  }
 
   // 首页 Hero 速选面板切换
   var quickTabs = document.querySelectorAll("[data-quick-tab]");
@@ -177,22 +209,35 @@
     })(filterBars[f]);
   }
 
-  // 一键复制优惠码
+  // 一键复制优惠码与联系账号
+  function copyTextToClipboard(text, btn, successLabel) {
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+    }
+    var orig = btn.getAttribute("data-orig") || btn.textContent;
+    btn.setAttribute("data-orig", orig);
+    btn.textContent = successLabel;
+    setTimeout(function () {
+      btn.textContent = orig;
+    }, 1800);
+  }
+
   var copyBtns = document.querySelectorAll("[data-copy-coupon]");
   for (var c = 0; c < copyBtns.length; c++) {
     copyBtns[c].addEventListener("click", function (e) {
       var btn = e.currentTarget;
       var code = btn.getAttribute("data-copy-coupon");
-      if (!code) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).catch(function () {});
-      }
-      var orig = btn.getAttribute("data-orig") || btn.textContent;
-      btn.setAttribute("data-orig", orig);
-      btn.textContent = "已复制: " + code;
-      setTimeout(function () {
-        btn.textContent = orig;
-      }, 1800);
+      if (code) copyTextToClipboard(code, btn, "已复制: " + code);
+    });
+  }
+
+  var copyTextBtns = document.querySelectorAll("[data-copy-text]");
+  for (var ct = 0; ct < copyTextBtns.length; ct++) {
+    copyTextBtns[ct].addEventListener("click", function (e) {
+      var btn = e.currentTarget;
+      var val = btn.getAttribute("data-copy-text");
+      if (val) copyTextToClipboard(val, btn, "已复制");
     });
   }
   // 回到顶部按钮

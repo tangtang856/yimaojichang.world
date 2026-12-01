@@ -90,10 +90,10 @@ window.YIMAO_SEARCH_INDEX = [
     "keywords": "关于一毛机场资讯"
   },
   {
-    "title": "联系方式与资料勘误",
+    "title": "联络我们与资料勘误",
     "path": "contact/index.html",
     "category": "站点说明",
-    "keywords": "联系方式与资料勘误"
+    "keywords": "联络我们与资料勘误"
   },
   {
     "title": "编辑政策与评分标准",

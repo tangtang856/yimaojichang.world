@@ -79,6 +79,10 @@
           <a href="../../blog/index.html">博客文章</a>
       </nav>
       <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm contact-header-btn" id="contact-open-btn" aria-label="联络我们">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>联络我们</span>
+        </button>
         <button type="button" class="btn btn-secondary btn-sm" id="search-open-btn" aria-label="站内搜索">搜索</button>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav">菜单</button>
       </div>
@@ -394,6 +398,64 @@
         <button type="button" class="btn btn-secondary btn-sm" id="search-close-btn">关闭</button>
       </div>
       <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <div class="search-overlay" id="contact-overlay" role="dialog" aria-modal="true" aria-labelledby="contact-dialog-title">
+    <div class="contact-dialog">
+      <div class="contact-dialog-head">
+        <div>
+          <span class="tag tag-green">官方联络通道</span>
+          <h2 id="contact-dialog-title">联络一毛机场资讯编辑部</h2>
+          <p class="contact-dialog-sub">品牌收录与参数勘误 · 商务合作对接 · 选型与客户端咨询</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="contact-close-btn" aria-label="关闭联络窗口">关闭</button>
+      </div>
+      <div class="contact-dialog-body">
+        <p class="contact-lead">若您希望提交套餐价格变动、直达链接/优惠码勘误，或咨询机场品牌收录与商务测评合作，欢迎通过以下唯一官方认证渠道直接与我们取得联系。</p>
+        <div class="contact-channel-grid">
+          <div class="contact-channel-card">
+            <div>
+              <div class="contact-channel-top">
+                <span class="contact-icon-badge contact-icon-gmail" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <div>
+                  <p class="contact-channel-name">Gmail 官方邮箱</p>
+                  <p class="contact-channel-role">商务合作 · 深度评测 · 正式勘误函</p>
+                </div>
+              </div>
+            </div>
+            <span class="contact-channel-value">xintangtang888@gmail.com</span>
+            <div class="contact-channel-actions">
+              <a class="btn btn-gmail btn-sm" href="mailto:xintangtang888@gmail.com">发送 Gmail 邮件</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="xintangtang888@gmail.com">复制邮箱</button>
+            </div>
+          </div>
+          <div class="contact-channel-card">
+            <div>
+              <div class="contact-channel-top">
+                <span class="contact-icon-badge contact-icon-tlg" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </span>
+                <div>
+                  <p class="contact-channel-name">Telegram 官方账号</p>
+                  <p class="contact-channel-role">即时沟通 · 节点异常反馈 · 快速对接</p>
+                </div>
+              </div>
+            </div>
+            <span class="contact-channel-value">@xintangtang</span>
+            <div class="contact-channel-actions">
+              <a class="btn btn-telegram btn-sm" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">前往 Telegram 对话</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="@xintangtang">复制账号</button>
+            </div>
+          </div>
+        </div>
+        <div class="contact-dialog-foot">
+          <span>安全提示：请认准官方邮箱与唯一 Telegram 用户名，谨防假冒账号。</span>
+          <a href="../../contact/index.html">查看完整联络说明 →</a>
+        </div>
+      </div>
     </div>
   </div>
 
