@@ -809,6 +809,22 @@ export function buildCorePages(): BuiltPage[] {
     <section class="section">
       <div class="container">
         <h1>${escapeHtml(topic.h1)}</h1>
+        <div class="sibling-pills" aria-label="场景专题切换">
+          ${recTopics
+            .map((t) => {
+              const cls = t.slug === topic.slug ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+              const shortNames: Record<string, string> = {
+                budget: "低预算性价比",
+                premium: "高端专线",
+                beginner: "新手入门",
+                stable: "稳定优先",
+                ai: "AI 服务",
+                streaming: "流媒体大流量"
+              };
+              return `<a class="${cls}" href="${rel(d, `recommend/${t.slug}/index.html`)}">${shortNames[t.slug] || t.slug}</a>`;
+            })
+            .join("\n          ")}
+        </div>
         <p style="max-width:780px;">${escapeHtml(topic.intro)}</p>
 
         <div class="callout" style="max-width:860px;">
@@ -1006,6 +1022,20 @@ export function buildCorePages(): BuiltPage[] {
           <span class="tag">覆盖全部 14 个品牌</span>
         </div>
         <h1>${escapeHtml(r.h1)}</h1>
+        <div class="sibling-pills" aria-label="排行榜单切换">
+          ${rankingDefs
+            .map((rk) => {
+              const cls = rk.slug === r.slug ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+              const shortRankNames: Record<string, string> = {
+                overall: "综合排行榜",
+                value: "性价比排行榜",
+                budget: "低预算排行榜",
+                stable: "稳定性排行榜"
+              };
+              return `<a class="${cls}" href="${rel(d, `ranking/${rk.slug}/index.html`)}">${shortRankNames[rk.slug] || rk.slug}</a>`;
+            })
+            .join("\n          ")}
+        </div>
 
         <div class="callout">
           <span class="callout-title">快速结论</span>

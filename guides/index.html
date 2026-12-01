@@ -78,7 +78,10 @@
         <p class="section-desc" style="margin-bottom:1.25rem;">覆盖 Windows、Android、iOS、macOS、Linux 与软路由全场景，点击下方平台标签可快速筛选对应教程。</p>
 
         <div class="archive-toolbar">
-          <input type="search" class="archive-search-input" data-archive-search="guides-list" placeholder="输入系统或软件关键词筛选教程（如 Clash、v2rayNG、TUN、Mac）..." aria-label="筛选教程">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <input type="search" class="archive-search-input" data-archive-search="guides-list" placeholder="输入系统或软件关键词筛选教程（如 Clash、v2rayNG、TUN、Mac）..." aria-label="筛选教程">
+            <span class="tag tag-blue" data-archive-count="guides-list">当前显示 30 / 30 篇</span>
+          </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.45rem;" data-filter-bar="guides-list">
             <button type="button" class="btn btn-primary btn-sm" data-cat="all">全部（30）</button>
             <button type="button" class="btn btn-secondary btn-sm" data-cat="Windows">Windows（6）</button>
@@ -454,6 +457,7 @@
     </div>
   </div>
 
+  <button type="button" class="back-to-top" id="back-to-top-btn" aria-label="回到顶部">↑ 顶部</button>
   <script src="../js/search-index.js" defer></script>
   <script src="../js/app.js" defer></script>
 

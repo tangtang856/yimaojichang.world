@@ -187,10 +187,22 @@ export function buildBrandPages(): BuiltPage[] {
     </section>`
   });
 
-  // 14 个品牌资料页 + 14 篇独立评测页（全部配备专业独立 TDK + 完整节点测速参考表）
-  for (const a of AIRPORTS) {
+  // 14 个品牌资料页 + 14 篇独立评测页（全部配备专业独立 TDK + 完整节点测速参考表 + 连续上下品牌导航）
+  const tagLabels: Record<string, string> = {
+    budget: "低预算与性价比专题",
+    premium: "高端专线方案专题",
+    beginner: "新手入门指南专题",
+    stable: "稳定优先方案专题",
+    ai: "AI 服务访问专题",
+    streaming: "流媒体大流量专题"
+  };
+
+  for (let i = 0; i < AIRPORTS.length; i++) {
+    const a = AIRPORTS[i];
     const d = 2;
-    const peers = AIRPORTS.filter((p) => p.id !== a.id).slice(0, 4);
+    const prevAirport = i > 0 ? AIRPORTS[i - 1] : AIRPORTS[AIRPORTS.length - 1];
+    const nextAirport = AIRPORTS[(i + 1) % AIRPORTS.length];
+    const peers = [1, 2, 3, 4].map((offset) => AIRPORTS[(i + offset) % AIRPORTS.length]);
     const alias = getBrandSearchAlias(a);
     const benchRows = BENCHMARKS[a.slug] || [];
     const hkBench = benchRows[0];
@@ -331,6 +343,17 @@ export function buildBrandPages(): BuiltPage[] {
           <ul>
             ${a.sources.map((s) => `<li><a href="${escapeHtml(s)}" rel="noopener noreferrer nofollow" target="_blank">${escapeHtml(s)}</a></li>`).join("\n            ")}
           </ul>
+
+          <nav class="article-pager" aria-label="品牌资料连续浏览">
+            <a class="pager-card" href="${rel(d, `airport/${prevAirport.slug}/index.html`)}">
+              <span class="pager-dir">← 上一个品牌</span>
+              <span class="pager-title">${escapeHtml(prevAirport.name)}（${escapeHtml(prevAirport.lineType)}）</span>
+            </a>
+            <a class="pager-card pager-next" href="${rel(d, `airport/${nextAirport.slug}/index.html`)}">
+              <span class="pager-dir">下一个品牌 →</span>
+              <span class="pager-title">${escapeHtml(nextAirport.name)}（${escapeHtml(nextAirport.lineType)}）</span>
+            </a>
+          </nav>
         </article>
 
         <aside class="article-sidebar">
@@ -342,6 +365,14 @@ export function buildBrandPages(): BuiltPage[] {
               <a class="btn btn-secondary btn-sm" href="${rel(d, "compare/index.html")}">加入横向对比</a>
               <a class="btn btn-secondary btn-sm" href="${rel(d, "ranking/value/index.html")}">查看性价比榜</a>
             </div>
+          </div>
+          <div class="sidebar-box">
+            <h3>关联场景与选型</h3>
+            <ul class="sidebar-list">
+              ${a.categoryTags.slice(0, 3).map((t) => `<li><a href="${rel(d, `recommend/${t}/index.html`)}">${escapeHtml(tagLabels[t] || t)}</a></li>`).join("\n              ")}
+              <li><a href="${rel(d, "guides/windows/index.html")}">Windows Clash Verge 教程</a></li>
+              <li><a href="${rel(d, "guides/ios/index.html")}">iOS Shadowrocket 教程</a></li>
+            </ul>
           </div>
           <div class="sidebar-box">
             <h3>其他品牌档案</h3>
@@ -512,6 +543,17 @@ export function buildBrandPages(): BuiltPage[] {
             ${a.sources.map((s) => `<li><a href="${escapeHtml(s)}" rel="noopener noreferrer nofollow" target="_blank">${escapeHtml(s)}</a></li>`).join("\n            ")}
           </ul>
           <p><strong>最后核验日期：</strong>${escapeHtml(a.lastVerified || LAST_UPDATED)}</p>
+
+          <nav class="article-pager" aria-label="评测报告连续浏览">
+            <a class="pager-card" href="${rel(d, `review/${prevAirport.slug}/index.html`)}">
+              <span class="pager-dir">← 上一篇评测</span>
+              <span class="pager-title">${escapeHtml(prevAirport.name)} 深度评测</span>
+            </a>
+            <a class="pager-card pager-next" href="${rel(d, `review/${nextAirport.slug}/index.html`)}">
+              <span class="pager-dir">下一篇评测 →</span>
+              <span class="pager-title">${escapeHtml(nextAirport.name)} 深度评测</span>
+            </a>
+          </nav>
         </article>
 
         <aside class="article-sidebar">
@@ -528,6 +570,14 @@ export function buildBrandPages(): BuiltPage[] {
               <li><a href="#audience">8. 适合人群</a></li>
               <li><a href="#notice">9. 购买前注意事项</a></li>
               <li><a href="#compare">11. 相关机场比较</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>关联推荐与工具</h3>
+            <ul class="sidebar-list">
+              ${a.categoryTags.slice(0, 3).map((t) => `<li><a href="${rel(d, `recommend/${t}/index.html`)}">${escapeHtml(tagLabels[t] || t)}</a></li>`).join("\n              ")}
+              <li><a href="${rel(d, "blog/how-to-choose-airport/index.html")}">新手选机场 7 项核查标准</a></li>
+              <li><a href="${rel(d, "blog/cost-per-gb-guide/index.html")}">流量倍率与单价计算法</a></li>
             </ul>
           </div>
           <div class="sidebar-box">

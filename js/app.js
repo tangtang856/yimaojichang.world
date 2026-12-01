@@ -142,12 +142,19 @@
 
       function applyFilter() {
         var q = searchBox ? searchBox.value.trim().toLowerCase() : "";
+        var visibleCount = 0;
         for (var k = 0; k < items.length; k++) {
           var itemCat = items[k].getAttribute("data-cat");
           var text = items[k].textContent.toLowerCase();
           var catMatch = activeCat === "all" || itemCat === activeCat;
           var qMatch = !q || text.indexOf(q) !== -1;
-          items[k].style.display = catMatch && qMatch ? "" : "none";
+          var show = catMatch && qMatch;
+          items[k].style.display = show ? "" : "none";
+          if (show) visibleCount++;
+        }
+        var countEl = document.querySelector('[data-archive-count="' + listId + '"]');
+        if (countEl) {
+          countEl.textContent = "当前显示 " + visibleCount + " / " + items.length + " 篇";
         }
       }
 
@@ -186,6 +193,17 @@
       setTimeout(function () {
         btn.textContent = orig;
       }, 1800);
+    });
+  }
+  // 回到顶部按钮
+  var topBtn = document.getElementById("back-to-top-btn");
+  if (topBtn) {
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 360) topBtn.classList.add("visible");
+      else topBtn.classList.remove("visible");
+    });
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 })();

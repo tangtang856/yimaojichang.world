@@ -238,6 +238,7 @@ ${schemaScripts}
     </div>
   </div>
 
+  <button type="button" class="back-to-top" id="back-to-top-btn" aria-label="回到顶部">↑ 顶部</button>
   <script src="${rel(depth, "js/search-index.js")}" defer></script>
   <script src="${rel(depth, "js/app.js")}" defer></script>
 ${extraScriptTags}

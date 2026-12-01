@@ -1,3 +1,4 @@
+import { AIRPORTS } from "../data/airports.js";
 import { BLOG_DATA_1 } from "./data-blog-1.js";
 import { BLOG_DATA_2 } from "./data-blog-2.js";
 import { GUIDES_DATA } from "./data-guides.js";
@@ -16,16 +17,51 @@ export interface ArticleDef {
   sources: string[];
 }
 
+interface ArticleNavContext {
+  index: number;
+  total: number;
+  prev?: { slug: string; h1: string; subLabel?: string };
+  next: { slug: string; h1: string; subLabel?: string };
+  sameTopicPeers: { slug: string; h1: string }[];
+}
+
 function renderArticlePage(
   sectionKey: "guides" | "blog" | "glossary",
   sectionLabel: string,
   navKey: "guides" | "blog" | "glossary",
   schemaType: "Article" | "BlogPosting",
-  art: ArticleDef
+  art: ArticleDef,
+  navCtx: ArticleNavContext
 ): BuiltPage {
   const d = 2;
   const outputPath = `${sectionKey}/${art.slug}/index.html`;
   const canonicalPath = `/${sectionKey}/${art.slug}/`;
+
+  // 合并手动关联与同专题自动延伸链接（去重）
+  const seenPaths = new Set(art.relatedLinks.map((l) => l.path));
+  const autoPeers = navCtx.sameTopicPeers
+    .map((p) => ({ label: p.h1, path: `${sectionKey}/${p.slug}/index.html` }))
+    .filter((p) => !seenPaths.has(p.path))
+    .slice(0, 3);
+
+  // 为每篇文章轮换匹配 3 家收录品牌作为顺手对照内链
+  const brandStart = navCtx.index % AIRPORTS.length;
+  const matchedBrands = [0, 1, 2].map((offset) => AIRPORTS[(brandStart + offset) % AIRPORTS.length]);
+
+  const prevHtml = navCtx.prev
+    ? `<a class="pager-card" href="${rel(d, `${sectionKey}/${navCtx.prev.slug}/index.html`)}">
+              <span class="pager-dir">← 上一篇${navCtx.prev.subLabel ? ` · ${escapeHtml(navCtx.prev.subLabel)}` : ""}</span>
+              <span class="pager-title">${escapeHtml(navCtx.prev.h1)}</span>
+            </a>`
+    : `<a class="pager-card" href="${rel(d, `${sectionKey}/index.html`)}">
+              <span class="pager-dir">← 返回目录</span>
+              <span class="pager-title">查看全部${escapeHtml(sectionLabel)}（共 ${navCtx.total} 篇）</span>
+            </a>`;
+
+  const nextHtml = `<a class="pager-card pager-next" href="${rel(d, `${sectionKey}/${navCtx.next.slug}/index.html`)}">
+              <span class="pager-dir">下一篇${navCtx.next.subLabel ? ` · ${escapeHtml(navCtx.next.subLabel)}` : ""} →</span>
+              <span class="pager-title">${escapeHtml(navCtx.next.h1)}</span>
+            </a>`;
 
   return {
     meta: {
@@ -65,8 +101,8 @@ function renderArticlePage(
         <article class="article-body">
           <div class="card-meta" style="margin-bottom:0.75rem;">
             <span class="tag tag-blue">${escapeHtml(sectionLabel)}</span>
-            <span class="tag">发布日期：${LAST_UPDATED}</span>
-            <span class="tag">最后更新：${LAST_UPDATED}</span>
+            <span class="tag">第 ${navCtx.index + 1} / ${navCtx.total} 篇</span>
+            <span class="tag">更新日期：${LAST_UPDATED}</span>
           </div>
           <h1>${escapeHtml(art.h1)}</h1>
           <div class="callout">
@@ -92,11 +128,17 @@ function renderArticlePage(
           </ul>
 
           <div class="card-muted" style="margin-top:1.5rem;">
-            <strong>延伸阅读与关联内容：</strong>
+            <strong>延伸阅读与站内关联推荐：</strong>
             <ul style="margin:0.5rem 0 0;">
               ${art.relatedLinks.map((l) => `<li><a href="${rel(d, l.path)}">${escapeHtml(l.label)}</a></li>`).join("\n              ")}
+              ${autoPeers.map((l) => `<li><a href="${rel(d, l.path)}">同专题推荐：${escapeHtml(l.label)}</a></li>`).join("\n              ")}
             </ul>
           </div>
+
+          <nav class="article-pager" aria-label="文章连续阅读导航">
+            ${prevHtml}
+            ${nextHtml}
+          </nav>
         </article>
 
         <aside class="article-sidebar">
@@ -107,11 +149,23 @@ function renderArticlePage(
             </ul>
           </div>
           <div class="sidebar-box">
-            <h3>相关推荐入口</h3>
+            <h3>顺手对比参考品牌</h3>
             <ul class="sidebar-list">
-              <li><a href="${rel(d, "recommend/index.html")}">按需求查看推荐专题</a></li>
-              <li><a href="${rel(d, "ranking/value/index.html")}">性价比排行榜</a></li>
-              <li><a href="${rel(d, "compare/index.html")}">机场与 VPN 横向对比</a></li>
+              ${matchedBrands
+                .map(
+                  (b) =>
+                    `<li><a href="${rel(d, `airport/${b.slug}/index.html`)}">${escapeHtml(b.name)}</a>（<a href="${rel(d, `review/${b.slug}/index.html`)}">评测</a>）</li>`
+                )
+                .join("\n              ")}
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>快捷导航入口</h3>
+            <ul class="sidebar-list">
+              <li><a href="${rel(d, `${sectionKey}/index.html`)}">返回${escapeHtml(sectionLabel)}目录</a></li>
+              <li><a href="${rel(d, "recommend/index.html")}">按场景查看推荐专题</a></li>
+              <li><a href="${rel(d, "ranking/value/index.html")}">性价比每 GB 排行榜</a></li>
+              <li><a href="${rel(d, "compare/index.html")}">14 家机场横向对比</a></li>
             </ul>
           </div>
         </aside>
@@ -149,7 +203,10 @@ export function buildArticlePages(): BuiltPage[] {
         <p class="section-desc" style="margin-bottom:1.25rem;">覆盖 Windows、Android、iOS、macOS、Linux 与软路由全场景，点击下方平台标签可快速筛选对应教程。</p>
 
         <div class="archive-toolbar">
-          <input type="search" class="archive-search-input" data-archive-search="guides-list" placeholder="输入系统或软件关键词筛选教程（如 Clash、v2rayNG、TUN、Mac）..." aria-label="筛选教程">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <input type="search" class="archive-search-input" data-archive-search="guides-list" placeholder="输入系统或软件关键词筛选教程（如 Clash、v2rayNG、TUN、Mac）..." aria-label="筛选教程">
+            <span class="tag tag-blue" data-archive-count="guides-list">当前显示 ${GUIDES_DATA.length} / ${GUIDES_DATA.length} 篇</span>
+          </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.45rem;" data-filter-bar="guides-list">
             <button type="button" class="btn btn-primary btn-sm" data-cat="all">全部（${GUIDES_DATA.length}）</button>
             ${guidePlatforms
@@ -179,8 +236,22 @@ export function buildArticlePages(): BuiltPage[] {
     </section>`
   });
 
-  for (const g of GUIDES_DATA) {
-    pages.push(renderArticlePage("guides", "使用教程", "guides", "Article", g));
+  for (let i = 0; i < GUIDES_DATA.length; i++) {
+    const g = GUIDES_DATA[i];
+    const prev = i > 0 ? GUIDES_DATA[i - 1] : undefined;
+    const next = GUIDES_DATA[(i + 1) % GUIDES_DATA.length];
+    const sameTopicPeers = GUIDES_DATA.filter(
+      (item) => item.slug !== g.slug && item.platformGroup === g.platformGroup
+    );
+    pages.push(
+      renderArticlePage("guides", "使用教程", "guides", "Article", g, {
+        index: i,
+        total: GUIDES_DATA.length,
+        prev: prev ? { slug: prev.slug, h1: prev.h1, subLabel: prev.platformGroup } : undefined,
+        next: { slug: next.slug, h1: next.h1, subLabel: next.platformGroup },
+        sameTopicPeers
+      })
+    );
   }
 
   // 2. 博客文章 (/blog/ + 100 篇原创文章)
@@ -210,7 +281,10 @@ export function buildArticlePages(): BuiltPage[] {
         <p class="section-desc" style="margin-bottom:1.25rem;">系统覆盖选型避坑、线路与原理、协议与客户端、AI 与办公、流媒体与影音、14 家品牌对比及分流安全实务，点击标签即可快速按专题过滤。</p>
 
         <div class="archive-toolbar">
-          <input type="search" class="archive-search-input" data-archive-search="blog-list" placeholder="输入关键词快速过滤 100 篇文章（如 IEPL、ChatGPT、4K、微风网络、倍率）..." aria-label="筛选文章">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <input type="search" class="archive-search-input" data-archive-search="blog-list" placeholder="输入关键词快速过滤 100 篇文章（如 IEPL、ChatGPT、4K、微风网络、倍率）..." aria-label="筛选文章">
+            <span class="tag tag-blue" data-archive-count="blog-list">当前显示 ${ALL_BLOGS.length} / ${ALL_BLOGS.length} 篇</span>
+          </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.45rem;" data-filter-bar="blog-list">
             <button type="button" class="btn btn-primary btn-sm" data-cat="all">全部文章（${ALL_BLOGS.length}）</button>
             ${blogCategories
@@ -240,8 +314,22 @@ export function buildArticlePages(): BuiltPage[] {
     </section>`
   });
 
-  for (const b of ALL_BLOGS) {
-    pages.push(renderArticlePage("blog", "博客文章", "blog", "BlogPosting", b));
+  for (let i = 0; i < ALL_BLOGS.length; i++) {
+    const b = ALL_BLOGS[i];
+    const prev = i > 0 ? ALL_BLOGS[i - 1] : undefined;
+    const next = ALL_BLOGS[(i + 1) % ALL_BLOGS.length];
+    const sameTopicPeers = ALL_BLOGS.filter(
+      (item) => item.slug !== b.slug && item.category === b.category
+    );
+    pages.push(
+      renderArticlePage("blog", "博客文章", "blog", "BlogPosting", b, {
+        index: i,
+        total: ALL_BLOGS.length,
+        prev: prev ? { slug: prev.slug, h1: prev.h1, subLabel: prev.category } : undefined,
+        next: { slug: next.slug, h1: next.h1, subLabel: next.category },
+        sameTopicPeers
+      })
+    );
   }
 
   // 3. 知识百科 / 5 篇术语条目
@@ -428,8 +516,20 @@ export function buildArticlePages(): BuiltPage[] {
     </section>`
   });
 
-  for (const gl of glossaries) {
-    pages.push(renderArticlePage("glossary", "知识百科", "glossary", "Article", gl));
+  for (let i = 0; i < glossaries.length; i++) {
+    const gl = glossaries[i];
+    const prev = i > 0 ? glossaries[i - 1] : undefined;
+    const next = glossaries[(i + 1) % glossaries.length];
+    const sameTopicPeers = glossaries.filter((item) => item.slug !== gl.slug);
+    pages.push(
+      renderArticlePage("glossary", "知识百科", "glossary", "Article", gl, {
+        index: i,
+        total: glossaries.length,
+        prev: prev ? { slug: prev.slug, h1: prev.h1 } : undefined,
+        next: { slug: next.slug, h1: next.h1 },
+        sameTopicPeers
+      })
+    );
   }
 
   return pages;
