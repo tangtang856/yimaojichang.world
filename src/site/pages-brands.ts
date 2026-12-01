@@ -297,7 +297,7 @@ export function buildBrandPages(): BuiltPage[] {
           <div class="table-wrap" style="margin-bottom:1.5rem;">
             <table>
               <tbody>
-                <tr><th>直达官网</th><td>${a.affiliateUrl ? `<a href="${escapeHtml(a.affiliateUrl)}" rel="noopener noreferrer nofollow" target="_blank">${escapeHtml(a.affiliateUrl)}</a>` : "尚未核实"}</td></tr>
+                <tr><th>直达官网</th><td>${a.affiliateUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(a.affiliateUrl)}" rel="noopener noreferrer nofollow" target="_blank">立刻前往官网</a>` : "尚未核实"}</td></tr>
                 <tr><th>线路架构</th><td>${escapeHtml(a.lineType)}</td></tr>
                 <tr><th>起步价格</th><td>${escapeHtml(startingStr)}（基础核算 ${escapeHtml(perGbSummary)}）</td></tr>
                 <tr><th>支持协议</th><td>${escapeHtml(a.protocols.join("、"))}</td></tr>
