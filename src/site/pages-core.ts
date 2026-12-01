@@ -172,29 +172,6 @@ export function buildCorePages(): BuiltPage[] {
     url: `${SITE_DOMAIN}/`
   };
 
-  const quickBudget = [AIRPORTS[0], AIRPORTS[9], AIRPORTS[2], AIRPORTS[6]]; // breezenet, feiv, feimaoyun, firefly
-  const quickDedicated = [AIRPORTS[8], AIRPORTS[5], AIRPORTS[4], AIRPORTS[3]]; // yinxingren, flashleap, lingmao, wuyou
-  const quickBalanced = [AIRPORTS[1], AIRPORTS[7], AIRPORTS[13], AIRPORTS[10]]; // muguang, kuajiecloud, quanqiuyun, laddercloud
-
-  const renderQuickGroup = (groupKey: string, list: Airport[], visible: boolean) =>
-    `<div class="quick-pick-list" data-quick-group="${groupKey}" style="${visible ? "" : "display:none;"}">
-      ${list
-        .map((a) => {
-          const perGb = getStarterPerGb(a);
-          return `<div class="quick-pick-row">
-            <div>
-              <strong><a href="${rel(homeDepth, `airport/${a.slug}/index.html`)}">${escapeHtml(a.name)}</a></strong>
-              <small>${escapeHtml(a.lineType)} · ${escapeHtml(formatPriceLabel(a))} · ${escapeHtml(formatQuotaSummary(a))}${perGb !== null ? ` · ¥${perGb.toFixed(3)}/GB` : ""}</small>
-            </div>
-            <div style="display:flex;gap:0.35rem;">
-              ${a.affiliateUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达</a>` : ""}
-              <a class="btn btn-secondary btn-sm" href="${rel(homeDepth, `review/${a.slug}/index.html`)}">评测</a>
-            </div>
-          </div>`;
-        })
-        .join("\n      ")}
-    </div>`;
-
   pages.push({
     meta: {
       outputPath: "index.html",
@@ -205,13 +182,13 @@ export function buildCorePages(): BuiltPage[] {
       keywords: "机场推荐, 机场节点, 性价比机场, 梯子推荐, vpn, vpn机场, vpn节点, vpn推荐, 一毛机场",
       h1: "2026 机场推荐与梯子 VPN 节点实用评估指南",
       navKey: "home",
-      extraScripts: ["js/airports-data.js", "js/nodes-data.js", "js/nodes-widget.js"],
+      extraScripts: ["js/airports-data.js", "js/nodes-data.js", "js/nodes-widget.js", "js/hero-globe.js"],
       extraSchemas: [homeOrgSchema, homeWebSiteSchema, homeFaqSchema],
       searchCategory: "首页总览",
       searchKeywords: "机场推荐 机场节点 性价比机场 梯子推荐 vpn vpn机场 vpn节点 vpn推荐"
     },
     body: `
-    <!-- Section 2: Split Asymmetric Hero + Quick Decision Panel -->
+    <!-- Section 2: Split Asymmetric Hero + Interactive Global Node Globe -->
     <section class="hero-split-wrap">
       <div class="container hero-split">
         <div>
@@ -228,19 +205,95 @@ export function buildCorePages(): BuiltPage[] {
           <p class="hero-note">透明原则：价格与测速参考均标明出处，本地跨运营商实际复测状态统一标示“尚未核实”。</p>
         </div>
 
-        <aside class="quick-picker-panel" aria-label="10 秒按预算速选">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
-            <strong style="font-size:0.96rem;">按预算 10 秒速选参考</strong>
-            <a href="${rel(homeDepth, "recommend/index.html")}" style="font-size:0.82rem;">全部 6 类场景 →</a>
+        <aside class="hero-globe-panel" id="hero-globe-panel" aria-label="全球节点分布地球">
+          <div class="hero-globe-head">
+            <span class="hero-globe-title"><span class="pulse-dot" aria-hidden="true"></span>全球节点拓扑地球</span>
+            <span class="hero-globe-sub">点击国家标记查看节点参考</span>
           </div>
-          <div class="quick-picker-tabs">
-            <button type="button" class="btn btn-primary btn-sm" data-quick-tab="budget">低预算 ≤¥16</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-quick-tab="dedicated">IEPL/IPLC 专线</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-quick-tab="balanced">¥20+ 均衡大流量</button>
+          <div class="globe-svg-wrap">
+            <svg class="globe-svg" viewBox="0 0 400 285" role="img" aria-label="标记日本、台湾、美国、新加坡和香港的节点地球图">
+              <defs>
+                <radialGradient id="globeSphereGrad" cx="42%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#115e59" stop-opacity="0.9"/>
+                  <stop offset="55%" stop-color="#0f172a" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#020617" stop-opacity="1"/>
+                </radialGradient>
+                <clipPath id="globeClip">
+                  <circle cx="200" cy="142" r="116"/>
+                </clipPath>
+              </defs>
+
+              <!-- 外层轨道环 -->
+              <circle class="globe-orbit" cx="200" cy="142" r="129" fill="none" stroke="rgba(45,212,191,0.18)" stroke-width="1" stroke-dasharray="4 6"/>
+              <!-- 地球本体 -->
+              <circle cx="200" cy="142" r="116" fill="url(#globeSphereGrad)" stroke="rgba(94,234,212,0.35)" stroke-width="1.5"/>
+
+              <g clip-path="url(#globeClip)">
+                <!-- 经纬网格 -->
+                <ellipse cx="200" cy="142" rx="116" ry="38" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
+                <ellipse cx="200" cy="142" rx="116" ry="78" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
+                <ellipse cx="200" cy="142" rx="44" ry="116" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
+                <ellipse cx="200" cy="142" rx="86" ry="116" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
+                <line x1="84" y1="142" x2="316" y2="142" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
+
+                <!-- 简化大陆轮廓（亚太、东南亚、北美） -->
+                <path d="M92,90 C112,72 152,65 182,78 C196,86 198,108 184,126 C172,142 156,154 140,152 C122,150 104,138 94,118 Z" fill="rgba(45,212,191,0.13)" stroke="rgba(94,234,212,0.22)" stroke-width="0.8"/>
+                <path d="M132,164 C146,162 160,170 162,184 C156,198 140,202 128,190 Z" fill="rgba(45,212,191,0.13)" stroke="rgba(94,234,212,0.22)" stroke-width="0.8"/>
+                <path d="M214,88 C226,86 236,96 232,110 C224,118 214,112 214,98 Z" fill="rgba(45,212,191,0.16)" stroke="rgba(94,234,212,0.25)" stroke-width="0.8"/>
+                <path d="M266,76 C294,74 316,90 318,118 C314,142 296,154 282,142 C270,126 262,102 266,76 Z" fill="rgba(45,212,191,0.13)" stroke="rgba(94,234,212,0.22)" stroke-width="0.8"/>
+
+                <!-- 动态航线连接弧 -->
+                <path class="globe-arc" data-globe-arc="hk" d="M142,126 Q152,132 162,138"/>
+                <path class="globe-arc" data-globe-arc="tw" d="M162,138 Q178,128 192,132"/>
+                <path class="globe-arc active" data-globe-arc="jp" d="M162,138 Q194,104 224,100"/>
+                <path class="globe-arc" data-globe-arc="sg" d="M162,138 Q148,158 146,180"/>
+                <path class="globe-arc" data-globe-arc="us" d="M162,138 Q236,78 296,108"/>
+              </g>
+
+              <!-- 交互国家节点标记 -->
+              <g class="globe-pin active" data-globe-node="jp">
+                <circle class="globe-pin-ring" cx="224" cy="100" r="11"/>
+                <circle class="globe-pin-core" cx="224" cy="100" r="4.5"/>
+                <text class="globe-pin-label" x="236" y="96">🇯🇵 日本</text>
+              </g>
+              <g class="globe-pin" data-globe-node="tw">
+                <circle class="globe-pin-ring" cx="192" cy="132" r="10"/>
+                <circle class="globe-pin-core" cx="192" cy="132" r="4"/>
+                <text class="globe-pin-label" x="204" y="136">🇹🇼 台湾</text>
+              </g>
+              <g class="globe-pin" data-globe-node="us">
+                <circle class="globe-pin-ring" cx="296" cy="108" r="11"/>
+                <circle class="globe-pin-core" cx="296" cy="108" r="4.5"/>
+                <text class="globe-pin-label" x="266" y="88">🇺🇸 美国</text>
+              </g>
+              <g class="globe-pin" data-globe-node="sg">
+                <circle class="globe-pin-ring" cx="146" cy="180" r="10.5"/>
+                <circle class="globe-pin-core" cx="146" cy="180" r="4.2"/>
+                <text class="globe-pin-label" x="158" y="186">🇸🇬 新加坡</text>
+              </g>
+              <g class="globe-pin" data-globe-node="hk">
+                <circle class="globe-pin-ring" cx="162" cy="138" r="10"/>
+                <circle class="globe-pin-core" cx="162" cy="138" r="4"/>
+                <text class="globe-pin-label" x="114" y="136">🇭🇰 香港</text>
+              </g>
+            </svg>
           </div>
-          ${renderQuickGroup("budget", quickBudget, true)}
-          ${renderQuickGroup("dedicated", quickDedicated, false)}
-          ${renderQuickGroup("balanced", quickBalanced, false)}
+
+          <div class="globe-country-bar">
+            <button type="button" class="globe-country-btn active" data-globe-btn="jp">🇯🇵 日本</button>
+            <button type="button" class="globe-country-btn" data-globe-btn="tw">🇹🇼 台湾</button>
+            <button type="button" class="globe-country-btn" data-globe-btn="us">🇺🇸 美国</button>
+            <button type="button" class="globe-country-btn" data-globe-btn="sg">🇸🇬 新加坡</button>
+            <button type="button" class="globe-country-btn" data-globe-btn="hk">🇭🇰 香港</button>
+          </div>
+
+          <div class="globe-info-card">
+            <div>
+              <strong id="globe-info-title">🇯🇵 日本节点 · 东京原生落地</strong>
+              <small id="globe-info-meta">覆盖 AI 服务与日区低延迟节点（采样参考）</small>
+            </div>
+            <a id="globe-info-link" href="${rel(homeDepth, "airport/yinxingren/index.html")}">查看节点档案 →</a>
+          </div>
         </aside>
       </div>
     </section>

@@ -104,7 +104,7 @@
   <main id="main-content">
     
     
-    <!-- Section 2: Split Asymmetric Hero + Quick Decision Panel -->
+    <!-- Section 2: Split Asymmetric Hero + Interactive Global Node Globe -->
     <section class="hero-split-wrap">
       <div class="container hero-split">
         <div>
@@ -121,142 +121,95 @@
           <p class="hero-note">透明原则：价格与测速参考均标明出处，本地跨运营商实际复测状态统一标示“尚未核实”。</p>
         </div>
 
-        <aside class="quick-picker-panel" aria-label="10 秒按预算速选">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
-            <strong style="font-size:0.96rem;">按预算 10 秒速选参考</strong>
-            <a href="recommend/index.html" style="font-size:0.82rem;">全部 6 类场景 →</a>
+        <aside class="hero-globe-panel" id="hero-globe-panel" aria-label="全球节点分布地球">
+          <div class="hero-globe-head">
+            <span class="hero-globe-title"><span class="pulse-dot" aria-hidden="true"></span>全球节点拓扑地球</span>
+            <span class="hero-globe-sub">点击国家标记查看节点参考</span>
           </div>
-          <div class="quick-picker-tabs">
-            <button type="button" class="btn btn-primary btn-sm" data-quick-tab="budget">低预算 ≤¥16</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-quick-tab="dedicated">IEPL/IPLC 专线</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-quick-tab="balanced">¥20+ 均衡大流量</button>
+          <div class="globe-svg-wrap">
+            <svg class="globe-svg" viewBox="0 0 400 285" role="img" aria-label="标记日本、台湾、美国、新加坡和香港的节点地球图">
+              <defs>
+                <radialGradient id="globeSphereGrad" cx="42%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#115e59" stop-opacity="0.9"/>
+                  <stop offset="55%" stop-color="#0f172a" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#020617" stop-opacity="1"/>
+                </radialGradient>
+                <clipPath id="globeClip">
+                  <circle cx="200" cy="142" r="116"/>
+                </clipPath>
+              </defs>
+
+              <!-- 外层轨道环 -->
+              <circle class="globe-orbit" cx="200" cy="142" r="129" fill="none" stroke="rgba(45,212,191,0.18)" stroke-width="1" stroke-dasharray="4 6"/>
+              <!-- 地球本体 -->
+              <circle cx="200" cy="142" r="116" fill="url(#globeSphereGrad)" stroke="rgba(94,234,212,0.35)" stroke-width="1.5"/>
+
+              <g clip-path="url(#globeClip)">
+                <!-- 经纬网格 -->
+                <ellipse cx="200" cy="142" rx="116" ry="38" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
+                <ellipse cx="200" cy="142" rx="116" ry="78" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
+                <ellipse cx="200" cy="142" rx="44" ry="116" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
+                <ellipse cx="200" cy="142" rx="86" ry="116" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
+                <line x1="84" y1="142" x2="316" y2="142" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
+
+                <!-- 简化大陆轮廓（亚太、东南亚、北美） -->
+                <path d="M92,90 C112,72 152,65 182,78 C196,86 198,108 184,126 C172,142 156,154 140,152 C122,150 104,138 94,118 Z" fill="rgba(45,212,191,0.13)" stroke="rgba(94,234,212,0.22)" stroke-width="0.8"/>
+                <path d="M132,164 C146,162 160,170 162,184 C156,198 140,202 128,190 Z" fill="rgba(45,212,191,0.13)" stroke="rgba(94,234,212,0.22)" stroke-width="0.8"/>
+                <path d="M214,88 C226,86 236,96 232,110 C224,118 214,112 214,98 Z" fill="rgba(45,212,191,0.16)" stroke="rgba(94,234,212,0.25)" stroke-width="0.8"/>
+                <path d="M266,76 C294,74 316,90 318,118 C314,142 296,154 282,142 C270,126 262,102 266,76 Z" fill="rgba(45,212,191,0.13)" stroke="rgba(94,234,212,0.22)" stroke-width="0.8"/>
+
+                <!-- 动态航线连接弧 -->
+                <path class="globe-arc" data-globe-arc="hk" d="M142,126 Q152,132 162,138"/>
+                <path class="globe-arc" data-globe-arc="tw" d="M162,138 Q178,128 192,132"/>
+                <path class="globe-arc active" data-globe-arc="jp" d="M162,138 Q194,104 224,100"/>
+                <path class="globe-arc" data-globe-arc="sg" d="M162,138 Q148,158 146,180"/>
+                <path class="globe-arc" data-globe-arc="us" d="M162,138 Q236,78 296,108"/>
+              </g>
+
+              <!-- 交互国家节点标记 -->
+              <g class="globe-pin active" data-globe-node="jp">
+                <circle class="globe-pin-ring" cx="224" cy="100" r="11"/>
+                <circle class="globe-pin-core" cx="224" cy="100" r="4.5"/>
+                <text class="globe-pin-label" x="236" y="96">🇯🇵 日本</text>
+              </g>
+              <g class="globe-pin" data-globe-node="tw">
+                <circle class="globe-pin-ring" cx="192" cy="132" r="10"/>
+                <circle class="globe-pin-core" cx="192" cy="132" r="4"/>
+                <text class="globe-pin-label" x="204" y="136">🇹🇼 台湾</text>
+              </g>
+              <g class="globe-pin" data-globe-node="us">
+                <circle class="globe-pin-ring" cx="296" cy="108" r="11"/>
+                <circle class="globe-pin-core" cx="296" cy="108" r="4.5"/>
+                <text class="globe-pin-label" x="266" y="88">🇺🇸 美国</text>
+              </g>
+              <g class="globe-pin" data-globe-node="sg">
+                <circle class="globe-pin-ring" cx="146" cy="180" r="10.5"/>
+                <circle class="globe-pin-core" cx="146" cy="180" r="4.2"/>
+                <text class="globe-pin-label" x="158" y="186">🇸🇬 新加坡</text>
+              </g>
+              <g class="globe-pin" data-globe-node="hk">
+                <circle class="globe-pin-ring" cx="162" cy="138" r="10"/>
+                <circle class="globe-pin-core" cx="162" cy="138" r="4"/>
+                <text class="globe-pin-label" x="114" y="136">🇭🇰 香港</text>
+              </g>
+            </svg>
           </div>
-          <div class="quick-pick-list" data-quick-group="budget" style="">
-      <div class="quick-pick-row">
+
+          <div class="globe-country-bar">
+            <button type="button" class="globe-country-btn active" data-globe-btn="jp">🇯🇵 日本</button>
+            <button type="button" class="globe-country-btn" data-globe-btn="tw">🇹🇼 台湾</button>
+            <button type="button" class="globe-country-btn" data-globe-btn="us">🇺🇸 美国</button>
+            <button type="button" class="globe-country-btn" data-globe-btn="sg">🇸🇬 新加坡</button>
+            <button type="button" class="globe-country-btn" data-globe-btn="hk">🇭🇰 香港</button>
+          </div>
+
+          <div class="globe-info-card">
             <div>
-              <strong><a href="airport/breezenet/index.html">微风网络 Breezenet</a></strong>
-              <small>IEPL/IPLC · ¥8/月起 · 200 GB/月 · ¥0.040/GB</small>
+              <strong id="globe-info-title">🇯🇵 日本节点 · 东京原生落地</strong>
+              <small id="globe-info-meta">覆盖 AI 服务与日区低延迟节点（采样参考）</small>
             </div>
-            <div style="display:flex;gap:0.35rem;">
-              <a class="btn btn-primary btn-sm" href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow">直达</a>
-              <a class="btn btn-secondary btn-sm" href="review/breezenet/index.html">评测</a>
-            </div>
+            <a id="globe-info-link" href="airport/yinxingren/index.html">查看节点档案 →</a>
           </div>
-      <div class="quick-pick-row">
-            <div>
-              <strong><a href="airport/feiv/index.html">飞V</a></strong>
-              <small>优化线路 · ¥4.9/月起 · 100 GB/月 · ¥0.049/GB</small>
-            </div>
-            <div style="display:flex;gap:0.35rem;">
-              <a class="btn btn-primary btn-sm" href="https://varnexa.flyvaff.com/#/?code=Ks7qO8qe" target="_blank" rel="noopener noreferrer nofollow">直达</a>
-              <a class="btn btn-secondary btn-sm" href="review/feiv/index.html">评测</a>
-            </div>
-          </div>
-      <div class="quick-pick-row">
-            <div>
-              <strong><a href="airport/feimaoyun/index.html">飞猫云</a></strong>
-              <small>IEPL/IPLC / 优质中转 · ¥7/月起（年付折算） · 150 GB/月 · ¥0.047/GB</small>
-            </div>
-            <div style="display:flex;gap:0.35rem;">
-              <a class="btn btn-primary btn-sm" href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow">直达</a>
-              <a class="btn btn-secondary btn-sm" href="review/feimaoyun/index.html">评测</a>
-            </div>
-          </div>
-      <div class="quick-pick-row">
-            <div>
-              <strong><a href="airport/firefly/index.html">萤火虫（Firefly）</a></strong>
-              <small>优质线路 · ¥8/月起（年付折算） · 60 GB/月 · ¥0.133/GB</small>
-            </div>
-            <div style="display:flex;gap:0.35rem;">
-              <a class="btn btn-primary btn-sm" href="https://vip02.fireflyaff.com/#/?code=uTKLkAyC" target="_blank" rel="noopener noreferrer nofollow">直达</a>
-              <a class="btn btn-secondary btn-sm" href="review/firefly/index.html">评测</a>
-            </div>
-          </div>
-    </div>
-          <div class="quick-pick-list" data-quick-group="dedicated" style="display:none;">
-      <div class="quick-pick-row">
-            <div>
-              <strong><a href="airport/yinxingren/index.html">隐形人</a></strong>
-              <small>IEPL纯专线 · ¥24/月起 · 144 GB/月 · ¥0.167/GB</small>
-            </div>
-            <div style="display:flex;gap:0.35rem;">
-              <a class="btn btn-primary btn-sm" href="https://varnexa.invisibleaff.com/#/?code=5BkMj6bD" target="_blank" rel="noopener noreferrer nofollow">直达</a>
-              <a class="btn btn-secondary btn-sm" href="review/yinxingren/index.html">评测</a>
-            </div>
-          </div>
-      <div class="quick-pick-row">
-            <div>
-              <strong><a href="airport/flashleap/index.html">闪跃 FlashLeap</a></strong>
-              <small>IPLC纯专线 · ¥24/月起 · 150 GB/月 · ¥0.160/GB</small>
-            </div>
-            <div style="display:flex;gap:0.35rem;">
-              <a class="btn btn-primary btn-sm" href="https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3" target="_blank" rel="noopener noreferrer nofollow">直达</a>
-              <a class="btn btn-secondary btn-sm" href="review/flashleap/index.html">评测</a>
-            </div>
-          </div>
-      <div class="quick-pick-row">
-            <div>
-              <strong><a href="airport/lingmao/index.html">灵猫</a></strong>
-              <small>IPLC · ¥25/月起 · 150 GB/月 · ¥0.167/GB</small>
-            </div>
-            <div style="display:flex;gap:0.35rem;">
-              <a class="btn btn-primary btn-sm" href="https://vip02.civetaff.com/#/?code=SXY8qyrG" target="_blank" rel="noopener noreferrer nofollow">直达</a>
-              <a class="btn btn-secondary btn-sm" href="review/lingmao/index.html">评测</a>
-            </div>
-          </div>
-      <div class="quick-pick-row">
-            <div>
-              <strong><a href="airport/wuyou/index.html">无忧</a></strong>
-              <small>IPLC · ¥19/月起 · 100 GB/月 · ¥0.190/GB</small>
-            </div>
-            <div style="display:flex;gap:0.35rem;">
-              <a class="btn btn-primary btn-sm" href="https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J" target="_blank" rel="noopener noreferrer nofollow">直达</a>
-              <a class="btn btn-secondary btn-sm" href="review/wuyou/index.html">评测</a>
-            </div>
-          </div>
-    </div>
-          <div class="quick-pick-list" data-quick-group="balanced" style="display:none;">
-      <div class="quick-pick-row">
-            <div>
-              <strong><a href="airport/muguang/index.html">暮光网络</a></strong>
-              <small>专线节点 · ¥20/月起 · 120 GB/月 · ¥0.167/GB</small>
-            </div>
-            <div style="display:flex;gap:0.35rem;">
-              <a class="btn btn-primary btn-sm" href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow">直达</a>
-              <a class="btn btn-secondary btn-sm" href="review/muguang/index.html">评测</a>
-            </div>
-          </div>
-      <div class="quick-pick-row">
-            <div>
-              <strong><a href="airport/kuajiecloud/index.html">跨界</a></strong>
-              <small>全专线架构 · ¥20/月起 · 120 GB/月 · ¥0.167/GB</small>
-            </div>
-            <div style="display:flex;gap:0.35rem;">
-              <a class="btn btn-primary btn-sm" href="https://vip02.kuajieaff.com/#/?code=CpJKZicY" target="_blank" rel="noopener noreferrer nofollow">直达</a>
-              <a class="btn btn-secondary btn-sm" href="review/kuajiecloud/index.html">评测</a>
-            </div>
-          </div>
-      <div class="quick-pick-row">
-            <div>
-              <strong><a href="airport/quanqiuyun/index.html">全球云</a></strong>
-              <small>中转优化 · ¥20/月起 · 120 GB/月 · ¥0.167/GB</small>
-            </div>
-            <div style="display:flex;gap:0.35rem;">
-              <a class="btn btn-primary btn-sm" href="https://sswdh.gcvipaff.com/#/?code=8N1mSmYo" target="_blank" rel="noopener noreferrer nofollow">直达</a>
-              <a class="btn btn-secondary btn-sm" href="review/quanqiuyun/index.html">评测</a>
-            </div>
-          </div>
-      <div class="quick-pick-row">
-            <div>
-              <strong><a href="airport/laddercloud/index.html">梯子云 LadderCloud</a></strong>
-              <small>优化中转/专线 · ¥25/月起 · 125 GB/月 · ¥0.200/GB</small>
-            </div>
-            <div style="display:flex;gap:0.35rem;">
-              <a class="btn btn-primary btn-sm" href="https://varnexa.ladderaff.com/#/?code=eC6eLAbq" target="_blank" rel="noopener noreferrer nofollow">直达</a>
-              <a class="btn btn-secondary btn-sm" href="review/laddercloud/index.html">评测</a>
-            </div>
-          </div>
-    </div>
         </aside>
       </div>
     </section>
@@ -1147,5 +1100,6 @@
   <script src="js/airports-data.js" defer></script>
   <script src="js/nodes-data.js" defer></script>
   <script src="js/nodes-widget.js" defer></script>
+  <script src="js/hero-globe.js" defer></script>
 </body>
 </html>
