@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows 客户端教程 - Clash Verge Rev 安装、导入订阅与分流设置 | 一猫机场</title>
+  <meta name="description" content="Windows 平台使用 Clash Verge Rev 配置机场订阅链接、开启系统代理或 TUN 模式以及排查端口冲突的详细步骤。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yimaojichang.world/guides/windows/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="一猫机场资讯">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Windows 客户端教程 - Clash Verge Rev 安装、导入订阅与分流设置 | 一猫机场">
+  <meta property="og:description" content="Windows 平台使用 Clash Verge Rev 配置机场订阅链接、开启系统代理或 TUN 模式以及排查端口冲突的详细步骤。">
+  <meta property="og:url" content="https://yimaojichang.world/guides/windows/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Windows 客户端教程 - Clash Verge Rev 安装、导入订阅与分流设置 | 一猫机场">
+  <meta name="twitter:description" content="Windows 平台使用 Clash Verge Rev 配置机场订阅链接、开启系统代理或 TUN 模式以及排查端口冲突的详细步骤。">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://yimaojichang.world/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "使用教程",
+        "item": "https://yimaojichang.world/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Windows 教程：Clash Verge Rev 安装与配置指南",
+        "item": "https://yimaojichang.world/guides/windows/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Windows 教程：Clash Verge Rev 安装与配置指南",
+    "description": "Windows 平台使用 Clash Verge Rev 配置机场订阅链接、开启系统代理或 TUN 模式以及排查端口冲突的详细步骤。",
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "author": {
+      "@type": "Organization",
+      "name": "一猫机场资讯"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "一猫机场资讯"
+    },
+    "mainEntityOfPage": "https://yimaojichang.world/guides/windows/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="logo-mark" aria-hidden="true">猫</span>
+        <span>一猫机场</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+          <a href="../../index.html">首页</a>
+          <a href="../../recommend/index.html">机场推荐</a>
+          <a href="../../ranking/overall/index.html">机场排行</a>
+          <a href="../../review/index.html">机场评测</a>
+          <a href="../../compare/index.html">机场对比</a>
+          <a href="../../guides/index.html" class="active">使用教程</a>
+          <a href="../../blog/index.html">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="search-open-btn" aria-label="站内搜索">搜索</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="../../index.html">首页</a> <span aria-hidden="true">/</span>
+        <a href="../../guides/index.html">使用教程</a> <span aria-hidden="true">/</span>
+        <span aria-current="page">Windows 教程：Clash Verge Rev 安装与配置指南</span>
+      </nav>
+    </div>
+    
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-body">
+          <div class="card-meta" style="margin-bottom:0.75rem;">
+            <span class="tag tag-blue">使用教程</span>
+            <span class="tag">发布日期：2026-12-01</span>
+            <span class="tag">最后更新：2026-12-01</span>
+          </div>
+          <h1>Windows 教程：Clash Verge Rev 安装与配置指南</h1>
+          <div class="callout">
+            <span class="callout-title">核心结论</span>
+            <p style="margin:0;">在 Windows 上配置机场节点订阅，核心步骤为：从官方 GitHub 仓库下载 Clash Verge Rev -&gt; 导入订阅链接 -&gt; 选择规则分流模式（Rule）-&gt; 开启系统代理。</p>
+          </div>
+
+          <h2 id="sec-1">一、获取正版开源客户端</h2>
+          <p>Clash Verge Rev 是目前 Windows 桌面端维护活跃的 Mihomo（Clash Meta）图形界面客户端，代码在 GitHub 以 GPL-3.0 协议开源且完全免费。</p>
+          <p>务必仅从官方 GitHub Releases 页面下载对应系统架构（通常为 x64 / arm64）的安装包，避免通过搜索引擎广告进入第三方打包站，防止植入恶意程序。</p>
+          <ul>
+            <li>系统要求：Windows 10 / Windows 11 64 位版本。</li>
+            <li>常见安装包格式：.exe 安装程序或便携压缩包。</li>
+          </ul>
+
+          <h2 id="sec-2">二、导入机场订阅与更新配置</h2>
+          <p>打开 Clash Verge Rev 后，进入左侧“订阅（Profiles）”页面，将服务商后台提供的 Clash/Mihomo 订阅 URL 粘贴到顶部输入框并点击“导入”。</p>
+          <p>导入成功后，点击选中刚添加的配置文件使其处于激活状态，并在“代理（Proxies）”页面确认上方模式为“规则（Rule）”，然后展开节点分组，挑选延迟较低且倍率合理的地区节点。</p>
+          
+
+          <h2 id="sec-3">三、开启系统代理与 TUN 模式选择</h2>
+          <p>在“设置（Settings）”中开启“系统代理（System Proxy）”即可让 Chrome、Edge 等浏览器按规则分流访问。如果遇到命令行工具、游戏客户端或 UWP 应用不走系统代理，可启用“虚拟网卡模式（TUN Mode）”。</p>
+          <p>使用 TUN 模式前通常需要先安装一次服务模式（Service Mode），并建议关闭其他冲突的加速器或 VPN 客户端。</p>
+          
+
+          <h2>参考与信息来源</h2>
+          <ul>
+            <li>Clash Verge Rev 官方开源仓库说明（github.com/clash-verge-rev/clash-verge-rev）</li>
+            <li>Mihomo 内核配置规范文档</li>
+          </ul>
+
+          <div class="card-muted" style="margin-top:1.5rem;">
+            <strong>延伸阅读与关联内容：</strong>
+            <ul style="margin:0.5rem 0 0;">
+              <li><a href="../../glossary/clash-subscription/index.html">知识百科：订阅链接与 Clash 规则分流原理解析</a></li>
+              <li><a href="../../glossary/tun-mode-dns-leak/index.html">知识百科：TUN 模式与 DNS 泄露防护说明</a></li>
+              <li><a href="../../recommend/beginner/index.html">新手机场与梯子入门专题</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="article-sidebar">
+          <div class="sidebar-box">
+            <h3>本文目录</h3>
+            <ul class="sidebar-list">
+              <li><a href="#sec-1">一、获取正版开源客户端</a></li>
+              <li><a href="#sec-2">二、导入机场订阅与更新配置</a></li>
+              <li><a href="#sec-3">三、开启系统代理与 TUN 模式选择</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>相关推荐入口</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../recommend/index.html">按需求查看推荐专题</a></li>
+              <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+              <li><a href="../../compare/index.html">机场与 VPN 横向对比</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">一猫机场资讯（yimaojichang.world）</h3>
+          <p style="font-size:0.9rem;color:#94a3b8;margin-bottom:0.75rem;">专注于机场节点、性价比方案、VPN 协议科普与客户端教程的中文资讯站。所有品牌参数优先核对官方公开文档，未测速或未核实项均如实标注。</p>
+          <p style="font-size:0.84rem;color:#94a3b8;margin:0;">最后更新日期：2026-12-01</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">核心栏目</h3>
+          <ul class="footer-links">
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../compare/index.html">横向对比工具</a></li>
+            <li><a href="../../guides/index.html">客户端教程中心</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">资讯与百科</h3>
+          <ul class="footer-links">
+            <li><a href="../../airport/index.html">品牌资料库</a></li>
+            <li><a href="../../review/index.html">独立评测</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+            <li><a href="../../glossary/index.html">术语知识百科</a></li>
+            <li><a href="../../sitemap-index.xml">Sitemap 索引</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">规范与声明</h3>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策与评分标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 一猫机场资讯 · https://yimaojichang.world</span>
+        <span>内容仅供网络技术学习与公开资料参考，不构成任何商业背书。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-dialog-title">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <span id="search-dialog-title" class="tag tag-blue">站内检索</span>
+        <input type="search" id="search-input" placeholder="输入关键词：机场推荐、性价比、Clash、WireGuard..." aria-label="搜索全站内容">
+        <button type="button" class="btn btn-secondary btn-sm" id="search-close-btn">关闭</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js" defer></script>
+  <script src="../../js/app.js" defer></script>
+
+</body>
+</html>

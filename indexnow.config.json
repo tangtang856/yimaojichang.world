@@ -1,0 +1,10 @@
+{
+  "host": "yimaojichang.world",
+  "key": "e8b4c2a19d7f46b38c10a5e2d74f9b31",
+  "keyLocation": "https://yimaojichang.world/e8b4c2a19d7f46b38c10a5e2d74f9b31.txt",
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "stateFile": ".indexnow-state.json",
+  "logFile": "docs/indexnow-log.jsonl",
+  "batchSize": 100,
+  "maxRetries": 3
+}

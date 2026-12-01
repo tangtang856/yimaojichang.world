@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>稳定性评估排行榜 - 协议抗干扰能力与多线结构说明 | 一猫机场</title>
+  <meta name="description" content="基于公开协议特性（WireGuard 混淆、Stealth、WStunnel、Multi-hop 多跳）整理的稳定性评估榜单，未做实测部分如实声明。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yimaojichang.world/ranking/stable/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="一猫机场资讯">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="稳定性评估排行榜 - 协议抗干扰能力与多线结构说明 | 一猫机场">
+  <meta property="og:description" content="基于公开协议特性（WireGuard 混淆、Stealth、WStunnel、Multi-hop 多跳）整理的稳定性评估榜单，未做实测部分如实声明。">
+  <meta property="og:url" content="https://yimaojichang.world/ranking/stable/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="稳定性评估排行榜 - 协议抗干扰能力与多线结构说明 | 一猫机场">
+  <meta name="twitter:description" content="基于公开协议特性（WireGuard 混淆、Stealth、WStunnel、Multi-hop 多跳）整理的稳定性评估榜单，未做实测部分如实声明。">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://yimaojichang.world/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "排行榜",
+        "item": "https://yimaojichang.world/ranking/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "稳定性评估排行榜（基于公开架构与协议特性）",
+        "item": "https://yimaojichang.world/ranking/stable/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "稳定性评估排行榜（基于公开架构与协议特性）",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Mullvad VPN",
+        "url": "https://yimaojichang.world/review/mullvad-vpn/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Proton VPN",
+        "url": "https://yimaojichang.world/review/proton-vpn/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "IVPN",
+        "url": "https://yimaojichang.world/review/ivpn/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Windscribe",
+        "url": "https://yimaojichang.world/review/windscribe/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Cloudflare WARP / Zero Trust",
+        "url": "https://yimaojichang.world/review/cloudflare-warp/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="logo-mark" aria-hidden="true">猫</span>
+        <span>一猫机场</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+          <a href="../../index.html">首页</a>
+          <a href="../../recommend/index.html">机场推荐</a>
+          <a href="../../ranking/overall/index.html" class="active">机场排行</a>
+          <a href="../../review/index.html">机场评测</a>
+          <a href="../../compare/index.html">机场对比</a>
+          <a href="../../guides/index.html">使用教程</a>
+          <a href="../../blog/index.html">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="search-open-btn" aria-label="站内搜索">搜索</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="../../index.html">首页</a> <span aria-hidden="true">/</span>
+        <a href="../../ranking/index.html">排行榜</a> <span aria-hidden="true">/</span>
+        <span aria-current="page">稳定性评估排行榜（基于公开架构与协议特性）</span>
+      </nav>
+    </div>
+    
+    <section class="section">
+      <div class="container">
+        <div class="card-meta" style="margin-bottom:0.65rem;">
+          <span class="tag tag-blue">数据更新：2026-12-01</span>
+          <span class="tag">数据来源：各品牌官方定价与技术文档</span>
+        </div>
+        <h1>稳定性评估排行榜（基于公开架构与协议特性）</h1>
+
+        <div class="callout">
+          <span class="callout-title">快速结论</span>
+          <p style="margin:0;">在无法提前做本地实测的前提下，具备多种备用混淆协议（如 Stealth / WStunnel / WireGuard over Shadowsocks）的服务在复杂网络环境下具备更好的容错潜力。</p>
+        </div>
+
+        <h2>排名依据与规则说明</h2>
+        <ul>
+          <li>是否同时具备标准高速协议（WireGuard）与混淆抗干扰协议（Stealth / Shadowsocks / WStunnel）</li>
+          <li>是否支持多跳路由或灵活端口回退机制</li>
+          <li>严格说明：实际断流率与晚高峰丢包率受本地网络影响极大，目前均标记为“尚未核实”。</li>
+        </ul>
+
+        <h2 style="margin-top:1.75rem;">比较表格</h2>
+        <div class="table-wrap" style="margin-bottom:2rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>排序</th>
+                <th>品牌</th>
+                <th>官方套餐与价格</th>
+                <th>流量与每 GB 核算</th>
+                <th>设备上限</th>
+                <th>协议特性</th>
+                <th>实测状态</th>
+                <th>评测入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>#1</strong></td>
+                <td><a href="../../airport/mullvad-vpn/index.html"><strong>Mullvad VPN</strong></a></td>
+                <td>EUR 5/月起</td>
+                <td>标准月付（支持一次性充值 1 至多月）: 不限流量</td>
+                <td>最多 5 台设备同时在线</td>
+                <td>WireGuard、WireGuard over Shadowsocks</td>
+                <td><span class="tag tag-warn">测速尚未核实</span></td>
+                <td><a href="../../review/mullvad-vpn/index.html">深度评测</a></td>
+              </tr>
+              <tr>
+                <td><strong>#2</strong></td>
+                <td><a href="../../airport/proton-vpn/index.html"><strong>Proton VPN</strong></a></td>
+                <td>免费档 $0 起（付费 USD 9.99/月）</td>
+                <td>Proton Free 免费版: 不限流量；Proton VPN Plus（按月计费标准价）: 不限流量</td>
+                <td>Free 版限 1 台设备；Plus / Unlimited 版最多 10 台设备</td>
+                <td>WireGuard、OpenVPN (UDP/TCP)</td>
+                <td><span class="tag tag-warn">测速尚未核实</span></td>
+                <td><a href="../../review/proton-vpn/index.html">深度评测</a></td>
+              </tr>
+              <tr>
+                <td><strong>#3</strong></td>
+                <td><a href="../../airport/ivpn/index.html"><strong>IVPN</strong></a></td>
+                <td>USD 6/月起</td>
+                <td>IVPN Standard（月付）: 不限流量；IVPN Plus（月付）: 不限流量；IVPN Pro Suite（月付）: 不限流量</td>
+                <td>Standard / Plus 限 5 台设备；Pro Suite 限 10 台设备</td>
+                <td>WireGuard（支持抗量子密钥交换）、OpenVPN + Obfsproxy 混淆</td>
+                <td><span class="tag tag-warn">测速尚未核实</span></td>
+                <td><a href="../../review/ivpn/index.html">深度评测</a></td>
+              </tr>
+              <tr>
+                <td><strong>#4</strong></td>
+                <td><a href="../../airport/windscribe/index.html"><strong>Windscribe</strong></a></td>
+                <td>免费档 $0 起（付费 USD 3/月）</td>
+                <td>Windscribe 免费版: USD 0/GB；Build-A-Plan 自定义套餐: 不限流量；Windscribe Pro（月付 / 年付）: 不限流量</td>
+                <td>不限同时连接设备数（Unlimited）</td>
+                <td>WireGuard、OpenVPN (UDP/TCP)</td>
+                <td><span class="tag tag-warn">测速尚未核实</span></td>
+                <td><a href="../../review/windscribe/index.html">深度评测</a></td>
+              </tr>
+              <tr>
+                <td><strong>#5</strong></td>
+                <td><a href="../../airport/cloudflare-warp/index.html"><strong>Cloudflare WARP / Zero Trust</strong></a></td>
+                <td>免费档 $0 起（付费 USD 4.99/月）</td>
+                <td>个人版 WARP（1.1.1.1 客户端）: 不限流量；WARP+ Unlimited（应用内订阅参考）: 不限流量；Cloudflare Zero Trust（免费团队版）: 不限流量</td>
+                <td>个人版按应用商店授权或密钥绑定；Zero Trust 免费版支持最多 50 名用户</td>
+                <td>WireGuard（Cloudflare 优化实现）、DoH (DNS over HTTPS)</td>
+                <td><span class="tag tag-warn">测速尚未核实</span></td>
+                <td><a href="../../review/cloudflare-warp/index.html">深度评测</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>各品牌简介与适合人群</h2>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3 class="card-title">#1 Mullvad VPN</h3>
+            <p style="font-size:0.92rem;margin:0;">以透明统一定价和隐私保护著称的瑞典 VPN 服务，不设长期捆绑折扣，月付统一 5 欧元，支持 WireGuard 与多种混淆隧道。</p>
+            <p style="font-size:0.9rem;margin:0;"><strong>适合人群：</strong>重视匿名注册与隐私透明度的桌面/移动端用户；需要固定月付成本、不希望绑定自动续费的个人用户；偏好 WireGuard 原生客户端及开源透明架构的用户</p>
+            <p style="font-size:0.86rem;color:#64748b;margin:0;"><strong>资料来源：</strong>https://mullvad.net/en/pricing , https://mullvad.net/en/help/wireguard-and-mullvad-vpn</p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;">
+              <a class="btn btn-primary btn-sm" href="../../review/mullvad-vpn/index.html">查看深度评测</a>
+              <a class="btn btn-secondary btn-sm" href="../../airport/mullvad-vpn/index.html">官方资料页</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3 class="card-title">#2 Proton VPN</h3>
+            <p style="font-size:0.92rem;margin:0;">由瑞士 Proton AG 运营的开源审计 VPN 服务，提供永久免费不限流量基础档与 Plus 高阶档，内置 Stealth 抗干扰协议。</p>
+            <p style="font-size:0.9rem;margin:0;"><strong>适合人群：</strong>希望先用官方免费、无流量限制方案入门的新手用户；已使用 Proton Mail / Proton Pass 等瑞士隐私生态的用户；需要多达 10 台设备同时在线的家庭或跨平台办公人员</p>
+            <p style="font-size:0.86rem;color:#64748b;margin:0;"><strong>资料来源：</strong>https://protonvpn.com/pricing , https://protonvpn.com/support/protonvpn-protocols</p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;">
+              <a class="btn btn-primary btn-sm" href="../../review/proton-vpn/index.html">查看深度评测</a>
+              <a class="btn btn-secondary btn-sm" href="../../airport/proton-vpn/index.html">官方资料页</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3 class="card-title">#3 IVPN</h3>
+            <p style="font-size:0.92rem;margin:0;">专注于安全架构与最小化数据留存的独立 VPN 服务，提供周付/月付/年付多档套餐，支持 Multi-hop 多跳与抗量子 WireGuard。</p>
+            <p style="font-size:0.9rem;margin:0;"><strong>适合人群：</strong>需要多跳路由（Multi-hop）与更高隐私审计标准的开发者与研究人士；习惯先通过周付测试再决定是否长期使用的高级用户；对数字货币匿名支付有明确需求的个人</p>
+            <p style="font-size:0.86rem;color:#64748b;margin:0;"><strong>资料来源：</strong>https://www.ivpn.net/pricing/ , https://www.ivpn.net/privacy-guides/</p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;">
+              <a class="btn btn-primary btn-sm" href="../../review/ivpn/index.html">查看深度评测</a>
+              <a class="btn btn-secondary btn-sm" href="../../airport/ivpn/index.html">官方资料页</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3 class="card-title">#4 Windscribe</h3>
+            <p style="font-size:0.92rem;margin:0;">灵活度极高的跨平台 VPN，亮点在于全平台不限同时在线设备数量，并提供免费额度及低至 $3/月的自定义地区 Build-A-Plan 套餐。</p>
+            <p style="font-size:0.9rem;margin:0;"><strong>适合人群：</strong>拥有多台电脑、手机、平板且不想受设备上限约束的用户；仅需 1-2 个特定国家节点、希望以 $3/月左右低成本试用的用户；需要每月 10GB 免费额度做应急备用通道的用户</p>
+            <p style="font-size:0.86rem;color:#64748b;margin:0;"><strong>资料来源：</strong>https://windscribe.com/upgrade , https://windscribe.com/features/use-for-free</p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;">
+              <a class="btn btn-primary btn-sm" href="../../review/windscribe/index.html">查看深度评测</a>
+              <a class="btn btn-secondary btn-sm" href="../../airport/windscribe/index.html">官方资料页</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3 class="card-title">#5 Cloudflare WARP / Zero Trust</h3>
+            <p style="font-size:0.92rem;margin:0;">由 Cloudflare 官方提供的免费加密隧道与 DNS 优化客户端，基于深度优化的 WireGuard 协议，定位为日常连接加密与企业 Zero Trust 接入。</p>
+            <p style="font-size:0.9rem;margin:0;"><strong>适合人群：</strong>只需要公共网络加密与 1.1.1.1 DoH 解析的用户；需要免费 Zero Trust 内网安全接入的个人开发者与小团队；作为辅助加密工具而非跨区流媒体/特定国家出口替代品</p>
+            <p style="font-size:0.86rem;color:#64748b;margin:0;"><strong>资料来源：</strong>https://developers.cloudflare.com/warp-client/ , https://www.cloudflare.com/plans/zero-trust/</p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;">
+              <a class="btn btn-primary btn-sm" href="../../review/cloudflare-warp/index.html">查看深度评测</a>
+              <a class="btn btn-secondary btn-sm" href="../../airport/cloudflare-warp/index.html">官方资料页</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">一猫机场资讯（yimaojichang.world）</h3>
+          <p style="font-size:0.9rem;color:#94a3b8;margin-bottom:0.75rem;">专注于机场节点、性价比方案、VPN 协议科普与客户端教程的中文资讯站。所有品牌参数优先核对官方公开文档，未测速或未核实项均如实标注。</p>
+          <p style="font-size:0.84rem;color:#94a3b8;margin:0;">最后更新日期：2026-12-01</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">核心栏目</h3>
+          <ul class="footer-links">
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../compare/index.html">横向对比工具</a></li>
+            <li><a href="../../guides/index.html">客户端教程中心</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">资讯与百科</h3>
+          <ul class="footer-links">
+            <li><a href="../../airport/index.html">品牌资料库</a></li>
+            <li><a href="../../review/index.html">独立评测</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+            <li><a href="../../glossary/index.html">术语知识百科</a></li>
+            <li><a href="../../sitemap-index.xml">Sitemap 索引</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">规范与声明</h3>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策与评分标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 一猫机场资讯 · https://yimaojichang.world</span>
+        <span>内容仅供网络技术学习与公开资料参考，不构成任何商业背书。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-dialog-title">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <span id="search-dialog-title" class="tag tag-blue">站内检索</span>
+        <input type="search" id="search-input" placeholder="输入关键词：机场推荐、性价比、Clash、WireGuard..." aria-label="搜索全站内容">
+        <button type="button" class="btn btn-secondary btn-sm" id="search-close-btn">关闭</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js" defer></script>
+  <script src="../../js/app.js" defer></script>
+
+</body>
+</html>

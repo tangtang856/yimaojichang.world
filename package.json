@@ -1,0 +1,20 @@
+{
+  "name": "yimaojichang-world",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "一猫机场资讯 (yimaojichang.world) - 纯静态 HTML/CSS 中文机场与 VPN 评测资讯站",
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "audit:seo": "tsx scripts/audit-seo.ts",
+    "check:links": "tsx scripts/check-links.ts",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "test": "npm run audit:seo && npm run check:links && npm run validate:content",
+    "indexnow": "tsx scripts/indexnow.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yimaojichang.world/sitemap-index.xml
+Sitemap: https://yimaojichang.world/sitemap.xml
