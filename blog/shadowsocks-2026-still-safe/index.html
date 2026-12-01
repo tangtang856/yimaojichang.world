@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadowsocks（SS）在 2026 年还安全可用吗：AEAD 与专线配合解析 | 一毛机场</title>
+  <meta name="description" content="客观看待老牌轻量协议 Shadowsocks 在现代网络中的定位：为什么很多 IEPL/IPLC 纯专线机场依然保留 SS 并配合 AEAD 加密。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yimaojichang.world/blog/shadowsocks-2026-still-safe/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="一毛机场资讯">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Shadowsocks（SS）在 2026 年还安全可用吗：AEAD 与专线配合解析 | 一毛机场">
+  <meta property="og:description" content="客观看待老牌轻量协议 Shadowsocks 在现代网络中的定位：为什么很多 IEPL/IPLC 纯专线机场依然保留 SS 并配合 AEAD 加密。">
+  <meta property="og:url" content="https://yimaojichang.world/blog/shadowsocks-2026-still-safe/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shadowsocks（SS）在 2026 年还安全可用吗：AEAD 与专线配合解析 | 一毛机场">
+  <meta name="twitter:description" content="客观看待老牌轻量协议 Shadowsocks 在现代网络中的定位：为什么很多 IEPL/IPLC 纯专线机场依然保留 SS 并配合 AEAD 加密。">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://yimaojichang.world/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客文章",
+        "item": "https://yimaojichang.world/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Shadowsocks 协议过时了吗？专线配合与安全现状解析",
+        "item": "https://yimaojichang.world/blog/shadowsocks-2026-still-safe/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Shadowsocks 协议过时了吗？专线配合与安全现状解析",
+    "description": "客观看待老牌轻量协议 Shadowsocks 在现代网络中的定位：为什么很多 IEPL/IPLC 纯专线机场依然保留 SS 并配合 AEAD 加密。",
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "author": {
+      "@type": "Organization",
+      "name": "一毛机场资讯"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "一毛机场资讯"
+    },
+    "mainEntityOfPage": "https://yimaojichang.world/blog/shadowsocks-2026-still-safe/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="logo-mark" aria-hidden="true">毛</span>
+        <span>一毛机场</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+          <a href="../../index.html">首页</a>
+          <a href="../../recommend/index.html">机场推荐</a>
+          <a href="../../ranking/overall/index.html">机场排行</a>
+          <a href="../../review/index.html">机场评测</a>
+          <a href="../../compare/index.html">机场对比</a>
+          <a href="../../guides/index.html">使用教程</a>
+          <a href="../../blog/index.html" class="active">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="search-open-btn" aria-label="站内搜索">搜索</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="../../index.html">首页</a> <span aria-hidden="true">/</span>
+        <a href="../../blog/index.html">博客文章</a> <span aria-hidden="true">/</span>
+        <span aria-current="page">Shadowsocks 协议过时了吗？专线配合与安全现状解析</span>
+      </nav>
+    </div>
+    
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-body">
+          <div class="card-meta" style="margin-bottom:0.75rem;">
+            <span class="tag tag-blue">博客文章</span>
+            <span class="tag">发布日期：2026-12-01</span>
+            <span class="tag">最后更新：2026-12-01</span>
+          </div>
+          <h1>Shadowsocks 协议过时了吗？专线配合与安全现状解析</h1>
+          <div class="callout">
+            <span class="callout-title">核心结论</span>
+            <p style="margin:0;">Shadowsocks 在直连公网环境下容易被特征识别，但在 IEPL/IPLC 专线内网传输场景中，由于通信不直接暴露于常规公网阻断路径，SS 凭借极低的加密开销与手机省电特性依然被广泛保留。</p>
+          </div>
+
+          <h2 id="sec-1">一、公网直连与专线承载下的 SS 完全不同</h2>
+          <p>早期 SS 容易失联大多发生在普通公网直连机房上。而像隐形人、灵猫、闪跃、跨界等依托 IPLC/IEPL 专线的服务依然默认下发 Shadowsocks 节点，原因在于跨网隧道本身已由专线承载，SS 轻量协议在手机端耗电更少、响应更快。</p>
+          
+
+          <h2 id="sec-2">二、确认采用现代 AEAD 加密算法</h2>
+          <p>确保节点使用的是 `aes-128-gcm`、`chacha20-ietf-poly1305` 或新版 `2022-blake3` 加密套件，远离早已废弃的旧弱加密方法。</p>
+          
+
+          <h2>参考与信息来源</h2>
+          <ul>
+            <li>Shadowsocks AEAD / SIP022 加密规范</li>
+          </ul>
+
+          <div class="card-muted" style="margin-top:1.5rem;">
+            <strong>延伸阅读与关联内容：</strong>
+            <ul style="margin:0.5rem 0 0;">
+              <li><a href="../../glossary/vless-trojan-hysteria2/index.html">知识百科：VLESS、Trojan 与 Hysteria2 协议对比</a></li>
+              <li><a href="../../airport/kuajiecloud/index.html">品牌资料：跨界全专线 Shadowsocks 方案</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="article-sidebar">
+          <div class="sidebar-box">
+            <h3>本文目录</h3>
+            <ul class="sidebar-list">
+              <li><a href="#sec-1">一、公网直连与专线承载下的 SS 完全不同</a></li>
+              <li><a href="#sec-2">二、确认采用现代 AEAD 加密算法</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>相关推荐入口</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../recommend/index.html">按需求查看推荐专题</a></li>
+              <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+              <li><a href="../../compare/index.html">机场与 VPN 横向对比</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">一毛机场资讯（yimaojichang.world）</h3>
+          <p style="font-size:0.9rem;color:#94a3b8;margin-bottom:0.75rem;">专注于机场节点、性价比方案、VPN 协议科普与客户端教程的中文资讯站。所有品牌参数优先核对官方公开文档，未测速或未核实项均如实标注。</p>
+          <p style="font-size:0.84rem;color:#94a3b8;margin:0;">最后更新日期：2026-12-01</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">核心栏目</h3>
+          <ul class="footer-links">
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../compare/index.html">横向对比工具</a></li>
+            <li><a href="../../guides/index.html">客户端教程中心</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">资讯与百科</h3>
+          <ul class="footer-links">
+            <li><a href="../../airport/index.html">品牌资料库</a></li>
+            <li><a href="../../review/index.html">独立评测</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+            <li><a href="../../glossary/index.html">术语知识百科</a></li>
+            <li><a href="../../sitemap-index.xml">Sitemap 索引</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">规范与声明</h3>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策与评分标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 一毛机场资讯 · https://yimaojichang.world</span>
+        <span>内容仅供网络技术学习与公开资料参考，不构成任何商业背书。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-dialog-title">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <span id="search-dialog-title" class="tag tag-blue">站内检索</span>
+        <input type="search" id="search-input" placeholder="输入关键词：机场推荐、性价比、Clash、WireGuard..." aria-label="搜索全站内容">
+        <button type="button" class="btn btn-secondary btn-sm" id="search-close-btn">关闭</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js" defer></script>
+  <script src="../../js/app.js" defer></script>
+
+</body>
+</html>

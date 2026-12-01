@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>全平台客户端使用教程中心 - Windows、Android、iOS、macOS 与 sing-box | 一毛机场</title>
-  <meta name="description" content="汇总 Windows、Android、iOS、macOS 与 sing-box 主流免费开源及正规客户端的下载来源核验、订阅导入与分流配置教程。">
+  <title>全平台客户端使用教程中心（共 30 篇）- Windows、Android、iOS、macOS 与软路由 | 一毛机场</title>
+  <meta name="description" content="汇总 30 篇客户端配置与排障教程，全面覆盖 Windows、Android、iOS、macOS、Linux、OpenWrt 软路由及常见网络异常排查。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://yimaojichang.world/guides/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="一毛机场资讯">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="全平台客户端使用教程中心 - Windows、Android、iOS、macOS 与 sing-box | 一毛机场">
-  <meta property="og:description" content="汇总 Windows、Android、iOS、macOS 与 sing-box 主流免费开源及正规客户端的下载来源核验、订阅导入与分流配置教程。">
+  <meta property="og:title" content="全平台客户端使用教程中心（共 30 篇）- Windows、Android、iOS、macOS 与软路由 | 一毛机场">
+  <meta property="og:description" content="汇总 30 篇客户端配置与排障教程，全面覆盖 Windows、Android、iOS、macOS、Linux、OpenWrt 软路由及常见网络异常排查。">
   <meta property="og:url" content="https://yimaojichang.world/guides/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="全平台客户端使用教程中心 - Windows、Android、iOS、macOS 与 sing-box | 一毛机场">
-  <meta name="twitter:description" content="汇总 Windows、Android、iOS、macOS 与 sing-box 主流免费开源及正规客户端的下载来源核验、订阅导入与分流配置教程。">
+  <meta name="twitter:title" content="全平台客户端使用教程中心（共 30 篇）- Windows、Android、iOS、macOS 与软路由 | 一毛机场">
+  <meta name="twitter:description" content="汇总 30 篇客户端配置与排障教程，全面覆盖 Windows、Android、iOS、macOS、Linux、OpenWrt 软路由及常见网络异常排查。">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../css/style.css">
   <script type="application/ld+json">
@@ -73,38 +73,200 @@
     
     <section class="section">
       <div class="container">
-        <h1>全平台客户端使用教程中心</h1>
-        <p class="section-desc" style="margin-bottom:1.5rem;">无论你选用传统商业 VPN 还是支持通用订阅的机场服务，正确选择并配置客户端都是稳定使用的第一步。以下教程均面向零基础用户编写。</p>
-        <div class="grid grid-3">
-          <article class="card">
-            <span class="tag tag-blue">操作教程</span>
-            <h2 style="font-size:1.15rem;"><a href="../guides/windows/index.html">Windows 教程：Clash Verge Rev 安装与配置指南</a></h2>
+        <h1>全平台客户端使用教程中心（共 30 篇）</h1>
+        <p class="section-desc" style="margin-bottom:1.25rem;">覆盖 Windows、Android、iOS、macOS、Linux 与软路由全场景，点击下方平台标签可快速筛选对应教程。</p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;" data-filter-bar="guides-list">
+          <button type="button" class="btn btn-primary btn-sm" data-cat="all">全部（30）</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-cat="Windows">Windows（6）</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-cat="Android">Android（5）</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-cat="iOS">iOS（5）</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-cat="macOS">macOS（5）</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-cat="Linux">Linux（2）</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-cat="软路由">软路由（3）</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-cat="通用与排障">通用与排障（4）</button>
+        </div>
+
+        <div class="grid grid-3" id="guides-list">
+          <article class="card" data-cat="Windows">
+            <span class="tag tag-blue">Windows</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/windows/index.html">Windows 教程：Clash Verge Rev 安装与配置指南</a></h2>
             <p style="font-size:0.9rem;">在 Windows 上配置机场节点订阅，核心步骤为：从官方 GitHub 仓库下载 Clash Verge Rev -&gt; 导入订阅链接 -&gt; 选择规则分流模式（Rule）-&gt; 开启系统代理。</p>
             <a class="btn btn-secondary btn-sm" href="../guides/windows/index.html" style="margin-top:auto;">查看步骤 →</a>
           </article>
-          <article class="card">
-            <span class="tag tag-blue">操作教程</span>
-            <h2 style="font-size:1.15rem;"><a href="../guides/android/index.html">Android 教程：v2rayNG 导入订阅与系统代理设置</a></h2>
+          <article class="card" data-cat="Windows">
+            <span class="tag tag-blue">Windows</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/windows-flclash/index.html">Windows 教程：FlClash 安装与多端配置同步</a></h2>
+            <p style="font-size:0.9rem;">FlClash 基于 Flutter 与 Mihomo 内核开发，界面简洁且支持 Windows 与 Android 数据结构统一，适合同时使用多台设备的用户。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/windows-flclash/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="Windows">
+            <span class="tag tag-blue">Windows</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/windows-clash-nyanpasu/index.html">Windows 教程：Clash Nyanpasu 安装与内核管理</a></h2>
+            <p style="font-size:0.9rem;">Clash Nyanpasu 主打多内核灵活切换（支持 Mihomo 及 Mihomo Alpha）与清晰的流量面板，适合需要精细控制分流脚本的桌面用户。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/windows-clash-nyanpasu/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="Windows">
+            <span class="tag tag-blue">Windows</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/windows-v2rayn/index.html">Windows 教程：v2rayN 下载、订阅导入与内核设置</a></h2>
+            <p style="font-size:0.9rem;">v2rayN 是 Windows 上支持 Xray-core 与 sing-box 双核心的免费开源客户端，既能解析 Base64 通用订阅，也适合单独导入 VLESS 或 Hysteria2 节点。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/windows-v2rayn/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="Windows">
+            <span class="tag tag-blue">Windows</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/windows-tun-service/index.html">Windows 教程：安装服务模式与开启 TUN 虚拟网卡</a></h2>
+            <p style="font-size:0.9rem;">要让终端命令行、Git、游戏联机或 Microsoft Store 应用正常走代理，需要在 Clash Verge Rev 中先安装 Service Mode（服务模式），再打开 TUN 开关。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/windows-tun-service/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="Windows">
+            <span class="tag tag-blue">Windows</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/windows-system-proxy-fix/index.html">Windows 排障教程：关闭代理后无法上网的修复方法</a></h2>
+            <p style="font-size:0.9rem;">如果非正常退出代理软件，Windows 注册表中的“使用代理服务器”开关可能未自动恢复关闭，导致全机断网。只需在系统网络设置关闭代理或重置 Winsock 即可恢复。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/windows-system-proxy-fix/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="Android">
+            <span class="tag tag-blue">Android</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/android/index.html">Android 教程：v2rayNG 导入订阅与系统代理设置</a></h2>
             <p style="font-size:0.9rem;">Android 端最轻量稳妥的选择是开源免费的 v2rayNG（支持 VLESS、Trojan、Shadowsocks 等主流协议）或基于 Mihomo 的客户端，配置重点在于订阅更新与绕过局域网及大陆地址分流。</p>
             <a class="btn btn-secondary btn-sm" href="../guides/android/index.html" style="margin-top:auto;">查看步骤 →</a>
           </article>
-          <article class="card">
-            <span class="tag tag-blue">操作教程</span>
-            <h2 style="font-size:1.15rem;"><a href="../guides/ios/index.html">iOS 教程：Shadowrocket 订阅配置与分流说明</a></h2>
+          <article class="card" data-cat="Android">
+            <span class="tag tag-blue">Android</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/android-clash-meta/index.html">Android 教程：Clash Meta for Android 配置指南</a></h2>
+            <p style="font-size:0.9rem;">如果你的机场（如微风网络、隐形人、灵猫等）优先提供 Clash 格式订阅且你想在手机端保持与电脑端一致的分流规则，Clash Meta for Android 是最直接的免费开源选择。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/android-clash-meta/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="Android">
+            <span class="tag tag-blue">Android</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/android-flclash/index.html">Android 教程：FlClash 移动端配置与规则分流</a></h2>
+            <p style="font-size:0.9rem;">FlClash 在 Android 与桌面端共享同一套界面逻辑和 Mihomo 核心，支持直接导入 Clash YAML 订阅并通过 WebDAV 跨设备备份配置文件。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/android-flclash/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="Android">
+            <span class="tag tag-blue">Android</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/android-hiddify/index.html">Android 教程：Hiddify 客户端配置多协议订阅</a></h2>
+            <p style="font-size:0.9rem;">Hiddify 基于 sing-box 内核打造，原生兼容 VLESS、Trojan、Shadowsocks 与 Hysteria2，且内置针对中文网络环境的预设分流策略，操作非常直观。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/android-hiddify/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="Android">
+            <span class="tag tag-blue">Android</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/android-battery-dns/index.html">Android 排障教程：后台保活、私人 DNS 与分应用代理</a></h2>
+            <p style="font-size:0.9rem;">安卓手机锁屏几分钟就断连，90% 是系统省电策略杀死了 VPN 后台进程，或是开启了与客户端冲突的“私人 DNS（Private DNS）”。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/android-battery-dns/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="iOS">
+            <span class="tag tag-blue">iOS</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/ios/index.html">iOS 教程：Shadowrocket 订阅配置与分流说明</a></h2>
             <p style="font-size:0.9rem;">Shadowrocket 是 iOS 平台最常用的多协议付费客户端（App Store 约 $2.99 一次性买断，非免费开源软件）。配置的关键在于使用正规自有海外 Apple ID 购买，并在全局路由中选择“配置（Config）”模式。</p>
             <a class="btn btn-secondary btn-sm" href="../guides/ios/index.html" style="margin-top:auto;">查看步骤 →</a>
           </article>
-          <article class="card">
-            <span class="tag tag-blue">操作教程</span>
-            <h2 style="font-size:1.15rem;"><a href="../guides/macos/index.html">macOS 教程：客户端配置与系统网络权限说明</a></h2>
+          <article class="card" data-cat="iOS">
+            <span class="tag tag-blue">iOS</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/ios-shadowrocket-rules/index.html">iOS 教程：Shadowrocket 分流规则导入与按需连接</a></h2>
+            <p style="font-size:0.9rem;">只导入节点而不配对规则，或者误选了“代理（Proxy）”全局模式，会导致国内应用绕远路变慢。通过“配置”栏更新规则集并开启按需连接，能显著提升日常体验。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/ios-shadowrocket-rules/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="iOS">
+            <span class="tag tag-blue">iOS</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/ios-stash/index.html">iOS 教程：Stash 导入 Clash 订阅与覆写配置</a></h2>
+            <p style="font-size:0.9rem;">Stash 是面向 iOS/macOS 设计的 Clash 规则兼容付费客户端，适合习惯使用 Clash YAML 配置、希望在手机上完整保留电脑端策略组与覆写规则的用户。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/ios-stash/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="iOS">
+            <span class="tag tag-blue">iOS</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/ios-loon/index.html">iOS 教程：Loon 节点订阅与分流策略入门</a></h2>
+            <p style="font-size:0.9rem;">Loon 同样是 iOS 生态成熟的网络工具之一，亮点在于分流策略清晰与模块化插件生态，适合愿意按个人喜好整理订阅与规则的 iPhone 用户。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/ios-loon/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="iOS">
+            <span class="tag tag-blue">iOS</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/ios-apple-id-safety/index.html">iOS 安全教程：外区 Apple ID 使用与防锁机指南</a></h2>
+            <p style="font-size:0.9rem;">在 iOS 上下载海外网络工具时，最容易出现的安全事故是把别人提供的公共 Apple ID 误登进手机“设置 -&gt; iCloud”。记住核心铁律：只登录 App Store，绝不登录 iCloud。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/ios-apple-id-safety/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="macOS">
+            <span class="tag tag-blue">macOS</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/macos/index.html">macOS 教程：客户端配置与系统网络权限说明</a></h2>
             <p style="font-size:0.9rem;">macOS 端使用 Clash Verge Rev 时需按处理器选择 Apple Silicon（arm64）或 Intel（x64）安装包，开启系统代理即可覆盖浏览器，而终端、Git 或 Docker 命令行则需开启 TUN 模式或导出终端代理变量。</p>
             <a class="btn btn-secondary btn-sm" href="../guides/macos/index.html" style="margin-top:auto;">查看步骤 →</a>
           </article>
-          <article class="card">
-            <span class="tag tag-blue">操作教程</span>
-            <h2 style="font-size:1.15rem;"><a href="../guides/sing-box/index.html">sing-box 多平台基础配置教程</a></h2>
+          <article class="card" data-cat="macOS">
+            <span class="tag tag-blue">macOS</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/macos-clashx-mihomo/index.html">macOS 教程：菜单栏快捷控制与开机自启配置</a></h2>
+            <p style="font-size:0.9rem;">将代理客户端固定在 macOS 顶部菜单栏，可以在不切换工作窗口的前提下实时查看节点延迟、切换代理模式和观察实时流量。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/macos-clashx-mihomo/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="macOS">
+            <span class="tag tag-blue">macOS</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/macos-terminal-git-proxy/index.html">macOS 教程：终端 Terminal、Git 与 Homebrew 走代理设置</a></h2>
+            <p style="font-size:0.9rem;">浏览器能打开 GitHub 但终端里 `git clone` 依然超时的原因，在于命令行工具默认不读取 macOS 系统 HTTP 代理。你可以临时注入环境变量，或为 Git 单独配置本地端口。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/macos-terminal-git-proxy/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="macOS">
+            <span class="tag tag-blue">macOS</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/macos-surge-basic/index.html">macOS 教程：Surge 配置文件导入与增强模式基础</a></h2>
+            <p style="font-size:0.9rem;">Surge for Mac 是 macOS 上性能与网络调试功能极强的付费工具，核心优势在于稳定的增强模式（类 TUN 全局接管）以及可视化的实时请求日志诊断。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/macos-surge-basic/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="macOS">
+            <span class="tag tag-blue">macOS</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/macos-tun-dns-fix/index.html">macOS 排障教程：开启 TUN 模式后的局域网与 DNS 修复</a></h2>
+            <p style="font-size:0.9rem;">macOS 开启 TUN 虚拟网卡后如果强行接管了局域网网段或修改了系统 DNS，可能导致访问公司内网或路由器管理页面失败，通常通过排除私有 IP 段与刷新系统 DNS 即可解决。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/macos-tun-dns-fix/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="Linux">
+            <span class="tag tag-blue">Linux</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/linux-clash-mihomo/index.html">Linux 教程：使用 Mihomo 守护进程与 Web 面板管理节点</a></h2>
+            <p style="font-size:0.9rem;">Linux 桌面与服务器环境可以通过轻量二进制内核 Mihomo 配合 systemd 开机自启，并使用外部控制面板（如 Metacubexd）在浏览器中直观切换机场节点。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/linux-clash-mihomo/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="Linux">
+            <span class="tag tag-blue">Linux</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/linux-docker-proxy/index.html">Linux 教程：Docker 拉取镜像与系统命令行代理配置</a></h2>
+            <p style="font-size:0.9rem;">Docker 拉取镜像是由 `dockerd` 守护进程执行的，单纯在终端执行 `export http_proxy` 不会对 `docker pull` 生效，必须为 Docker 的 systemd 服务单独注入代理环境变量。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/linux-docker-proxy/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="软路由">
+            <span class="tag tag-blue">软路由</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/openwrt-openclash/index.html">OpenWrt 教程：OpenClash 订阅管理与 Fake-IP 模式</a></h2>
+            <p style="font-size:0.9rem;">在 OpenWrt 软路由配置 OpenClash 可以让家中全部设备无感联网，核心要点是选对兼容 VLESS/Hysteria2 的 Meta 内核，并妥善配置 DNS 防止国内视频流量误入代理。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/openwrt-openclash/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="软路由">
+            <span class="tag tag-blue">软路由</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/openwrt-passwall/index.html">OpenWrt 教程：PassWall 订阅导入与规则分流设置</a></h2>
+            <p style="font-size:0.9rem;">相比 OpenClash，PassWall 界面更偏向节点列表与规则列表分离式配置，对小内存硬路由或习惯直接导入 V2Ray/Base64 订阅的用户非常友好。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/openwrt-passwall/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="软路由">
+            <span class="tag tag-blue">软路由</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/router-lan-sharing/index.html">局域网共享教程：让游戏机与电视盒子通过电脑走代理</a></h2>
+            <p style="font-size:0.9rem;">游戏机和部分电视系统无法直接安装代理软件，只要在同一局域网的电脑客户端开启“允许局域网连接（Allow LAN）”，并在游戏机网络设置填入电脑内网 IP 和端口即可共用。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/router-lan-sharing/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="通用与排障">
+            <span class="tag tag-blue">通用与排障</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/sing-box/index.html">sing-box 多平台基础配置教程</a></h2>
             <p style="font-size:0.9rem;">sing-box（SagerNet/sing-box）是遵循 GPL-2.0 协议的开源通用代理内核，支持 Windows、macOS、Linux、Android 与 iOS，原生兼容 WireGuard、VLESS、Trojan、Hysteria2 等现代协议。</p>
             <a class="btn btn-secondary btn-sm" href="../guides/sing-box/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="通用与排障">
+            <span class="tag tag-blue">通用与排障</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/subconverter-local/index.html">订阅转换教程：格式不兼容怎么处理及隐私注意</a></h2>
+            <p style="font-size:0.9rem;">当手头的机场只提供 Base64 节点链接而你的软件需要 Clash YAML 或 sing-box JSON 时，就需要订阅转换。涉及隐私安全时，优先选择机场后台原生格式或本地自建转换，避免随意把带个人 Token 的链接粘贴进不明在线转换器。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/subconverter-local/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="通用与排障">
+            <span class="tag tag-blue">通用与排障</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/clash-mixin-override/index.html">进阶教程：Clash / Mihomo 全局覆写自定义分流规则</a></h2>
+            <p style="font-size:0.9rem;">直接编辑导入后的订阅 YAML 文件，在下次机场更新节点时会被全部覆盖。正确做法是在 Clash Verge Rev 的“覆写（Profiles -&gt; 全局扩展配置）”里附加你的专属规则。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/clash-mixin-override/index.html" style="margin-top:auto;">查看步骤 →</a>
+          </article>
+          <article class="card" data-cat="通用与排障">
+            <span class="tag tag-blue">通用与排障</span>
+            <h2 style="font-size:1.12rem;"><a href="../guides/proxy-troubleshooting/index.html">通用排障教程：节点全部超时与连接异常 5 步排查法</a></h2>
+            <p style="font-size:0.9rem;">遇到全部节点同时变红超时，别急着怀疑机场停服，先检查本地设备系统时间误差（超过 90 秒会导致 TLS/Trojan/VMess 握手失败）、订阅是否过期以及客户端内核版本。</p>
+            <a class="btn btn-secondary btn-sm" href="../guides/proxy-troubleshooting/index.html" style="margin-top:auto;">查看步骤 →</a>
           </article>
         </div>
       </div>

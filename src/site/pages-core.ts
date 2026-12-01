@@ -347,9 +347,9 @@ export function buildCorePages(): BuiltPage[] {
         <div class="section-header">
           <div>
             <h2>全平台客户端使用教程中心</h2>
-            <p class="section-desc">覆盖 Windows、Android、iOS、macOS 与 sing-box 通用内核的基础配置步骤。</p>
+            <p class="section-desc">收录 30 篇实操教程，覆盖 Windows、Android、iOS、macOS、Linux、软路由与排障指南。</p>
           </div>
-          <a href="${rel(homeDepth, "guides/index.html")}">查看全部教程 →</a>
+          <a href="${rel(homeDepth, "guides/index.html")}">查看全部 30 篇教程 →</a>
         </div>
         <div class="grid grid-4">
           <a class="card" href="${rel(homeDepth, "guides/windows/index.html")}">
@@ -409,9 +409,9 @@ export function buildCorePages(): BuiltPage[] {
         <div class="section-header">
           <div>
             <h2>最新选购指南与深度文章</h2>
-            <p class="section-desc">聚焦新手选型、成本核算与常见风险规避。</p>
+            <p class="section-desc">全站共收录 100 篇原创干货文章，涵盖选型避坑、线路原理、AI/流媒体场景及品牌横评。</p>
           </div>
-          <a href="${rel(homeDepth, "blog/index.html")}">浏览全部文章 →</a>
+          <a href="${rel(homeDepth, "blog/index.html")}">浏览全部 100 篇文章 →</a>
         </div>
         <div class="grid grid-2">
           <article class="card">

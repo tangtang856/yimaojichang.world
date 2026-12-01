@@ -89,4 +89,31 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeSearch();
   });
+
+  // 列表页分类筛选标签（渐进增强：无 JS 时全部静态展示）
+  var filterContainers = document.querySelectorAll("[data-filter-bar]");
+  for (var f = 0; f < filterContainers.length; f++) {
+    (function (bar) {
+      var listId = bar.getAttribute("data-filter-bar");
+      var listEl = document.getElementById(listId);
+      if (!listEl) return;
+      var btns = bar.querySelectorAll("button[data-cat]");
+      var cards = listEl.querySelectorAll("[data-cat]");
+      for (var b = 0; b < btns.length; b++) {
+        btns[b].addEventListener("click", function (e) {
+          var selected = e.currentTarget.getAttribute("data-cat");
+          for (var j = 0; j < btns.length; j++) {
+            btns[j].classList.remove("btn-primary");
+            btns[j].classList.add("btn-secondary");
+          }
+          e.currentTarget.classList.remove("btn-secondary");
+          e.currentTarget.classList.add("btn-primary");
+          for (var k = 0; k < cards.length; k++) {
+            var cardCat = cards[k].getAttribute("data-cat");
+            cards[k].style.display = selected === "all" || cardCat === selected ? "" : "none";
+          }
+        });
+      }
+    })(filterContainers[f]);
+  }
 })();
