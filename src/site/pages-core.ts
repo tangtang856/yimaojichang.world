@@ -14,12 +14,25 @@ function formatPriceLabel(a: Airport): string {
   return `${prefix}${a.startingPrice}/月起${cycleNote}`;
 }
 
+function formatPriceCellHtml(a: Airport): string {
+  if (a.startingPrice === undefined) return "尚未核实";
+  const prefix = a.currency === "CNY" ? "¥" : `${a.currency || ""} `;
+  const firstPlan = a.plans[0];
+  const sub = firstPlan?.billingCycle === "annual" ? '<span class="td-sub">年付折算</span>' : "";
+  return `<strong>${escapeHtml(prefix + a.startingPrice)}/月起</strong>${sub}`;
+}
+
 function formatQuotaSummary(a: Airport): string {
   const first = a.plans[0];
   if (!first) return "尚未核实";
   if (first.dataGb === null) return "不限流量";
   if (first.dataGb === undefined) return "尚未核实";
   return `${first.dataGb} GB/月`;
+}
+
+function getStarterPerGb(a: Airport): number | null {
+  const first = a.plans[0];
+  return first ? calculatePerGbCost(first) : null;
 }
 
 function getBestMonthlyPerGb(a: Airport): number | null {
@@ -236,20 +249,20 @@ export function buildCorePages(): BuiltPage[] {
             </thead>
             <tbody>
               ${AIRPORTS.map((a, idx) => {
-                const perGb = getBestMonthlyPerGb(a);
-                const perGbStr = perGb !== null ? `¥${perGb}/GB` : "尚未核实";
+                const perGb = getStarterPerGb(a);
+                const perGbStr = perGb !== null ? `¥${perGb.toFixed(3)}/GB` : "尚未核实";
                 const affLink = a.affiliateUrl
-                  ? `<a href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a> · `
+                  ? `<a href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span>`
                   : "";
                 return `<tr>
-                <td><strong>#${idx + 1}</strong></td>
-                <td><a href="${rel(homeDepth, `airport/${a.slug}/index.html`)}"><strong>${escapeHtml(a.name)}</strong></a></td>
-                <td>${escapeHtml(formatPriceLabel(a))}</td>
-                <td>${escapeHtml(formatQuotaSummary(a))}</td>
-                <td>${escapeHtml(perGbStr)}</td>
-                <td>${escapeHtml(a.lineType)}</td>
+                <td class="td-nowrap"><strong>#${idx + 1}</strong></td>
+                <td class="td-nowrap"><a href="${rel(homeDepth, `airport/${a.slug}/index.html`)}"><strong>${escapeHtml(a.name)}</strong></a></td>
+                <td class="td-nowrap">${formatPriceCellHtml(a)}</td>
+                <td class="td-nowrap">${escapeHtml(formatQuotaSummary(a))}</td>
+                <td class="td-nowrap">${escapeHtml(perGbStr)}</td>
+                <td class="td-nowrap">${escapeHtml(a.lineType)}</td>
                 <td>${escapeHtml(a.suitableFor[0] || "尚未核实")}</td>
-                <td>${affLink}<a href="${rel(homeDepth, `review/${a.slug}/index.html`)}">评测</a></td>
+                <td class="td-nowrap"><span class="table-actions">${affLink}<a href="${rel(homeDepth, `review/${a.slug}/index.html`)}">评测</a></span></td>
               </tr>`;
               }).join("\n              ")}
             </tbody>
@@ -848,22 +861,22 @@ export function buildCorePages(): BuiltPage[] {
                     .map((p) => {
                       const cost = calculatePerGbCost(p);
                       if (p.isUnlimitedTime) return `${p.name}: ¥${p.price}/${p.dataGb}GB (不限时)`;
-                      if (cost !== null) return `${p.name}: ¥${cost}/GB`;
+                      if (cost !== null) return `${p.name}: ¥${cost.toFixed(3)}/GB`;
                       return `${p.name}: 尚未核实`;
                     })
-                    .join("；");
+                    .join("<br>");
                   const aff = a.affiliateUrl
-                    ? `<a href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a> · `
+                    ? `<a href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow"><strong>直达</strong></a><span>·</span>`
                     : "";
                   return `<tr>
-                <td><strong>#${idx + 1}</strong></td>
-                <td><a href="${rel(d, `airport/${a.slug}/index.html`)}"><strong>${escapeHtml(a.name)}</strong></a></td>
-                <td>${escapeHtml(formatPriceLabel(a))}</td>
-                <td>${escapeHtml(perGbText)}</td>
-                <td>${escapeHtml(a.lineType)}</td>
-                <td>${escapeHtml(a.deviceLimit || "尚未核实")}</td>
+                <td class="td-nowrap"><strong>#${idx + 1}</strong></td>
+                <td class="td-nowrap"><a href="${rel(d, `airport/${a.slug}/index.html`)}"><strong>${escapeHtml(a.name)}</strong></a></td>
+                <td class="td-nowrap">${formatPriceCellHtml(a)}</td>
+                <td>${perGbText}</td>
+                <td class="td-nowrap">${escapeHtml(a.lineType)}</td>
+                <td class="td-nowrap">${escapeHtml(a.deviceLimit || "尚未核实")}</td>
                 <td>${escapeHtml(a.protocols.slice(0, 2).join("、"))}</td>
-                <td>${aff}<a href="${rel(d, `review/${a.slug}/index.html`)}">评测</a></td>
+                <td class="td-nowrap"><span class="table-actions">${aff}<a href="${rel(d, `review/${a.slug}/index.html`)}">评测</a></span></td>
               </tr>`;
                 })
                 .join("\n              ")}

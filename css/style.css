@@ -610,10 +610,30 @@ table {
 }
 
 th, td {
-  padding: 0.8rem 0.95rem;
+  padding: 0.75rem 0.85rem;
   text-align: left;
   border-bottom: 1px solid var(--border-color);
-  vertical-align: top;
+  vertical-align: middle;
+}
+
+.td-nowrap {
+  white-space: nowrap;
+}
+
+.td-sub {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-top: 0.12rem;
+  white-space: nowrap;
+}
+
+.table-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
 }
 
 th {

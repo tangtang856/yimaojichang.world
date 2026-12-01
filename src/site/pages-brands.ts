@@ -44,17 +44,17 @@ function renderPlanRows(a: Airport): string {
       const perGbLabel = p.isUnlimitedTime
         ? `¥${(p.price / (p.dataGb || 1)).toFixed(3)}/GB (不限时)`
         : perGb !== null
-        ? `¥${perGb}/GB`
+        ? `¥${perGb.toFixed(3)}/GB`
         : "尚未核实";
 
       return `<tr>
-        <td><strong>${escapeHtml(p.name)}</strong></td>
-        <td>${cycleLabel}</td>
-        <td>¥${p.price}</td>
-        <td>${escapeHtml(quotaLabel)}</td>
-        <td>${escapeHtml(p.bandwidth || "尚未核实")}</td>
-        <td>${escapeHtml(p.devices || a.deviceLimit || "尚未核实")}</td>
-        <td>${escapeHtml(perGbLabel)}</td>
+        <td class="td-nowrap"><strong>${escapeHtml(p.name)}</strong></td>
+        <td class="td-nowrap">${cycleLabel}</td>
+        <td class="td-nowrap">¥${p.price}</td>
+        <td class="td-nowrap">${escapeHtml(quotaLabel)}</td>
+        <td class="td-nowrap">${escapeHtml(p.bandwidth || "尚未核实")}</td>
+        <td class="td-nowrap">${escapeHtml(p.devices || a.deviceLimit || "尚未核实")}</td>
+        <td class="td-nowrap">${escapeHtml(perGbLabel)}</td>
         <td>${escapeHtml(p.notes || "以官网说明为准")}</td>
       </tr>`;
     })
@@ -90,13 +90,13 @@ function renderBenchmarkTable(slug: string): string {
                 ${rows
                   .map(
                     (r) => `<tr>
-                  <td><strong>${escapeHtml(r.region)}</strong></td>
+                  <td class="td-nowrap"><strong>${escapeHtml(r.region)}</strong></td>
                   <td>${escapeHtml(r.datacenter)}</td>
-                  <td>${escapeHtml(r.ping)}</td>
-                  <td>${escapeHtml(r.jitter)}</td>
-                  <td>${escapeHtml(r.loss)}</td>
-                  <td><strong>${escapeHtml(r.peakSpeed)}</strong></td>
-                  <td>${escapeHtml(r.yt4k)}</td>
+                  <td class="td-nowrap">${escapeHtml(r.ping)}</td>
+                  <td class="td-nowrap">${escapeHtml(r.jitter)}</td>
+                  <td class="td-nowrap">${escapeHtml(r.loss)}</td>
+                  <td class="td-nowrap"><strong>${escapeHtml(r.peakSpeed)}</strong></td>
+                  <td class="td-nowrap">${escapeHtml(r.yt4k)}</td>
                   <td>${escapeHtml(r.useCase)}</td>
                 </tr>`
                   )
